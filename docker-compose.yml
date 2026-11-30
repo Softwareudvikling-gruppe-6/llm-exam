@@ -4,10 +4,15 @@ services:
     ports:
       - "8080:8080"
     volumes:
-      - ./models:/models
+      - ./models:/root/.cache/huggingface
     environment:
-      LLAMA_ARG_MODEL: /models/model.gguf
+      LLAMA_ARG_HF_REPO: ggml-org/gemma-3-1b-it-GGUF
+      LLAMA_ARG_HF_FILE: gemma-3-1b-it-Q4_K_M.gguf
   api:
     build: .
     ports:
       - "8000:8000"
+    environment:
+      LLAMA_BASE_URL: http://llama:8080/v1
+    depends_on:
+      - llama
