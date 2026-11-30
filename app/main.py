@@ -11,6 +11,7 @@ llm = ChatOpenAI(model="local", api_key="local", base_url=environ["LLAMA_BASE_UR
 PAGE = """<!doctype html>
 <meta charset="utf-8">
 <title>Ask</title>
+<body style="background:white;color:black">
 <form>
 <input name="question" required>
 <button>Ask</button>
