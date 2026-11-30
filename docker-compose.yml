@@ -1,0 +1,9 @@
+services:
+  llama:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./models:/models
+    environment:
+      LLAMA_ARG_MODEL: /models/model.gguf
