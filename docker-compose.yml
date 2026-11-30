@@ -7,3 +7,7 @@ services:
       - ./models:/models
     environment:
       LLAMA_ARG_MODEL: /models/model.gguf
+  api:
+    build: .
+    ports:
+      - "8000:8000"
