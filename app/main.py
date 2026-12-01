@@ -1,3 +1,4 @@
+import csv
 from os import environ
 from pathlib import Path
 
@@ -35,8 +36,11 @@ def load_chunks():
     global loaded
     if loaded:
         return
-    text = (ROOT / "data" / "chunks.txt").read_text(encoding="utf-8")
-    chunks = [part.strip() for part in text.split("\n\n") if part.strip()]
+    with (ROOT / "data" / "danish_movies.csv").open(encoding="utf-8", newline="") as handle:
+        chunks = [
+            f"{row['title']} ({row['year']}), directed by {row['director']}. Genres: {row['genres']}. IMDb rating {row['rating']} from {row['votes']} votes."
+            for row in csv.DictReader(handle)
+        ]
     replace_all(db, [(chunk, embeddings.embed_query("search_document: " + chunk)) for chunk in chunks])
     loaded = True
 
