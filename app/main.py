@@ -48,8 +48,8 @@ def load_chunks():
 @app.post("/ask")
 def ask(body: Question):
     load_chunks()
-    found = nearest(db, embeddings.embed_query("search_query: " + body.question), k=2)
-    notes = "\n".join(found)
+    found = nearest(db, embeddings.embed_query("search_query: " + body.question), min_score=0.7)
+    notes = "\n".join(item["text"] for item in found)
     prompt = (
         "Traits: You answer only from the notes.\n"
         "Task: Answer the question. If the notes do not cover it, say so.\n"

@@ -27,10 +27,11 @@ def replace_all(db, rows):
     db.commit()
 
 
-def nearest(db, vector, k):
+def nearest(db, vector, min_score):
     scored = [
-        (cosine(vector, json.loads(raw)), text)
+        {"score": cosine(vector, json.loads(raw)), "text": text}
         for text, raw in db.execute("select text, embedding from chunks")
     ]
-    scored.sort(reverse=True)
-    return [text for _score, text in scored[:k]]
+    scored = [item for item in scored if item["score"] >= min_score]
+    scored.sort(key=lambda item: item["score"], reverse=True)
+    return scored

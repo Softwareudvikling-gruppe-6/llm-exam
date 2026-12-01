@@ -7,10 +7,12 @@ class StoreTest(unittest.TestCase):
     def test_identical_vectors_score_one(self):
         self.assertEqual(cosine([1.0, 0.0], [1.0, 0.0]), 1.0)
 
-    def test_nearest_returns_the_closest_text(self):
+    def test_nearest_returns_scores_at_or_above_the_minimum(self):
         db = open_db(":memory:")
         replace_all(db, [("Festen", [1.0, 0.0]), ("Pelle", [0.0, 1.0])])
-        self.assertEqual(nearest(db, [0.9, 0.1], k=1), ["Festen"])
+        found = nearest(db, [0.9, 0.1], min_score=0.7)
+        self.assertEqual([item["text"] for item in found], ["Festen"])
+        self.assertGreaterEqual(found[0]["score"], 0.7)
 
 
 if __name__ == "__main__":
