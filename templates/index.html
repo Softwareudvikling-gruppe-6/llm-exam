@@ -14,6 +14,7 @@
       <button class="rounded bg-slate-900 px-3 py-2 text-white">Ask</button>
     </form>
     <p id="answer" class="mt-4 min-h-12 whitespace-pre-wrap rounded-lg bg-white p-4 shadow"></p>
+    <ul id="sources" class="mt-4 list-disc space-y-2 rounded-lg bg-white p-4 pl-8 shadow"></ul>
   </main>
   <script>
     document.forms[0].onsubmit = async (event) => {
@@ -24,7 +25,21 @@
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({question})
       })
-      document.getElementById("answer").textContent = await response.text()
+      const text = await response.text()
+      const answer = document.getElementById("answer")
+      const sources = document.getElementById("sources")
+      sources.replaceChildren()
+      if (!response.ok) {
+        answer.textContent = text
+        return
+      }
+      const body = JSON.parse(text)
+      answer.textContent = body.answer
+      for (const source of body.sources) {
+        const item = document.createElement("li")
+        item.textContent = source
+        sources.append(item)
+      }
     }
   </script>
 </body>

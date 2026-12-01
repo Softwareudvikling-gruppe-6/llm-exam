@@ -8,11 +8,21 @@ services:
     environment:
       LLAMA_ARG_HF_REPO: ggml-org/gemma-3-1b-it-GGUF
       LLAMA_ARG_HF_FILE: gemma-3-1b-it-Q4_K_M.gguf
+  embed:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    volumes:
+      - ./models:/root/.cache/huggingface
+    environment:
+      LLAMA_ARG_HF_REPO: nomic-ai/nomic-embed-text-v1.5-GGUF
+      LLAMA_ARG_HF_FILE: nomic-embed-text-v1.5.Q4_K_M.gguf
+      LLAMA_ARG_EMBEDDINGS: 1
   api:
     build: .
     ports:
       - "8000:8000"
     environment:
       LLAMA_BASE_URL: http://llama:8080/v1
+      EMBED_BASE_URL: http://embed:8080/v1
     depends_on:
       - llama
+      - embed
