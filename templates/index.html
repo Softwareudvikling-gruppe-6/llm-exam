@@ -6,12 +6,15 @@
   <title>Ask</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-white p-6 text-black">
-  <form class="flex gap-2">
-    <input name="question" required class="border border-black px-2 py-1">
-    <button class="border border-black px-2 py-1">Ask</button>
-  </form>
-  <p id="answer" class="mt-4"></p>
+<body class="min-h-screen bg-slate-100 text-slate-900">
+  <main class="mx-auto max-w-xl p-6">
+    <form class="flex flex-col gap-3 rounded-lg bg-white p-4 shadow">
+      <label class="text-sm font-medium" for="question">Question</label>
+      <input id="question" name="question" required class="rounded border border-slate-300 px-3 py-2">
+      <button class="rounded bg-slate-900 px-3 py-2 text-white">Ask</button>
+    </form>
+    <p id="answer" class="mt-4 min-h-12 whitespace-pre-wrap rounded-lg bg-white p-4 shadow"></p>
+  </main>
   <script>
     document.forms[0].onsubmit = async (event) => {
       event.preventDefault()
