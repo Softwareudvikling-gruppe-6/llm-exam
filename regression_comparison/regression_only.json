@@ -1,0 +1,44 @@
+{
+  "model": null,
+  "temperature": 0,
+  "seed": 42,
+  "training_count": 20,
+  "retrieval_count": 5,
+  "intercept": -52.74436090225572,
+  "slope": 94.52932330827068,
+  "metrics": {
+    "regression_mae_dkk": 148.7293233082719
+  },
+  "cases": [
+    {
+      "tickets_sold": 75,
+      "actual_dkk": 7160.0,
+      "regression_dkk": 7036.954887218045,
+      "regression_error_dkk": 123.04511278195514
+    },
+    {
+      "tickets_sold": 135,
+      "actual_dkk": 12680.0,
+      "regression_dkk": 12708.714285714286,
+      "regression_error_dkk": 28.714285714286234
+    },
+    {
+      "tickets_sold": 205,
+      "actual_dkk": 19550.0,
+      "regression_dkk": 19325.766917293233,
+      "regression_error_dkk": 224.23308270676716
+    },
+    {
+      "tickets_sold": 315,
+      "actual_dkk": 29690.0,
+      "regression_dkk": 29723.992481203008,
+      "regression_error_dkk": 33.99248120300763
+    },
+    {
+      "tickets_sold": 395,
+      "actual_dkk": 37620.0,
+      "regression_dkk": 37286.33834586466,
+      "regression_error_dkk": 333.66165413534327
+    }
+  ]
+}

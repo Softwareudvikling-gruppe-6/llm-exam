@@ -1,0 +1,196 @@
+{
+  "model": "qwen3-vl:4b-instruct",
+  "temperature": 0,
+  "seed": 42,
+  "training_count": 20,
+  "retrieval_count": 5,
+  "intercept": -52.74436090225572,
+  "slope": 94.52932330827068,
+  "metrics": {
+    "regression_mae_dkk": 148.7293233082719,
+    "llm_without_rag_mae_dkk": 12278.0,
+    "llm_rag_mae_dkk": 106.0
+  },
+  "cases": [
+    {
+      "tickets_sold": 75,
+      "actual_dkk": 7160.0,
+      "regression_dkk": 7036.954887218045,
+      "regression_error_dkk": 123.04511278195514,
+      "llm_without_rag_dkk": 1500.0,
+      "llm_without_rag_error_dkk": 5660.0,
+      "llm_rag_dkk": 7140.0,
+      "llm_rag_error_dkk": 20.0,
+      "retrieved": [
+        {
+          "tickets_sold": 80,
+          "revenue_dkk": 7540.0
+        },
+        {
+          "tickets_sold": 60,
+          "revenue_dkk": 5630.0
+        },
+        {
+          "tickets_sold": 100,
+          "revenue_dkk": 9230.0
+        },
+        {
+          "tickets_sold": 40,
+          "revenue_dkk": 3780.0
+        },
+        {
+          "tickets_sold": 120,
+          "revenue_dkk": 11560.0
+        }
+      ],
+      "baseline_prompt": "Predict total cinema ticket revenue in DKK for a fictional cinema. Revenue includes ticket sales only. Average realised ticket prices can vary between screenings. Use the reference examples when available. Do not look up data or execute code. Return only a JSON object with a numeric prediction_dkk field.\n\nReference examples:\nNo reference examples provided. Use your best estimate.\n\nTickets sold: 75\nPredict total revenue in DKK.",
+      "rag_prompt": "Predict total cinema ticket revenue in DKK for a fictional cinema. Revenue includes ticket sales only. Average realised ticket prices can vary between screenings. Use the reference examples when available. Do not look up data or execute code. Return only a JSON object with a numeric prediction_dkk field.\n\nReference examples:\n80 tickets sold: 7540.00 DKK revenue\n60 tickets sold: 5630.00 DKK revenue\n100 tickets sold: 9230.00 DKK revenue\n40 tickets sold: 3780.00 DKK revenue\n120 tickets sold: 11560.00 DKK revenue\n\nTickets sold: 75\nPredict total revenue in DKK.",
+      "baseline_raw_response": "{\n  \"prediction_dkk\": 1500\n}",
+      "rag_raw_response": "{\n  \"prediction_dkk\": 7140.00\n}"
+    },
+    {
+      "tickets_sold": 135,
+      "actual_dkk": 12680.0,
+      "regression_dkk": 12708.714285714286,
+      "regression_error_dkk": 28.714285714286234,
+      "llm_without_rag_dkk": 13500.0,
+      "llm_without_rag_error_dkk": 820.0,
+      "llm_rag_dkk": 12600.0,
+      "llm_rag_error_dkk": 80.0,
+      "retrieved": [
+        {
+          "tickets_sold": 140,
+          "revenue_dkk": 12970.0
+        },
+        {
+          "tickets_sold": 120,
+          "revenue_dkk": 11560.0
+        },
+        {
+          "tickets_sold": 160,
+          "revenue_dkk": 15180.0
+        },
+        {
+          "tickets_sold": 100,
+          "revenue_dkk": 9230.0
+        },
+        {
+          "tickets_sold": 180,
+          "revenue_dkk": 16860.0
+        }
+      ],
+      "baseline_prompt": "Predict total cinema ticket revenue in DKK for a fictional cinema. Revenue includes ticket sales only. Average realised ticket prices can vary between screenings. Use the reference examples when available. Do not look up data or execute code. Return only a JSON object with a numeric prediction_dkk field.\n\nReference examples:\nNo reference examples provided. Use your best estimate.\n\nTickets sold: 135\nPredict total revenue in DKK.",
+      "rag_prompt": "Predict total cinema ticket revenue in DKK for a fictional cinema. Revenue includes ticket sales only. Average realised ticket prices can vary between screenings. Use the reference examples when available. Do not look up data or execute code. Return only a JSON object with a numeric prediction_dkk field.\n\nReference examples:\n140 tickets sold: 12970.00 DKK revenue\n120 tickets sold: 11560.00 DKK revenue\n160 tickets sold: 15180.00 DKK revenue\n100 tickets sold: 9230.00 DKK revenue\n180 tickets sold: 16860.00 DKK revenue\n\nTickets sold: 135\nPredict total revenue in DKK.",
+      "baseline_raw_response": "{\n  \"prediction_dkk\": 13500\n}",
+      "rag_raw_response": "{\n  \"prediction_dkk\": 12600.00\n}"
+    },
+    {
+      "tickets_sold": 205,
+      "actual_dkk": 19550.0,
+      "regression_dkk": 19325.766917293233,
+      "regression_error_dkk": 224.23308270676716,
+      "llm_without_rag_dkk": 15375.0,
+      "llm_without_rag_error_dkk": 4175.0,
+      "llm_rag_dkk": 19450.0,
+      "llm_rag_error_dkk": 100.0,
+      "retrieved": [
+        {
+          "tickets_sold": 200,
+          "revenue_dkk": 19020.0
+        },
+        {
+          "tickets_sold": 220,
+          "revenue_dkk": 20570.0
+        },
+        {
+          "tickets_sold": 180,
+          "revenue_dkk": 16860.0
+        },
+        {
+          "tickets_sold": 240,
+          "revenue_dkk": 22780.0
+        },
+        {
+          "tickets_sold": 160,
+          "revenue_dkk": 15180.0
+        }
+      ],
+      "baseline_prompt": "Predict total cinema ticket revenue in DKK for a fictional cinema. Revenue includes ticket sales only. Average realised ticket prices can vary between screenings. Use the reference examples when available. Do not look up data or execute code. Return only a JSON object with a numeric prediction_dkk field.\n\nReference examples:\nNo reference examples provided. Use your best estimate.\n\nTickets sold: 205\nPredict total revenue in DKK.",
+      "rag_prompt": "Predict total cinema ticket revenue in DKK for a fictional cinema. Revenue includes ticket sales only. Average realised ticket prices can vary between screenings. Use the reference examples when available. Do not look up data or execute code. Return only a JSON object with a numeric prediction_dkk field.\n\nReference examples:\n200 tickets sold: 19020.00 DKK revenue\n220 tickets sold: 20570.00 DKK revenue\n180 tickets sold: 16860.00 DKK revenue\n240 tickets sold: 22780.00 DKK revenue\n160 tickets sold: 15180.00 DKK revenue\n\nTickets sold: 205\nPredict total revenue in DKK.",
+      "baseline_raw_response": "{\n  \"prediction_dkk\": 15375\n}",
+      "rag_raw_response": "{\n  \"prediction_dkk\": 19450.00\n}"
+    },
+    {
+      "tickets_sold": 315,
+      "actual_dkk": 29690.0,
+      "regression_dkk": 29723.992481203008,
+      "regression_error_dkk": 33.99248120300763,
+      "llm_without_rag_dkk": 1575.0,
+      "llm_without_rag_error_dkk": 28115.0,
+      "llm_rag_dkk": 29500.0,
+      "llm_rag_error_dkk": 190.0,
+      "retrieved": [
+        {
+          "tickets_sold": 320,
+          "revenue_dkk": 29970.0
+        },
+        {
+          "tickets_sold": 300,
+          "revenue_dkk": 28540.0
+        },
+        {
+          "tickets_sold": 340,
+          "revenue_dkk": 32210.0
+        },
+        {
+          "tickets_sold": 280,
+          "revenue_dkk": 26390.0
+        },
+        {
+          "tickets_sold": 360,
+          "revenue_dkk": 33790.0
+        }
+      ],
+      "baseline_prompt": "Predict total cinema ticket revenue in DKK for a fictional cinema. Revenue includes ticket sales only. Average realised ticket prices can vary between screenings. Use the reference examples when available. Do not look up data or execute code. Return only a JSON object with a numeric prediction_dkk field.\n\nReference examples:\nNo reference examples provided. Use your best estimate.\n\nTickets sold: 315\nPredict total revenue in DKK.",
+      "rag_prompt": "Predict total cinema ticket revenue in DKK for a fictional cinema. Revenue includes ticket sales only. Average realised ticket prices can vary between screenings. Use the reference examples when available. Do not look up data or execute code. Return only a JSON object with a numeric prediction_dkk field.\n\nReference examples:\n320 tickets sold: 29970.00 DKK revenue\n300 tickets sold: 28540.00 DKK revenue\n340 tickets sold: 32210.00 DKK revenue\n280 tickets sold: 26390.00 DKK revenue\n360 tickets sold: 33790.00 DKK revenue\n\nTickets sold: 315\nPredict total revenue in DKK.",
+      "baseline_raw_response": "{\n  \"prediction_dkk\": 1575\n}",
+      "rag_raw_response": "{\n  \"prediction_dkk\": 29500.00\n}"
+    },
+    {
+      "tickets_sold": 395,
+      "actual_dkk": 37620.0,
+      "regression_dkk": 37286.33834586466,
+      "regression_error_dkk": 333.66165413534327,
+      "llm_without_rag_dkk": 15000.0,
+      "llm_without_rag_error_dkk": 22620.0,
+      "llm_rag_dkk": 37480.0,
+      "llm_rag_error_dkk": 140.0,
+      "retrieved": [
+        {
+          "tickets_sold": 400,
+          "revenue_dkk": 37480.0
+        },
+        {
+          "tickets_sold": 380,
+          "revenue_dkk": 36040.0
+        },
+        {
+          "tickets_sold": 420,
+          "revenue_dkk": 39930.0
+        },
+        {
+          "tickets_sold": 360,
+          "revenue_dkk": 33790.0
+        },
+        {
+          "tickets_sold": 340,
+          "revenue_dkk": 32210.0
+        }
+      ],
+      "baseline_prompt": "Predict total cinema ticket revenue in DKK for a fictional cinema. Revenue includes ticket sales only. Average realised ticket prices can vary between screenings. Use the reference examples when available. Do not look up data or execute code. Return only a JSON object with a numeric prediction_dkk field.\n\nReference examples:\nNo reference examples provided. Use your best estimate.\n\nTickets sold: 395\nPredict total revenue in DKK.",
+      "rag_prompt": "Predict total cinema ticket revenue in DKK for a fictional cinema. Revenue includes ticket sales only. Average realised ticket prices can vary between screenings. Use the reference examples when available. Do not look up data or execute code. Return only a JSON object with a numeric prediction_dkk field.\n\nReference examples:\n400 tickets sold: 37480.00 DKK revenue\n380 tickets sold: 36040.00 DKK revenue\n420 tickets sold: 39930.00 DKK revenue\n360 tickets sold: 33790.00 DKK revenue\n340 tickets sold: 32210.00 DKK revenue\n\nTickets sold: 395\nPredict total revenue in DKK.",
+      "baseline_raw_response": "{\n  \"prediction_dkk\": 15000\n}",
+      "rag_raw_response": "{\n  \"prediction_dkk\": 37480.00\n}"
+    }
+  ]
+}
