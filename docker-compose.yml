@@ -1,13 +1,22 @@
 services:
   llama:
-    image: ghcr.io/ggml-org/llama.cpp:server
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    runtime: nvidia
     ports:
       - "8080:8080"
+    gpus: all
     volumes:
       - ./models:/root/.cache/huggingface
     environment:
-      LLAMA_ARG_HF_REPO: ggml-org/gemma-3-1b-it-GGUF
-      LLAMA_ARG_HF_FILE: gemma-3-1b-it-Q4_K_M.gguf
+      LLAMA_ARG_HF_REPO: ggml-org/gemma-3-4b-it-GGUF
+      LLAMA_ARG_HF_FILE: gemma-3-4b-it-Q8_0.gguf
+      LLAMA_ARG_SPEC_TYPE: draft-simple
+      LLAMA_ARG_SPEC_DRAFT_HF_REPO: ggml-org/gemma-3-1b-it-GGUF:Q4_K_M
+      LLAMA_ARG_CTX_SIZE: 8192
+      LLAMA_ARG_N_PARALLEL: 1
+      LLAMA_ARG_N_GPU_LAYERS: all
+      LLAMA_ARG_N_GPU_LAYERS_DRAFT: all
+      LLAMA_ARG_MMPROJ_AUTO: 0
   embed:
     image: ghcr.io/ggml-org/llama.cpp:server
     volumes:
@@ -16,6 +25,9 @@ services:
       LLAMA_ARG_HF_REPO: nomic-ai/nomic-embed-text-v1.5-GGUF
       LLAMA_ARG_HF_FILE: nomic-embed-text-v1.5.Q4_K_M.gguf
       LLAMA_ARG_EMBEDDINGS: 1
+      LLAMA_ARG_CTX_SIZE: 2048
+      LLAMA_ARG_BATCH: 2048
+      LLAMA_ARG_UBATCH: 2048
   api:
     build: .
     ports:

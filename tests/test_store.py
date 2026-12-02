@@ -14,6 +14,12 @@ class StoreTest(unittest.TestCase):
         self.assertEqual([item["text"] for item in found], ["Festen"])
         self.assertGreaterEqual(found[0]["score"], 0.7)
 
+    def test_nearest_returns_at_most_ten(self):
+        db = open_db(":memory:")
+        replace_all(db, [(str(i), [1.0, 0.0]) for i in range(12)])
+        found = nearest(db, [1.0, 0.0], min_score=0.7)
+        self.assertEqual(len(found), 10)
+
 
 if __name__ == "__main__":
     unittest.main()

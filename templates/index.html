@@ -11,8 +11,13 @@
     <form class="flex flex-col gap-3 rounded-lg bg-white p-4 shadow">
       <label class="text-sm font-medium" for="question">Question</label>
       <input id="question" name="question" required class="rounded border border-slate-300 px-3 py-2">
+      <label class="flex items-center gap-2 text-sm" for="notes">
+        <input id="notes" name="notes" type="checkbox" checked class="rounded border-slate-300">
+        Use RAG
+      </label>
       <button class="rounded bg-slate-900 px-3 py-2 text-white">Ask</button>
     </form>
+    <p id="status" class="mt-4 min-h-6 text-sm font-medium text-slate-600" aria-live="polite"></p>
     <p id="answer" class="mt-4 min-h-12 whitespace-pre-wrap rounded-lg bg-white p-4 shadow"></p>
     <ul id="sources" class="mt-4 list-disc space-y-2 rounded-lg bg-white p-4 pl-8 shadow"></ul>
   </main>
@@ -21,27 +26,50 @@
     document.forms[0].onsubmit = async (event) => {
       event.preventDefault()
       const ticket = ++pending
+      const status = document.getElementById("status")
+      status.textContent = "Asking."
       const question = new FormData(event.target).get("question")
       const response = await fetch("/ask", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({question})
+        body: JSON.stringify({question, notes: event.target.notes.checked})
       })
-      if (ticket !== pending) return
-      const text = await response.text()
-      const answer = document.getElementById("answer")
-      const sources = document.getElementById("sources")
-      sources.replaceChildren()
       if (!response.ok) {
-        answer.textContent = text
+        if (ticket !== pending) return
+        status.textContent = ""
+        document.getElementById("answer").textContent = await response.text()
         return
       }
-      const body = JSON.parse(text)
-      answer.textContent = body.answer
-      for (const source of body.sources) {
-        const item = document.createElement("li")
-        item.textContent = source.score.toFixed(3) + " " + source.text
-        sources.append(item)
+      const answer = document.getElementById("answer")
+      const sources = document.getElementById("sources")
+      const reader = response.body.getReader()
+      const decoder = new TextDecoder()
+      let buffer = ""
+      while (true) {
+        const {done, value} = await reader.read()
+        if (ticket !== pending) return
+        if (done) {
+          status.textContent = ""
+          return
+        }
+        buffer += decoder.decode(value, {stream: true})
+        let split
+        while ((split = buffer.indexOf("\n")) >= 0) {
+          const line = buffer.slice(0, split)
+          buffer = buffer.slice(split + 1)
+          const body = JSON.parse(line)
+          if (body.status) status.textContent = body.status
+          if (body.sources) {
+            answer.textContent = body.answer || ""
+            sources.replaceChildren()
+            for (const source of body.sources) {
+              const item = document.createElement("li")
+              item.textContent = source.score.toFixed(3) + " " + source.text
+              sources.append(item)
+            }
+          }
+          if (body.delta) answer.textContent += body.delta
+        }
       }
     }
   </script>

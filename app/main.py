@@ -1,8 +1,10 @@
 import csv
+import json
 from os import environ
 from pathlib import Path
 
 from fastapi import FastAPI, Request
+from fastapi.responses import StreamingResponse
 from fastapi.templating import Jinja2Templates
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from pydantic import BaseModel
@@ -25,6 +27,7 @@ loaded = False
 
 class Question(BaseModel):
     question: str
+    notes: bool = True
 
 
 @app.get("/")
@@ -37,24 +40,56 @@ def load_chunks():
     if loaded:
         return
     with (ROOT / "data" / "danish_movies.csv").open(encoding="utf-8", newline="") as handle:
-        chunks = [
-            f"{row['title']} ({row['year']}), directed by {row['director']}. Genres: {row['genres']}. IMDb rating {row['rating']} from {row['votes']} votes."
-            for row in csv.DictReader(handle)
-        ]
+        chunks = []
+        for row in csv.DictReader(handle):
+            bits = [f"{row['title']} ({row['year']}, {row['runtime']} min)" if row["runtime"] else f"{row['title']} ({row['year']})"]
+            bits.append(f"directed by {row['director']}")
+            if row["writers"]:
+                bits.append(f"written by {row['writers']}")
+            if row["actors"]:
+                bits.append(f"Cast: {row['actors']}")
+            if row["genres"]:
+                bits.append(f"Genres: {row['genres']}")
+            if row.get("plot"):
+                bits.append(row["plot"])
+            bits.append(f"IMDb rating {row['rating']} from {row['votes']} votes")
+            chunks.append(". ".join(bits) + ".")
     replace_all(db, [(chunk, embeddings.embed_query("search_document: " + chunk)) for chunk in chunks])
     loaded = True
 
 
 @app.post("/ask")
 def ask(body: Question):
-    load_chunks()
-    found = nearest(db, embeddings.embed_query("search_query: " + body.question), min_score=0.7)
-    notes = "\n".join(item["text"] for item in found)
-    prompt = (
-        "Traits: You answer only from the notes.\n"
-        "Task: Answer the question. If the notes do not cover it, say so.\n"
-        "Tone: Brief.\n"
-        "Target: A person asking about a Danish movie.\n\n"
-        f"Notes:\n{notes}\n\nQuestion: {body.question}"
-    )
-    return {"answer": llm.invoke(prompt).content, "sources": found}
+    def events():
+        if not body.notes:
+            yield json.dumps({"status": "Generating the answer."}) + "\n"
+            yield json.dumps({"sources": []}) + "\n"
+            for chunk in llm.stream(body.question):
+                text = chunk.content if isinstance(chunk.content, str) else ""
+                if text:
+                    yield json.dumps({"delta": text}) + "\n"
+            return
+        if not loaded:
+            yield json.dumps({"status": "Loading the notes."}) + "\n"
+        load_chunks()
+        yield json.dumps({"status": "Searching the notes."}) + "\n"
+        found = nearest(db, embeddings.embed_query("search_query: " + body.question), min_score=0.63)
+        if not found:
+            yield json.dumps({"answer": "The notes do not cover it.", "sources": found}) + "\n"
+            return
+        yield json.dumps({"status": "Generating the answer."}) + "\n"
+        yield json.dumps({"sources": found}) + "\n"
+        notes = "\n".join(item["text"] for item in found)
+        prompt = (
+            "Traits: You explain the Danish movie industry from the notes alone.\n"
+            "Task: Answer the question. Use a note only when it bears on the question. If the notes do not cover it, say so.\n"
+            "Tone: Plain, in the language of the question.\n"
+            "Target: A person trying to understand Danish films.\n\n"
+            f"Notes:\n{notes}\n\nQuestion: {body.question}"
+        )
+        for chunk in llm.stream(prompt):
+            text = chunk.content if isinstance(chunk.content, str) else ""
+            if text:
+                yield json.dumps({"delta": text}) + "\n"
+
+    return StreamingResponse(events(), media_type="application/x-ndjson")

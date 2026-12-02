@@ -34,4 +34,4 @@ def nearest(db, vector, min_score):
     ]
     scored = [item for item in scored if item["score"] >= min_score]
     scored.sort(key=lambda item: item["score"], reverse=True)
-    return scored
+    return scored[:10]
