@@ -1,0 +1,67 @@
+{
+  "test_films": 513,
+  "train_films": 2048,
+  "films_missing_year_runtime_or_votes": 0,
+  "questions": 513,
+  "llm_called": 513,
+  "rag": false,
+  "answers_valid_json": 513,
+  "answers_valid_json_with_number": 513,
+  "answers_not_valid_json_with_number": 0,
+  "invalid_rows": [],
+  "ratings_outside_0_10": 0,
+  "ratings_outside_0_10_rows": [],
+  "answers_with_extra_json_keys": 0,
+  "regression_mae_all_test_films": 0.8474,
+  "regression_mae_on_numbered_subset": 0.8474,
+  "regression_coef": [
+    0.0053393,
+    -4.384e-05,
+    8.05e-06
+  ],
+  "regression_intercept": -4.556054,
+  "examples": [
+    {
+      "row": 4418,
+      "title": "Druk",
+      "year": 2020,
+      "true": 7.7,
+      "question": "A Danish film from 2020 is 117 minutes long and has 233537 IMDb votes. What IMDb rating would you predict?",
+      "answer": "{\n  \"rating\": 6.8\n}",
+      "rating": 6.8,
+      "retrieved": []
+    },
+    {
+      "row": 2142,
+      "title": "Peter von Scholten",
+      "year": 1987,
+      "true": 5.8,
+      "question": "A Danish film from 1987 is 113 minutes long and has 197 IMDb votes. What IMDb rating would you predict?",
+      "answer": "{\n  \"rating\": 6.8\n}",
+      "rating": 6.8,
+      "retrieved": []
+    },
+    {
+      "row": 3777,
+      "title": "Sort hvid dreng",
+      "year": 2012,
+      "true": 7.0,
+      "question": "A Danish film from 2012 is 57 minutes long and has 37 IMDb votes. What IMDb rating would you predict?",
+      "answer": "{\n  \"rating\": 5.5\n}",
+      "rating": 5.5,
+      "retrieved": []
+    }
+  ],
+  "llm_mae_on_all_513": 1.1565,
+  "run_seconds": 619.7,
+  "finished": "2026-12-05T19:25:02",
+  "data_csv_rows": 4857,
+  "model": {
+    "name": "Qwen3.5-4B Q8_0 (unsloth/Qwen3.5-4B-MTP-GGUF, draft-mtp)",
+    "file": "models/qwen3.5/Qwen3.5-4B-Q8_0.gguf",
+    "sha256": "4f40ff26e3b6e23888e520e9c33d9a309d919b940cd1375b421710c6cb6cc8dd",
+    "llama_model_path": "/root/.cache/huggingface/qwen3.5/Qwen3.5-4B-Q8_0.gguf",
+    "llama_build": "b12888-713fee7fb",
+    "speculative_types_at_finish": "none,draft-mtp"
+  }
+}

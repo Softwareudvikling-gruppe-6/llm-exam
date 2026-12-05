@@ -1,0 +1,186 @@
+{
+  "test_films": 513,
+  "train_films": 2048,
+  "films_missing_year_runtime_or_votes": 0,
+  "questions": 513,
+  "llm_called": 513,
+  "answers_with_zero_retrieved_chunks": 0,
+  "answers_parsed": 513,
+  "answers_unparsed": 0,
+  "unparsed_rows": [],
+  "llm_rag_mae_on_parsed": 0.9433,
+  "regression_mae_all_test_films": 0.8474,
+  "regression_mae_on_parsed_subset": 0.8474,
+  "regression_coef": [
+    0.0053393,
+    -4.384e-05,
+    8.05e-06
+  ],
+  "regression_intercept": -4.556054,
+  "retrieved_chunks_total": 5130,
+  "retrieved_rating_chunks_total": 5127,
+  "questions_with_at_least_one_rating_chunk": 513,
+  "examples": [
+    {
+      "row": 4418,
+      "title": "Druk",
+      "year": 2020,
+      "true": 7.7,
+      "question": "A Danish film from 2020 is 117 minutes long and has 233537 IMDb votes. What IMDb rating would you predict?",
+      "answer": "6.2",
+      "retrieved": [
+        {
+          "score": 0.8022280526458502,
+          "text": "Drømmebyggerne (2020). IMDb rating 6.0 from 2178 votes."
+        },
+        {
+          "score": 0.793962063690587,
+          "text": "Kød og blod (2020). IMDb rating 5.8 from 2149 votes."
+        },
+        {
+          "score": 0.793080773917326,
+          "text": "De forbandede år (2020). IMDb rating 6.5 from 2330 votes."
+        },
+        {
+          "score": 0.7861699784469857,
+          "text": "Margrete den Første (2021). IMDb rating 6.6 from 3993 votes."
+        },
+        {
+          "score": 0.7836534160769368,
+          "text": "Far til fire og vikingerne (2020). IMDb rating 3.4 from 165 votes."
+        },
+        {
+          "score": 0.7829792516212727,
+          "text": "Danmarks sønner (2019). IMDb rating 6.4 from 2069 votes."
+        },
+        {
+          "score": 0.781732588607329,
+          "text": "Den næstsidste (2021). IMDb rating 5.9 from 246 votes."
+        },
+        {
+          "score": 0.7800431984367038,
+          "text": "Blokhavn (2020). IMDb rating 5.1 from 241 votes."
+        },
+        {
+          "score": 0.7778090840157822,
+          "text": "Sunken Danish (2012). IMDb rating 3.6 from 45 votes."
+        },
+        {
+          "score": 0.7753788496805215,
+          "text": "Krudttønden (2020). IMDb rating 5.6 from 962 votes."
+        }
+      ]
+    },
+    {
+      "row": 2142,
+      "title": "Peter von Scholten",
+      "year": 1987,
+      "true": 5.8,
+      "question": "A Danish film from 1987 is 113 minutes long and has 197 IMDb votes. What IMDb rating would you predict?",
+      "answer": "7.0",
+      "retrieved": [
+        {
+          "score": 0.7926091546815266,
+          "text": "Notater fra Kina (1987). IMDb rating 7.1 from 46 votes."
+        },
+        {
+          "score": 0.7814622287888559,
+          "text": "Mord i Paradis (1988). IMDb rating 5.4 from 247 votes."
+        },
+        {
+          "score": 0.7780876070766795,
+          "text": "Strit og Stumme (1987). IMDb rating 7.0 from 242 votes."
+        },
+        {
+          "score": 0.7762839897615773,
+          "text": "Ib Schønberg (2000). IMDb rating 7.3 from 25 votes."
+        },
+        {
+          "score": 0.7749135837610986,
+          "text": "Hodja fra Pjort (1985). IMDb rating 5.4 from 371 votes."
+        },
+        {
+          "score": 0.7747600393110833,
+          "text": "Ofelia kommer til byen (1985). IMDb rating 4.9 from 85 votes."
+        },
+        {
+          "score": 0.7738428722253698,
+          "text": "Sunken Danish (2012). IMDb rating 3.6 from 45 votes."
+        },
+        {
+          "score": 0.7738024027141938,
+          "text": "Tæl til 100 (2004). IMDb rating 5.0 from 182 votes."
+        },
+        {
+          "score": 0.7727946872920389,
+          "text": "...og det var Danmark (2008). IMDb rating 7.6 from 390 votes."
+        },
+        {
+          "score": 0.7721125948231609,
+          "text": "Babettes gæstebud (1987). IMDb rating 7.7 from 24459 votes."
+        }
+      ]
+    },
+    {
+      "row": 3777,
+      "title": "Sort hvid dreng",
+      "year": 2012,
+      "true": 7.0,
+      "question": "A Danish film from 2012 is 57 minutes long and has 37 IMDb votes. What IMDb rating would you predict?",
+      "answer": "6.1",
+      "retrieved": [
+        {
+          "score": 0.8131489370703325,
+          "text": "Sunken Danish (2012). IMDb rating 3.6 from 45 votes."
+        },
+        {
+          "score": 0.791411822649086,
+          "text": "Flugten til Hollywood (2012). IMDb rating 6.9 from 19 votes."
+        },
+        {
+          "score": 0.7858619325462854,
+          "text": "Marie Krøyer (2012). IMDb rating 6.3 from 1519 votes."
+        },
+        {
+          "score": 0.7846718020193924,
+          "text": "Niko 2 - De flyvende brødre (2012). IMDb rating 5.7 from 1587 votes."
+        },
+        {
+          "score": 0.7833433815253529,
+          "text": "Fuglejagten (2012). IMDb rating 6.2 from 87 votes."
+        },
+        {
+          "score": 0.7831059471616988,
+          "text": "Ud af mørket (2012). IMDb rating 6.5 from 28 votes."
+        },
+        {
+          "score": 0.7775298724476867,
+          "text": "Viceværten (2012). IMDb rating 5.3 from 824 votes."
+        },
+        {
+          "score": 0.7773952274505833,
+          "text": "Min Barndom i helvede (2012). IMDb rating 7.2 from 13 votes."
+        },
+        {
+          "score": 0.7762505592165058,
+          "text": "En kongelig affære (2012). IMDb rating 7.5 from 54748 votes."
+        },
+        {
+          "score": 0.7749533422659832,
+          "text": "Far til fire - til søs (2012). IMDb rating 3.8 from 378 votes."
+        }
+      ]
+    }
+  ],
+  "run_seconds": 798.2,
+  "finished": "2026-12-05T16:02:51",
+  "data_csv_rows": 4857,
+  "model": {
+    "name": "Qwen3.5-4B Q8_0 (unsloth/Qwen3.5-4B-MTP-GGUF, draft-mtp)",
+    "file": "models/qwen3.5/Qwen3.5-4B-Q8_0.gguf",
+    "sha256": "4f40ff26e3b6e23888e520e9c33d9a309d919b940cd1375b421710c6cb6cc8dd",
+    "llama_model_path": "/root/.cache/huggingface/qwen3.5/Qwen3.5-4B-Q8_0.gguf",
+    "llama_build": "b12888-713fee7fb",
+    "speculative_types_at_finish": "none,draft-mtp"
+  }
+}

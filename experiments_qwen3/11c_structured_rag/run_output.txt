@@ -1,0 +1,703 @@
+﻿[19:00:47] 1 1.57s 'A Danish film from 1987 is 113 minutes long and has 197 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:00:48] 2 1.283s 'A Danish film from 2012 is 57 minutes long and has 37 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:00:50] 3 1.056s 'A Danish film from 2024 is 96 minutes long and has 3327 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:00:50] 4 0.783s 'A Danish film from 1999 is 95 minutes long and has 285 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.1\n}'
+[19:00:52] 5 1.296s 'A Danish film from 1957 is 84 minutes long and has 45 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.1}'
+[19:00:53] 6 1.164s 'A Danish film from 2018 is 105 minutes long and has 807 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:00:54] 7 0.951s 'A Danish film from 2002 is 60 minutes long and has 258 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.3\n}'
+[19:00:55] 8 1.061s 'A Danish film from 2005 is 94 minutes long and has 60539 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:00:56] 9 1.191s 'A Danish film from 1996 is 52 minutes long and has 154 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:00:57] 10 1.001s 'A Danish film from 2016 is 86 minutes long and has 953 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:00:58] 11 0.927s 'A Danish film from 2025 is 62 minutes long and has 63 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 7.3}'
+[19:01:00] 12 1.906s 'A Danish film from 2016 is 100 minutes long and has 245 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:01:02] 13 1.181s 'A Danish film from 2007 is 94 minutes long and has 1158 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.8\n}'
+[19:01:03] 14 1.396s 'A Danish film from 1971 is 106 minutes long and has 59 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.5}'
+[19:01:05] 15 2.18s 'A Danish film from 2023 is 145 minutes long and has 1834 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.3\n}'
+[19:01:07] 16 1.264s 'A Danish film from 1997 is 79 minutes long and has 2609 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:01:08] 17 1.31s 'A Danish film from 2019 is 98 minutes long and has 87 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:01:10] 18 1.641s 'A Danish film from 1989 is 75 minutes long and has 26 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 3.2\n}'
+[19:01:11] 19 1.652s 'A Danish film from 2009 is 72 minutes long and has 278 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.8\n}'
+[19:01:13] 20 1.226s 'A Danish film from 2006 is 82 minutes long and has 2912 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.7\n}'
+[19:01:14] 21 1.171s 'A Danish film from 2013 is 117 minutes long and has 140789 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.1\n}'
+[19:01:16] 22 1.552s 'A Danish film from 2002 is 111 minutes long and has 8290 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.3\n}'
+[19:01:17] 23 1.071s 'A Danish film from 2008 is 98 minutes long and has 212 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:01:18] 24 0.851s 'A Danish film from 1999 is 99 minutes long and has 860 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:01:20] 25 2.089s 'A Danish film from 1992 is 90 minutes long and has 387 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.2}'
+[19:01:21] 26 1.055s 'A Danish film from 2013 is 76 minutes long and has 115 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:01:22] 27 0.854s 'A Danish film from 1949 is 114 minutes long and has 48 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.6}'
+[19:01:23] 28 0.892s 'A Danish film from 1965 is 103 minutes long and has 284 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.0}'
+[19:01:24] 29 1.191s 'A Danish film from 2017 is 90 minutes long and has 637 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.1}'
+[19:01:25] 30 1.188s 'A Danish film from 2002 is 90 minutes long and has 140 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:01:27] 31 1.174s 'A Danish film from 2005 is 88 minutes long and has 2172 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.8\n}'
+[19:01:28] 32 0.881s 'A Danish film from 2024 is 110 minutes long and has 444 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.2}'
+[19:01:28] 33 0.839s 'A Danish film from 2013 is 110 minutes long and has 2510 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.9\n}'
+[19:01:30] 34 0.98s 'A Danish film from 2010 is 75 minutes long and has 3147 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.0\n}'
+[19:01:31] 35 1.091s 'A Danish film from 2022 is 111 minutes long and has 346 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:01:32] 36 0.827s 'A Danish film from 1995 is 48 minutes long and has 15 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:01:33] 37 1.024s 'A Danish film from 2008 is 85 minutes long and has 548 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.4}'
+[19:01:34] 38 1.297s 'A Danish film from 2017 is 104 minutes long and has 3120 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:01:35] 39 1.135s 'A Danish film from 2011 is 98 minutes long and has 2700 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.7\n}'
+[19:01:37] 40 1.119s 'A Danish film from 1946 is 101 minutes long and has 36 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.8\n}'
+[19:01:38] 41 1.722s 'A Danish film from 2006 is 84 minutes long and has 460 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:01:39] 42 0.914s 'A Danish film from 2017 is 63 minutes long and has 7 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:01:40] 43 1.008s 'A Danish film from 2022 is 107 minutes long and has 437 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.9\n}'
+[19:01:41] 44 0.98s 'A Danish film from 2008 is 90 minutes long and has 445 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.3\n}'
+[19:01:42] 45 0.967s 'A Danish film from 2003 is 81 minutes long and has 595 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.6\n}'
+[19:01:43] 46 0.996s 'A Danish film from 1968 is 98 minutes long and has 447 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.3\n}'
+[19:01:44] 47 0.803s 'A Danish film from 2015 is 114 minutes long and has 1715 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.6}'
+[19:01:46] 48 1.66s 'A Danish film from 1948 is 81 minutes long and has 28 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.3\n}'
+[19:01:49] 49 2.659s 'A Danish film from 2011 is 73 minutes long and has 243 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.0}'
+[19:01:51] 50 1.541s 'A Danish film from 1940 is 95 minutes long and has 12 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.1\n}'
+[19:01:52] 51 1.182s 'A Danish film from 2015 is 83 minutes long and has 49 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.6\n}'
+[19:01:53] 52 1.005s 'A Danish film from 2002 is 94 minutes long and has 350 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:01:54] 53 0.875s 'A Danish film from 1971 is 93 minutes long and has 40 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 4.1}'
+[19:01:55] 54 0.814s 'A Danish film from 2026 is 118 minutes long and has 8161 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:01:56] 55 1.076s 'A Danish film from 1981 is 92 minutes long and has 215 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.9\n}'
+[19:01:57] 56 0.914s 'A Danish film from 2014 is 280 minutes long and has 28 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:01:58] 57 1.117s 'A Danish film from 2023 is 81 minutes long and has 196 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:02:00] 58 1.598s 'A Danish film from 2018 is 82 minutes long and has 235 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:02:01] 59 0.953s 'A Danish film from 2024 is 85 minutes long and has 481 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.5}'
+[19:02:02] 60 1.031s 'A Danish film from 1916 is 49 minutes long and has 9 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.8}'
+[19:02:03] 61 1.13s 'A Danish film from 1931 is 88 minutes long and has 23 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.1}'
+[19:02:04] 62 0.992s 'A Danish film from 2021 is 85 minutes long and has 783 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:02:06] 63 1.659s 'A Danish film from 1972 is 94 minutes long and has 61 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:02:10] 64 3.328s 'A Danish film from 1977 is 112 minutes long and has 29 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:02:12] 65 2.111s 'A Danish film from 1947 is 80 minutes long and has 27 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:02:14] 66 1.546s 'A Danish film from 2013 is 83 minutes long and has 397 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:02:16] 67 1.807s 'A Danish film from 2016 is 50 minutes long and has 23 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.5\n}'
+[19:02:17] 68 0.943s 'A Danish film from 2026 is 146 minutes long and has 11586 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.9\n}'
+[19:02:18] 69 0.833s 'A Danish film from 1951 is 105 minutes long and has 30 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:02:19] 70 1.284s 'A Danish film from 1919 is 92 minutes long and has 24 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.1\n}'
+[19:02:20] 71 1.009s 'A Danish film from 1999 is 100 minutes long and has 15 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:02:21] 72 0.927s 'A Danish film from 2024 is 96 minutes long and has 240 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.5}'
+[19:02:22] 73 0.853s 'A Danish film from 2011 is 14400 minutes long and has 106 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.6\n}'
+[19:02:23] 74 0.774s 'A Danish film from 1952 is 109 minutes long and has 29 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.3}'
+[19:02:24] 75 1.017s 'A Danish film from 1940 is 105 minutes long and has 27 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:02:25] 76 0.966s 'A Danish film from 1971 is 101 minutes long and has 2829 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 4.5}'
+[19:02:26] 77 0.908s 'A Danish film from 2022 is 82 minutes long and has 48 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:02:27] 78 1.044s 'A Danish film from 1997 is 107 minutes long and has 2372 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:02:29] 79 2.455s 'A Danish film from 2016 is 118 minutes long and has 113122 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:02:31] 80 1.314s 'A Danish film from 2013 is 90 minutes long and has 2301 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.9\n}'
+[19:02:33] 81 2.37s 'A Danish film from 2020 is 96 minutes long and has 98 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:02:34] 82 0.957s 'A Danish film from 1971 is 95 minutes long and has 218 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.5\n}'
+[19:02:37] 83 3.138s 'A Danish film from 1957 is 97 minutes long and has 99 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.9}'
+[19:02:40] 84 2.142s 'A Danish film from 2003 is 110 minutes long and has 561 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 7.3}'
+[19:02:41] 85 1.673s 'A Danish film from 1981 is 58 minutes long and has 258 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.2\n}'
+[19:02:42] 86 0.975s 'A Danish film from 2022 is 97 minutes long and has 381 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:02:43] 87 0.92s 'A Danish film from 2007 is 85 minutes long and has 1473 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:02:45] 88 1.12s 'A Danish film from 2023 is 75 minutes long and has 17 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:02:46] 89 1.111s 'A Danish film from 1994 is 88 minutes long and has 23 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.4\n}'
+[19:02:48] 90 2.517s 'A Danish film from 1996 is 103 minutes long and has 404 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:02:49] 91 1.108s 'A Danish film from 1950 is 101 minutes long and has 237 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:02:51] 92 1.137s 'A Danish film from 1968 is 91 minutes long and has 102 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 4.7\n}'
+[19:02:53] 93 1.915s 'A Danish film from 2010 is 93 minutes long and has 453 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.1\n}'
+[19:02:54] 94 1.179s 'A Danish film from 2017 is 100 minutes long and has 927 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:02:55] 95 0.876s 'A Danish film from 2021 is 104 minutes long and has 2617 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:02:56] 96 0.849s 'A Danish film from 2018 is 96 minutes long and has 414 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.3\n}'
+[19:02:57] 97 0.923s 'A Danish film from 1941 is 102 minutes long and has 24 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:02:58] 98 0.779s 'A Danish film from 1966 is 114 minutes long and has 631 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.3}'
+[19:02:59] 99 1.656s 'A Danish film from 1962 is 84 minutes long and has 744 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.6\n}'
+[19:03:02] 100 2.309s 'A Danish film from 2004 is 98 minutes long and has 882 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.8\n}'
+[19:03:04] 101 2.517s 'A Danish film from 2010 is 80 minutes long and has 65 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.0\n}'
+[19:03:06] 102 1.254s 'A Danish film from 1934 is 108 minutes long and has 21 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.5\n}'
+[19:03:09] 103 2.719s 'A Danish film from 2009 is 104 minutes long and has 249 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:03:10] 104 0.9s 'A Danish film from 1988 is 78 minutes long and has 252 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:03:11] 105 0.958s 'A Danish film from 1973 is 110 minutes long and has 6 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.5}'
+[19:03:12] 106 1.488s 'A Danish film from 2009 is 147 minutes long and has 78628 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.1\n}'
+[19:03:14] 107 1.181s 'A Danish film from 2000 is 98 minutes long and has 51 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.3\n}'
+[19:03:16] 108 2.129s 'A Danish film from 1936 is 95 minutes long and has 26 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:03:19] 109 2.932s 'A Danish film from 1995 is 108 minutes long and has 1060 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:03:20] 110 0.866s 'A Danish film from 1971 is 84 minutes long and has 62 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.9\n}'
+[19:03:21] 111 0.982s 'A Danish film from 1947 is 78 minutes long and has 24 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:03:23] 112 2.551s 'A Danish film from 2015 is 70 minutes long and has 112 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.7\n}'
+[19:03:25] 113 1.661s 'A Danish film from 2014 is 120 minutes long and has 74014 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.1\n}'
+[19:03:27] 114 1.699s 'A Danish film from 1972 is 104 minutes long and has 161 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:03:29] 115 1.95s 'A Danish film from 2016 is 104 minutes long and has 10 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:03:30] 116 1.081s 'A Danish film from 1956 is 100 minutes long and has 44 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.0}'
+[19:03:32] 117 1.404s 'A Danish film from 1942 is 102 minutes long and has 16 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:03:33] 118 1.399s 'A Danish film from 2015 is 58 minutes long and has 42 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:03:35] 119 1.618s 'A Danish film from 2017 is 117 minutes long and has 1222 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.9\n}'
+[19:03:36] 120 1.058s 'A Danish film from 2022 is 105 minutes long and has 2394 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:03:37] 121 1.135s 'A Danish film from 1956 is 99 minutes long and has 54 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.1}'
+[19:03:38] 122 0.92s 'A Danish film from 1991 is 70 minutes long and has 304 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:03:39] 123 1.141s 'A Danish film from 1985 is 106 minutes long and has 23 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.5\n}'
+[19:03:41] 124 1.385s 'A Danish film from 2022 is 104 minutes long and has 16898 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.8\n}'
+[19:03:42] 125 0.84s 'A Danish film from 1998 is 90 minutes long and has 82 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:03:43] 126 0.957s 'A Danish film from 2024 is 90 minutes long and has 505 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.2}'
+[19:03:45] 127 2.578s 'A Danish film from 1971 is 101 minutes long and has 32 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 4.9\n}'
+[19:03:50] 128 4.493s 'A Danish film from 2002 is 100 minutes long and has 38 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:03:55] 129 4.295s 'A Danish film from 1977 is 105 minutes long and has 76 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:03:56] 130 1.688s 'A Danish film from 2009 is 97 minutes long and has 2193 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:03:57] 131 0.969s 'A Danish film from 1988 is 95 minutes long and has 402 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.6\n}'
+[19:03:59] 132 1.026s 'A Danish film from 1998 is 75 minutes long and has 221 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:04:02] 133 3.16s 'A Danish film from 2006 is 105 minutes long and has 1328 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:04:04] 134 2.118s 'A Danish film from 2016 is 52 minutes long and has 10 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.8\n}'
+[19:04:05] 135 1.037s 'A Danish film from 1980 is 83 minutes long and has 548 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:04:07] 136 1.582s 'A Danish film from 2012 is 103 minutes long and has 18132 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.3\n}'
+[19:04:10] 137 2.995s 'A Danish film from 1971 is 107 minutes long and has 390 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:04:13] 138 3.083s 'A Danish film from 2019 is 59 minutes long and has 26 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:04:17] 139 4.224s 'A Danish film from 2011 is 93 minutes long and has 173 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:04:19] 140 1.672s 'A Danish film from 1963 is 93 minutes long and has 52 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.3\n}'
+[19:04:20] 141 1.392s 'A Danish film from 2002 is 115 minutes long and has 195 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:04:22] 142 1.092s 'A Danish film from 2023 is 100 minutes long and has 1195 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.5}'
+[19:04:23] 143 1.03s 'A Danish film from 2019 is 96 minutes long and has 145 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:04:24] 144 1.239s 'A Danish film from 2019 is 112 minutes long and has 1144 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:04:25] 145 0.973s 'A Danish film from 1950 is 75 minutes long and has 23 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:04:26] 146 1.052s 'A Danish film from 2005 is 103 minutes long and has 2779 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.7\n}'
+[19:04:30] 147 3.362s 'A Danish film from 2007 is 55 minutes long and has 17 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.1\n}'
+[19:04:31] 148 1.353s 'A Danish film from 1998 is 88 minutes long and has 133 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.2\n}'
+[19:04:32] 149 0.858s 'A Danish film from 2017 is 79 minutes long and has 257 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.7}'
+[19:04:33] 150 0.915s 'A Danish film from 2012 is 75 minutes long and has 206 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.3\n}'
+[19:04:34] 151 0.943s 'A Danish film from 2006 is 90 minutes long and has 184 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.5\n}'
+[19:04:35] 152 1.047s 'A Danish film from 2016 is 105 minutes long and has 465 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.8\n}'
+[19:04:36] 153 0.937s 'A Danish film from 2015 is 68 minutes long and has 69 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.6\n}'
+[19:04:37] 154 1.017s 'A Danish film from 2007 is 128 minutes long and has 24502 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.1\n}'
+[19:04:39] 155 1.048s 'A Danish film from 2011 is 130 minutes long and has 211195 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:04:40] 156 1.448s 'A Danish film from 1927 is 92 minutes long and has 20 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:04:42] 157 1.309s 'A Danish film from 1971 is 54 minutes long and has 57 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 4.2\n}'
+[19:04:43] 158 1.32s 'A Danish film from 2006 is 109 minutes long and has 3082 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.6\n}'
+[19:04:44] 159 0.878s 'A Danish film from 2007 is 87 minutes long and has 476 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.4}'
+[19:04:45] 160 0.969s 'A Danish film from 1939 is 99 minutes long and has 32 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.6\n}'
+[19:04:46] 161 1.165s 'A Danish film from 1942 is 106 minutes long and has 137 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:04:47] 162 0.908s 'A Danish film from 2005 is 76 minutes long and has 1820 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.9\n}'
+[19:04:48] 163 1.405s 'A Danish film from 2021 is 85 minutes long and has 636 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.3\n}'
+[19:04:50] 164 1.01s 'A Danish film from 2007 is 111 minutes long and has 181 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:04:51] 165 0.943s 'A Danish film from 2000 is 108 minutes long and has 14555 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.4\n}'
+[19:04:51] 166 0.909s 'A Danish film from 1963 is 101 minutes long and has 87 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:04:53] 167 1.077s 'A Danish film from 2004 is 85 minutes long and has 643 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.8\n}'
+[19:04:54] 168 0.94s 'A Danish film from 2007 is 102 minutes long and has 1966 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.8\n}'
+[19:04:55] 169 1.258s 'A Danish film from 2012 is 77 minutes long and has 72 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.3\n}'
+[19:04:56] 170 1.003s 'A Danish film from 1991 is 108 minutes long and has 1005 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:04:57] 171 0.854s 'A Danish film from 1959 is 83 minutes long and has 126 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.7\n}'
+[19:04:58] 172 0.97s 'A Danish film from 1987 is 89 minutes long and has 13 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:04:59] 173 1.214s 'A Danish film from 2011 is 114 minutes long and has 279 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.3\n}'
+[19:05:00] 174 1.004s 'A Danish film from 2014 is 85 minutes long and has 101 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:05:01] 175 1.027s 'A Danish film from 2012 is 78 minutes long and has 335 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.7\n}'
+[19:05:03] 176 1.14s 'A Danish film from 2021 is 75 minutes long and has 212 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.0}'
+[19:05:04] 177 1.061s 'A Danish film from 2010 is 90 minutes long and has 277 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:05:05] 178 1.007s 'A Danish film from 1979 is 83 minutes long and has 144 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:05:06] 179 0.994s 'A Danish film from 2009 is 88 minutes long and has 679 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.8\n}'
+[19:05:07] 180 0.946s 'A Danish film from 2009 is 94 minutes long and has 391 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.8\n}'
+[19:05:08] 181 0.998s 'A Danish film from 1992 is 91 minutes long and has 986 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:05:10] 182 1.925s 'A Danish film from 2026 is 99 minutes long and has 91 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:05:13] 183 2.705s 'A Danish film from 1990 is 76 minutes long and has 83 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:05:16] 184 2.041s 'A Danish film from 2005 is 103 minutes long and has 11 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:05:17] 185 1.362s 'A Danish film from 1955 is 103 minutes long and has 37 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:05:18] 186 1.13s 'A Danish film from 1990 is 68 minutes long and has 1002 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:05:20] 187 2.008s 'A Danish film from 1915 is 56 minutes long and has 25 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:05:22] 188 1.07s 'A Danish film from 2012 is 58 minutes long and has 159 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:05:23] 189 0.948s 'A Danish film from 2009 is 60 minutes long and has 19 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:05:24] 190 1.318s 'A Danish film from 2009 is 60 minutes long and has 264 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:05:28] 191 3.43s 'A Danish film from 1973 is 101 minutes long and has 183 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:05:29] 192 1.257s 'A Danish film from 2026 is 103 minutes long and has 537 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.5}'
+[19:05:30] 193 0.827s 'A Danish film from 1959 is 103 minutes long and has 1007 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.9}'
+[19:05:31] 194 1.005s 'A Danish film from 1984 is 81 minutes long and has 74 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:05:32] 195 0.976s 'A Danish film from 1916 is 66 minutes long and has 20 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.9\n}'
+[19:05:33] 196 0.891s 'A Danish film from 1973 is 87 minutes long and has 236 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.6}'
+[19:05:34] 197 1.027s 'A Danish film from 1950 is 89 minutes long and has 39 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:05:38] 198 3.267s 'A Danish film from 1996 is 82 minutes long and has 32 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:05:39] 199 1.566s 'A Danish film from 2017 is 57 minutes long and has 9 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.5\n}'
+[19:05:42] 200 2.372s 'A Danish film from 2022 is 97 minutes long and has 1662 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.6\n}'
+[19:05:44] 201 2.406s 'A Danish film from 1994 is 107 minutes long and has 21014 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.2}'
+[19:05:46] 202 1.254s 'A Danish film from 2000 is 88 minutes long and has 10287 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.2\n}'
+[19:05:47] 203 0.714s 'A Danish film from 1986 is 79 minutes long and has 165 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.5}'
+[19:05:49] 204 2.383s 'A Danish film from 2024 is 84 minutes long and has 522 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:05:53] 205 4.269s 'A Danish film from 1995 is 77 minutes long and has 1404 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:05:58] 206 4.54s 'A Danish film from 1956 is 107 minutes long and has 192 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:06:01] 207 2.34s 'A Danish film from 2018 is 76 minutes long and has 104 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:06:02] 208 1.563s 'A Danish film from 1958 is 122 minutes long and has 505 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.6}'
+[19:06:04] 209 1.352s 'A Danish film from 2010 is 52 minutes long and has 44 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 4.5\n}'
+[19:06:06] 210 1.778s 'A Danish film from 1945 is 86 minutes long and has 17 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:06:07] 211 1.495s 'A Danish film from 1973 is 99 minutes long and has 75 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.6\n}'
+[19:06:08] 212 0.894s 'A Danish film from 1968 is 86 minutes long and has 26 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 4.4}'
+[19:06:10] 213 1.249s 'A Danish film from 2011 is 90 minutes long and has 1252 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:06:11] 214 0.935s 'A Danish film from 1966 is 88 minutes long and has 257 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.2}'
+[19:06:12] 215 1.128s 'A Danish film from 2024 is 90 minutes long and has 358 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:06:14] 216 2.2s 'A Danish film from 2016 is 86 minutes long and has 205 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:06:16] 217 1.466s 'A Danish film from 2017 is 107 minutes long and has 6476 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.2}'
+[19:06:17] 218 0.846s 'A Danish film from 1961 is 105 minutes long and has 570 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:06:18] 219 1.21s 'A Danish film from 1944 is 98 minutes long and has 41 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:06:19] 220 1.253s 'A Danish film from 2000 is 80 minutes long and has 8386 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.2\n}'
+[19:06:20] 221 0.852s 'A Danish film from 2009 is 75 minutes long and has 182 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.5}'
+[19:06:21] 222 1.025s 'A Danish film from 1922 is 107 minutes long and has 19877 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:06:22] 223 1.042s 'A Danish film from 2018 is 105 minutes long and has 64 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.1\n}'
+[19:06:23] 224 0.957s 'A Danish film from 2020 is 95 minutes long and has 3195 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.1}'
+[19:06:25] 225 1.433s 'A Danish film from 1985 is 53 minutes long and has 23 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.3\n}'
+[19:06:27] 226 1.863s 'A Danish film from 1913 is 58 minutes long and has 48 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.7}'
+[19:06:31] 227 4.248s 'A Danish film from 1987 is 94 minutes long and has 629 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:06:33] 228 1.59s 'A Danish film from 2014 is 90 minutes long and has 923 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:06:35] 229 1.424s 'A Danish film from 2001 is 77 minutes long and has 493 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.8\n}'
+[19:06:36] 230 1.317s 'A Danish film from 2024 is 115 minutes long and has 21532 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:06:37] 231 1.262s 'A Danish film from 2013 is 120 minutes long and has 12 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:06:39] 232 1.263s 'A Danish film from 2016 is 75 minutes long and has 8 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.9\n}'
+[19:06:40] 233 1.157s 'A Danish film from 1961 is 84 minutes long and has 26 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.3\n}'
+[19:06:41] 234 0.951s 'A Danish film from 2009 is 80 minutes long and has 231 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 7.0}'
+[19:06:42] 235 0.997s 'A Danish film from 1986 is 82 minutes long and has 29 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.9\n}'
+[19:06:43] 236 0.977s 'A Danish film from 2018 is 84 minutes long and has 85 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:06:44] 237 0.9s 'A Danish film from 2003 is 70 minutes long and has 370 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:06:45] 238 0.966s 'A Danish film from 2002 is 85 minutes long and has 345 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:06:48] 239 3.253s 'A Danish film from 2014 is 76 minutes long and has 115 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:06:51] 240 2.874s 'A Danish film from 1965 is 95 minutes long and has 684 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:06:53] 241 2.081s 'A Danish film from 1995 is 86 minutes long and has 476 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:06:55] 242 1.978s 'A Danish film from 2022 is 80 minutes long and has 557 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.2\n}'
+[19:06:57] 243 1.069s 'A Danish film from 1969 is 98 minutes long and has 9 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:06:58] 244 1.088s 'A Danish film from 1994 is 110 minutes long and has 34 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:06:59] 245 1.129s 'A Danish film from 1996 is 90 minutes long and has 1710 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:07:00] 246 0.986s 'A Danish film from 1996 is 48 minutes long and has 12 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.9\n}'
+[19:07:02] 247 1.637s 'A Danish film from 1992 is 83 minutes long and has 544 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.2}'
+[19:07:03] 248 1.404s 'A Danish film from 1935 is 92 minutes long and has 30 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:07:05] 249 1.509s 'A Danish film from 2014 is 70 minutes long and has 17 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.5\n}'
+[19:07:06] 250 1.031s 'A Danish film from 2017 is 101 minutes long and has 36110 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:07:07] 251 1.012s 'A Danish film from 1961 is 98 minutes long and has 45 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.5\n}'
+[19:07:09] 252 1.615s 'A Danish film from 2008 is 80 minutes long and has 189 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:07:11] 253 1.544s 'A Danish film from 2014 is 86 minutes long and has 1347 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:07:12] 254 0.928s 'A Danish film from 2014 is 90 minutes long and has 18092 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 7.1}'
+[19:07:15] 255 3.406s 'A Danish film from 2010 is 102 minutes long and has 1381 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.2\n}'
+[19:07:18] 256 2.539s 'A Danish film from 1992 is 114 minutes long and has 810 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:07:19] 257 1.414s 'A Danish film from 2006 is 58 minutes long and has 128 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.6\n}'
+[19:07:20] 258 1.001s 'A Danish film from 1967 is 80 minutes long and has 187 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.3}'
+[19:07:22] 259 1.101s 'A Danish film from 2024 is 98 minutes long and has 1054 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.0}'
+[19:07:23] 260 1.089s 'A Danish film from 2011 is 88 minutes long and has 151 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:07:26] 261 2.84s 'A Danish film from 2012 is 85 minutes long and has 188 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.2}'
+[19:07:27] 262 1.115s 'A Danish film from 2023 is 102 minutes long and has 319 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:07:28] 263 1.261s 'A Danish film from 2010 is 300 minutes long and has 523 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:07:32] 264 3.319s 'A Danish film from 2010 is 90 minutes long and has 149 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.0\n}'
+[19:07:33] 265 1.307s 'A Danish film from 2012 is 75 minutes long and has 151 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.3\n}'
+[19:07:36] 266 3.153s 'A Danish film from 1984 is 94 minutes long and has 52 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:07:38] 267 1.091s 'A Danish film from 2000 is 140 minutes long and has 125953 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.5\n}'
+[19:07:39] 268 1.113s 'A Danish film from 2025 is 96 minutes long and has 2579 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.4\n}'
+[19:07:40] 269 1.469s 'A Danish film from 2008 is 82 minutes long and has 26 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.6\n}'
+[19:07:42] 270 1.286s 'A Danish film from 1998 is 87 minutes long and has 986 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:07:43] 271 1.53s 'A Danish film from 2011 is 100 minutes long and has 247 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:07:45] 272 1.517s 'A Danish film from 2016 is 81 minutes long and has 14 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 8.9\n}'
+[19:07:46] 273 1.016s 'A Danish film from 1919 is 89 minutes long and has 1183 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.3\n}'
+[19:07:47] 274 1.287s 'A Danish film from 2006 is 91 minutes long and has 3069 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:07:48] 275 0.882s 'A Danish film from 1987 is 100 minutes long and has 2287 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:07:50] 276 1.559s 'A Danish film from 1951 is 99 minutes long and has 176 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:07:52] 277 1.876s 'A Danish film from 2010 is 86 minutes long and has 451 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.1\n}'
+[19:07:53] 278 1.275s 'A Danish film from 2015 is 93 minutes long and has 5297 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.7}'
+[19:07:54] 279 1.153s 'A Danish film from 2024 is 105 minutes long and has 704 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.4}'
+[19:07:56] 280 1.155s 'A Danish film from 2014 is 84 minutes long and has 85 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.9\n}'
+[19:07:57] 281 1.027s 'A Danish film from 2014 is 85 minutes long and has 179 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.8}'
+[19:07:58] 282 1.056s 'A Danish film from 2022 is 152 minutes long and has 1176 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.9\n}'
+[19:07:59] 283 0.948s 'A Danish film from 2023 is 95 minutes long and has 4313 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:08:00] 284 1.175s 'A Danish film from 2007 is 80 minutes long and has 7 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:08:01] 285 1.269s 'A Danish film from 1972 is 67 minutes long and has 17 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:08:03] 286 1.128s 'A Danish film from 1961 is 100 minutes long and has 447 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:08:04] 287 1.076s 'A Danish film from 2018 is 105 minutes long and has 2076 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.8\n}'
+[19:08:07] 288 3.033s 'A Danish film from 2009 is 81 minutes long and has 96 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:08:08] 289 1.135s 'A Danish film from 1997 is 90 minutes long and has 484 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.3\n}'
+[19:08:10] 290 2.149s 'A Danish film from 1987 is 82 minutes long and has 555 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.1\n}'
+[19:08:11] 291 0.909s 'A Danish film from 2015 is 107 minutes long and has 1097 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.6\n}'
+[19:08:12] 292 1.193s 'A Danish film from 2010 is 58 minutes long and has 9 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 4.8\n}'
+[19:08:13] 293 0.924s 'A Danish film from 2016 is 99 minutes long and has 6596 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.6\n}'
+[19:08:14] 294 0.979s 'A Danish film from 1965 is 112 minutes long and has 123 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.9}'
+[19:08:16] 295 1.255s 'A Danish film from 2014 is 89 minutes long and has 931 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:08:17] 296 1.173s 'A Danish film from 2021 is 92 minutes long and has 273 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:08:20] 297 3.224s 'A Danish film from 2017 is 67 minutes long and has 28 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.5}'
+[19:08:23] 298 2.326s 'A Danish film from 2021 is 102 minutes long and has 5504 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.6}'
+[19:08:24] 299 1.334s 'A Danish film from 2012 is 81 minutes long and has 144 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:08:25] 300 1.146s 'A Danish film from 2015 is 96 minutes long and has 4576 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.6}'
+[19:08:27] 301 1.064s 'A Danish film from 2017 is 100 minutes long and has 36995 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:08:28] 302 0.94s 'A Danish film from 1995 is 88 minutes long and has 3561 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:08:29] 303 0.939s 'A Danish film from 1987 is 157 minutes long and has 12880 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:08:30] 304 1.005s 'A Danish film from 1970 is 105 minutes long and has 84 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.0\n}'
+[19:08:31] 305 1.385s 'A Danish film from 1996 is 92 minutes long and has 37 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:08:33] 306 1.667s 'A Danish film from 1959 is 92 minutes long and has 223 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:08:34] 307 1.13s 'A Danish film from 2023 is 108 minutes long and has 1146 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:08:35] 308 0.998s 'A Danish film from 1970 is 100 minutes long and has 516 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 4.9\n}'
+[19:08:36] 309 1.049s 'A Danish film from 1993 is 79 minutes long and has 19 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.6\n}'
+[19:08:38] 310 1.503s 'A Danish film from 1959 is 93 minutes long and has 206 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.9}'
+[19:08:40] 311 2.021s 'A Danish film from 2013 is 83 minutes long and has 70 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.8\n}'
+[19:08:42] 312 2.073s 'A Danish film from 2006 is 90 minutes long and has 1185 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.7\n}'
+[19:08:43] 313 0.972s 'A Danish film from 2016 is 80 minutes long and has 72 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:08:44] 314 0.959s 'A Danish film from 1958 is 87 minutes long and has 507 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.0}'
+[19:08:47] 315 3.095s 'A Danish film from 1922 is 65 minutes long and has 10 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:08:49] 316 1.47s 'A Danish film from 2005 is 80 minutes long and has 27 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.7\n}'
+[19:08:50] 317 1.238s 'A Danish film from 2009 is 90 minutes long and has 66 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.2\n}'
+[19:08:51] 318 1.2s 'A Danish film from 2011 is 93 minutes long and has 4413 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.7\n}'
+[19:08:52] 319 0.839s 'A Danish film from 1948 is 90 minutes long and has 36 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:08:54] 320 1.296s 'A Danish film from 1933 is 86 minutes long and has 30 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.5\n}'
+[19:08:56] 321 1.953s 'A Danish film from 2005 is 85 minutes long and has 212 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.8}'
+[19:08:59] 322 2.826s 'A Danish film from 1981 is 96 minutes long and has 49 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:09:00] 323 1.615s 'A Danish film from 1913 is 92 minutes long and has 11 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.7\n}'
+[19:09:03] 324 2.396s 'A Danish film from 2014 is 105 minutes long and has 2809 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.1\n}'
+[19:09:05] 325 2.409s 'A Danish film from 1985 is 107 minutes long and has 311 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.5\n}'
+[19:09:07] 326 1.25s 'A Danish film from 1997 is 109 minutes long and has 197 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:09:08] 327 1.545s 'A Danish film from 2010 is 75 minutes long and has 931 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.1\n}'
+[19:09:10] 328 1.474s 'A Danish film from 1941 is 97 minutes long and has 59 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:09:11] 329 1.148s 'A Danish film from 1918 is 47 minutes long and has 11 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.1\n}'
+[19:09:13] 330 1.233s 'A Danish film from 2023 is 106 minutes long and has 115 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:09:14] 331 0.934s 'A Danish film from 1990 is 88 minutes long and has 51 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:09:15] 332 1.151s 'A Danish film from 1956 is 97 minutes long and has 326 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.1\n}'
+[19:09:16] 333 0.982s 'A Danish film from 1965 is 97 minutes long and has 45 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:09:17] 334 1.299s 'A Danish film from 1998 is 50 minutes long and has 22 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.5}'
+[19:09:21] 335 3.148s 'A Danish film from 2019 is 106 minutes long and has 933 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:09:23] 336 1.7s 'A Danish film from 2003 is 90 minutes long and has 23085 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:09:25] 337 1.902s 'A Danish film from 1912 is 43 minutes long and has 89 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.9\n}'
+[19:09:26] 338 1.006s 'A Danish film from 1971 is 94 minutes long and has 12 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:09:29] 339 3.237s 'A Danish film from 2022 is 101 minutes long and has 201 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.8\n}'
+[19:09:30] 340 1.139s 'A Danish film from 2005 is 88 minutes long and has 17 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.7\n}'
+[19:09:31] 341 1.007s 'A Danish film from 1964 is 93 minutes long and has 481 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:09:32] 342 1.103s 'A Danish film from 2013 is 72 minutes long and has 12 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.5}'
+[19:09:34] 343 1.931s 'A Danish film from 2003 is 85 minutes long and has 177 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.6\n}'
+[19:09:36] 344 1.39s 'A Danish film from 1977 is 106 minutes long and has 415 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:09:39] 345 2.566s 'A Danish film from 2018 is 59 minutes long and has 19 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:09:40] 346 0.978s 'A Danish film from 1979 is 89 minutes long and has 44 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.5}'
+[19:09:41] 347 1.042s 'A Danish film from 1989 is 90 minutes long and has 1162 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:09:42] 348 1.011s 'A Danish film from 2002 is 113 minutes long and has 11830 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:09:43] 349 1.128s 'A Danish film from 1944 is 83 minutes long and has 54 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.3}'
+[19:09:45] 350 1.378s 'A Danish film from 1915 is 62 minutes long and has 113 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:09:49] 351 4.143s 'A Danish film from 2008 is 136 minutes long and has 21114 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.5}'
+[19:09:51] 352 2.426s 'A Danish film from 1968 is 79 minutes long and has 5583 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.7\n}'
+[19:09:54] 353 2.87s 'A Danish film from 2021 is 84 minutes long and has 87 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:09:56] 354 1.034s 'A Danish film from 2023 is 123 minutes long and has 1269 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:09:57] 355 1.198s 'A Danish film from 1963 is 77 minutes long and has 25 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.9\n}'
+[19:09:58] 356 1.383s 'A Danish film from 1942 is 95 minutes long and has 25 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.1\n}'
+[19:10:00] 357 1.056s 'A Danish film from 1926 is 97 minutes long and has 8 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.6\n}'
+[19:10:02] 358 2.373s 'A Danish film from 1995 is 87 minutes long and has 37 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.9\n}'
+[19:10:04] 359 1.287s 'A Danish film from 2026 is 85 minutes long and has 37 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.5}'
+[19:10:06] 360 2.374s 'A Danish film from 2006 is 58 minutes long and has 25 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.0}'
+[19:10:08] 361 1.628s 'A Danish film from 2012 is 96 minutes long and has 243 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:10:09] 362 0.99s 'A Danish film from 1977 is 95 minutes long and has 20 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:10:10] 363 1.002s 'A Danish film from 2018 is 88 minutes long and has 209 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.3\n}'
+[19:10:11] 364 1.17s 'A Danish film from 1986 is 98 minutes long and has 481 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:10:12] 365 1.175s 'A Danish film from 2005 is 105 minutes long and has 10789 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.8\n}'
+[19:10:13] 366 1.045s 'A Danish film from 1981 is 93 minutes long and has 5053 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.9\n}'
+[19:10:15] 367 0.984s 'A Danish film from 1976 is 100 minutes long and has 229 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:10:16] 368 1.115s 'A Danish film from 2012 is 79 minutes long and has 225 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:10:19] 369 3.19s 'A Danish film from 2015 is 55 minutes long and has 8 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.3\n}'
+[19:10:20] 370 1.02s 'A Danish film from 2024 is 85 minutes long and has 59 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.5}'
+[19:10:21] 371 1.295s 'A Danish film from 1930 is 92 minutes long and has 32 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:10:22] 372 0.86s 'A Danish film from 2015 is 80 minutes long and has 158 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.6}'
+[19:10:26] 373 3.469s 'A Danish film from 1979 is 105 minutes long and has 2006 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.8\n}'
+[19:10:27] 374 1.111s 'A Danish film from 1943 is 91 minutes long and has 24 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:10:28] 375 1.066s 'A Danish film from 2004 is 132 minutes long and has 19490 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 7.5}'
+[19:10:30] 376 1.766s 'A Danish film from 2012 is 159 minutes long and has 45172 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.5\n}'
+[19:10:33] 377 3.082s 'A Danish film from 2017 is 82 minutes long and has 147 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:10:38] 378 4.517s 'A Danish film from 1970 is 101 minutes long and has 8 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 4.6\n}'
+[19:10:40] 379 1.671s 'A Danish film from 1971 is 101 minutes long and has 527 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:10:41] 380 0.979s 'A Danish film from 2019 is 84 minutes long and has 12 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:10:44] 381 2.889s 'A Danish film from 1932 is 87 minutes long and has 48 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 4.4\n}'
+[19:10:45] 382 1.067s 'A Danish film from 1990 is 64 minutes long and has 18 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:10:46] 383 0.935s 'A Danish film from 2019 is 60 minutes long and has 118 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:10:47] 384 0.954s 'A Danish film from 1913 is 56 minutes long and has 57 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.7\n}'
+[19:10:49] 385 1.143s 'A Danish film from 2014 is 99 minutes long and has 386 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:10:50] 386 0.988s 'A Danish film from 1955 is 88 minutes long and has 20 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:10:52] 387 1.96s 'A Danish film from 1989 is 96 minutes long and has 114 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:10:53] 388 1.176s 'A Danish film from 2021 is 120 minutes long and has 422 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:10:54] 389 0.977s 'A Danish film from 1960 is 83 minutes long and has 19 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.5\n}'
+[19:10:55] 390 1.188s 'A Danish film from 2022 is 80 minutes long and has 14 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.2\n}'
+[19:10:56] 391 1.0s 'A Danish film from 2019 is 86 minutes long and has 3123 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:11:00] 392 2.833s 'A Danish film from 2009 is 110 minutes long and has 1416 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:11:02] 393 2.037s 'A Danish film from 1988 is 94 minutes long and has 187 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.5}'
+[19:11:06] 394 3.894s 'A Danish film from 1965 is 105 minutes long and has 706 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:11:10] 395 3.663s 'A Danish film from 2013 is 83 minutes long and has 40 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 4.5\n}'
+[19:11:11] 396 1.485s 'A Danish film from 2019 is 106 minutes long and has 87916 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:11:13] 397 1.015s 'A Danish film from 2009 is 99 minutes long and has 5400 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:11:14] 398 1.162s 'A Danish film from 1968 is 91 minutes long and has 470 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.0\n}'
+[19:11:15] 399 0.965s 'A Danish film from 1999 is 51 minutes long and has 9 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.5}'
+[19:11:16] 400 1.255s 'A Danish film from 1963 is 91 minutes long and has 96 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:11:18] 401 1.188s 'A Danish film from 2018 is 173 minutes long and has 2344 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.6\n}'
+[19:11:19] 402 0.949s 'A Danish film from 1993 is 75 minutes long and has 274 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:11:20] 403 1.053s 'A Danish film from 2025 is 90 minutes long and has 13922 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.2\n}'
+[19:11:21] 404 1.083s 'A Danish film from 1975 is 120 minutes long and has 46 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.3}'
+[19:11:23] 405 2.012s 'A Danish film from 1974 is 99 minutes long and has 525 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.9\n}'
+[19:11:26] 406 2.862s 'A Danish film from 1937 is 113 minutes long and has 22 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.3\n}'
+[19:11:29] 407 3.032s 'A Danish film from 2016 is 100 minutes long and has 64 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 7.0}'
+[19:11:31] 408 2.024s 'A Danish film from 1980 is 94 minutes long and has 43 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.5\n}'
+[19:11:33] 409 1.471s 'A Danish film from 2025 is 109 minutes long and has 51165 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.6\n}'
+[19:11:35] 410 1.345s 'A Danish film from 1970 is 94 minutes long and has 26 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 4.7\n}'
+[19:11:36] 411 1.016s 'A Danish film from 2016 is 99 minutes long and has 763 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.5}'
+[19:11:37] 412 1.599s 'A Danish film from 2017 is 101 minutes long and has 60 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.5}'
+[19:11:39] 413 1.674s 'A Danish film from 2014 is 58 minutes long and has 17 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.1\n}'
+[19:11:41] 414 1.436s 'A Danish film from 2017 is 100 minutes long and has 117 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:11:42] 415 1.037s 'A Danish film from 2019 is 103 minutes long and has 1184 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.3\n}'
+[19:11:43] 416 1.484s 'A Danish film from 1961 is 109 minutes long and has 55 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:11:45] 417 1.303s 'A Danish film from 2022 is 149 minutes long and has 222544 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.2\n}'
+[19:11:47] 418 1.974s 'A Danish film from 1976 is 87 minutes long and has 210 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:11:48] 419 1.48s 'A Danish film from 1961 is 108 minutes long and has 101 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.5\n}'
+[19:11:50] 420 1.698s 'A Danish film from 1955 is 91 minutes long and has 44 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:11:54] 421 3.203s 'A Danish film from 2003 is 70 minutes long and has 4386 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.2\n}'
+[19:11:55] 422 0.975s 'A Danish film from 2003 is 90 minutes long and has 9910 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.4\n}'
+[19:11:57] 423 2.518s 'A Danish film from 2007 is 75 minutes long and has 353 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:12:00] 424 2.666s 'A Danish film from 2026 is 105 minutes long and has 317 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.5}'
+[19:12:02] 425 1.526s 'A Danish film from 1943 is 92 minutes long and has 41 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.1\n}'
+[19:12:03] 426 1.161s 'A Danish film from 1917 is 67 minutes long and has 12 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:12:05] 427 1.624s 'A Danish film from 2009 is 104 minutes long and has 147064 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 7.1}'
+[19:12:06] 428 1.177s 'A Danish film from 1999 is 60 minutes long and has 16 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.5\n}'
+[19:12:07] 429 1.398s 'A Danish film from 1997 is 96 minutes long and has 478 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.2}'
+[19:12:10] 430 2.376s 'A Danish film from 2022 is 88 minutes long and has 18 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.4\n}'
+[19:12:14] 431 3.909s 'A Danish film from 1935 is 113 minutes long and has 23 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.5\n}'
+[19:12:16] 432 1.679s 'A Danish film from 1959 is 100 minutes long and has 222 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:12:17] 433 1.384s 'A Danish film from 2021 is 75 minutes long and has 1529 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:12:18] 434 0.918s 'A Danish film from 1976 is 81 minutes long and has 26 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 4.5\n}'
+[19:12:20] 435 1.031s 'A Danish film from 2011 is 88 minutes long and has 340 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.1}'
+[19:12:21] 436 1.003s 'A Danish film from 2017 is 80 minutes long and has 2198 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.1\n}'
+[19:12:22] 437 0.979s 'A Danish film from 1997 is 52 minutes long and has 397 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.8}'
+[19:12:23] 438 0.982s 'A Danish film from 1917 is 72 minutes long and has 22 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:12:24] 439 1.006s 'A Danish film from 1957 is 89 minutes long and has 17 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:12:25] 440 1.075s 'A Danish film from 1944 is 102 minutes long and has 74 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:12:27] 441 1.505s 'A Danish film from 1973 is 99 minutes long and has 12 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.2\n}'
+[19:12:30] 442 3.573s 'A Danish film from 2024 is 58 minutes long and has 37 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.0}'
+[19:12:33] 443 2.595s 'A Danish film from 2024 is 99 minutes long and has 1109 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.3\n}'
+[19:12:35] 444 1.563s 'A Danish film from 1999 is 94 minutes long and has 12014 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.1\n}'
+[19:12:36] 445 0.93s 'A Danish film from 1969 is 103 minutes long and has 2241 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:12:37] 446 1.36s 'A Danish film from 1934 is 96 minutes long and has 13 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.3\n}'
+[19:12:41] 447 3.692s 'A Danish film from 2012 is 110 minutes long and has 3530 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:12:43] 448 1.394s 'A Danish film from 2017 is 82 minutes long and has 7 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.1\n}'
+[19:12:44] 449 0.948s 'A Danish film from 1961 is 79 minutes long and has 73 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.6}'
+[19:12:45] 450 1.05s 'A Danish film from 2009 is 52 minutes long and has 18 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:12:48] 451 2.85s 'A Danish film from 2006 is 96 minutes long and has 3613 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:12:49] 452 1.305s 'A Danish film from 1958 is 107 minutes long and has 440 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.9\n}'
+[19:12:51] 453 1.4s 'A Danish film from 2014 is 46 minutes long and has 117 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.6\n}'
+[19:12:54] 454 2.939s 'A Danish film from 1989 is 46 minutes long and has 45 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:12:56] 455 2.077s 'A Danish film from 2021 is 95 minutes long and has 8 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.9\n}'
+[19:12:58] 456 1.775s 'A Danish film from 2024 is 90 minutes long and has 1303 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:13:02] 457 3.575s 'A Danish film from 2015 is 92 minutes long and has 707 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.7}'
+[19:13:03] 458 1.078s 'A Danish film from 2019 is 105 minutes long and has 2810 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:13:04] 459 1.126s 'A Danish film from 2016 is 90 minutes long and has 139 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.8\n}'
+[19:13:06] 460 1.354s 'A Danish film from 1980 is 97 minutes long and has 32 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:13:07] 461 1.04s 'A Danish film from 2008 is 96 minutes long and has 3027 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:13:08] 462 1.537s 'A Danish film from 2024 is 105 minutes long and has 7256 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:13:12] 463 3.122s 'A Danish film from 1975 is 100 minutes long and has 605 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:13:13] 464 1.475s 'A Danish film from 2016 is 94 minutes long and has 873 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.6\n}'
+[19:13:14] 465 1.069s 'A Danish film from 2011 is 85 minutes long and has 514 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.9\n}'
+[19:13:15] 466 0.941s 'A Danish film from 1966 is 98 minutes long and has 103 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.4\n}'
+[19:13:18] 467 3.011s 'A Danish film from 1990 is 46 minutes long and has 16 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:13:19] 468 0.952s 'A Danish film from 2020 is 117 minutes long and has 233537 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.2}'
+[19:13:24] 469 4.069s 'A Danish film from 1932 is 86 minutes long and has 27 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 4.5\n}'
+[19:13:26] 470 1.926s 'A Danish film from 2014 is 52 minutes long and has 21 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.0\n}'
+[19:13:27] 471 1.402s 'A Danish film from 2022 is 99 minutes long and has 9 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:13:28] 472 1.091s 'A Danish film from 1973 is 82 minutes long and has 8 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.5\n}'
+[19:13:30] 473 1.074s 'A Danish film from 1940 is 99 minutes long and has 74 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.3\n}'
+[19:13:31] 474 1.115s 'A Danish film from 1973 is 89 minutes long and has 505 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.5\n}'
+[19:13:34] 475 2.806s 'A Danish film from 2013 is 113 minutes long and has 20133 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:13:35] 476 1.305s 'A Danish film from 1955 is 99 minutes long and has 20 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:13:37] 477 1.383s 'A Danish film from 2011 is 72 minutes long and has 369 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:13:38] 478 1.359s 'A Danish film from 1942 is 94 minutes long and has 44 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:13:39] 479 1.164s 'A Danish film from 2015 is 78 minutes long and has 253 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.6\n}'
+[19:13:42] 480 2.09s 'A Danish film from 2019 is 109 minutes long and has 6488 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:13:44] 481 2.194s 'A Danish film from 1996 is 85 minutes long and has 254 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:13:45] 482 1.27s 'A Danish film from 1914 is 90 minutes long and has 796 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.9\n}'
+[19:13:46] 483 0.997s 'A Danish film from 1920 is 43 minutes long and has 7 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:13:48] 484 1.07s 'A Danish film from 2005 is 90 minutes long and has 736 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.4}'
+[19:13:51] 485 2.89s 'A Danish film from 2018 is 98 minutes long and has 82 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:13:52] 486 1.156s 'A Danish film from 1966 is 108 minutes long and has 73 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.0}'
+[19:13:53] 487 1.171s 'A Danish film from 2010 is 91 minutes long and has 1539 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 6.0}'
+[19:13:54] 488 1.038s 'A Danish film from 1958 is 88 minutes long and has 50 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:13:55] 489 0.96s 'A Danish film from 2011 is 97 minutes long and has 72 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:13:56] 490 0.978s 'A Danish film from 1957 is 116 minutes long and has 35 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:13:57] 491 1.017s 'A Danish film from 1940 is 95 minutes long and has 39 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:13:58] 492 0.872s 'A Danish film from 2018 is 81 minutes long and has 7868 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.6\n}'
+[19:13:59] 493 0.935s 'A Danish film from 2010 is 93 minutes long and has 16 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.0}'
+[19:14:00] 494 1.034s 'A Danish film from 2004 is 58 minutes long and has 16 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.0\n}'
+[19:14:02] 495 1.225s 'A Danish film from 1953 is 92 minutes long and has 23 IMDb votes. What IMDb rating would you predict?' -> '{"rating": 5.0}'
+[19:14:03] 496 1.153s 'A Danish film from 2014 is 75 minutes long and has 10 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:14:04] 497 1.04s 'A Danish film from 2018 is 125 minutes long and has 14100 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:14:08] 498 3.424s 'A Danish film from 2025 is 129 minutes long and has 2714 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.1\n}'
+[19:14:10] 499 2.086s 'A Danish film from 2008 is 60 minutes long and has 10 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.6\n}'
+[19:14:11] 500 1.026s 'A Danish film from 1935 is 90 minutes long and has 24 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.0\n}'
+[19:14:12] 501 1.166s 'A Danish film from 1928 is 102 minutes long and has 39 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.7\n}'
+[19:14:14] 502 1.346s 'A Danish film from 2009 is 95 minutes long and has 250 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.1\n}'
+[19:14:15] 503 0.996s 'A Danish film from 1964 is 82 minutes long and has 28 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.5\n}'
+[19:14:16] 504 1.397s 'A Danish film from 2018 is 89 minutes long and has 226 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:14:17] 505 1.27s 'A Danish film from 2006 is 99 minutes long and has 13611 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 7.0\n}'
+[19:14:18] 506 0.948s 'A Danish film from 1911 is 52 minutes long and has 54 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.8\n}'
+[19:14:21] 507 2.89s 'A Danish film from 1955 is 98 minutes long and has 197 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.8\n}'
+[19:14:23] 508 1.227s 'A Danish film from 1975 is 88 minutes long and has 50 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.5\n}'
+[19:14:24] 509 0.996s 'A Danish film from 1923 is 107 minutes long and has 9 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.2\n}'
+[19:14:25] 510 0.993s 'A Danish film from 1967 is 101 minutes long and has 39 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 4.3\n}'
+[19:14:28] 511 2.986s 'A Danish film from 2026 is 80 minutes long and has 89 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.5\n}'
+[19:14:30] 512 1.957s 'A Danish film from 1959 is 91 minutes long and has 41 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 5.7\n}'
+[19:14:32] 513 1.83s 'A Danish film from 2015 is 97 minutes long and has 7353 IMDb votes. What IMDb rating would you predict?' -> '{\n  "rating": 6.7\n}'
+{
+  "test_films": 513,
+  "train_films": 2048,
+  "films_missing_year_runtime_or_votes": 0,
+  "questions": 513,
+  "llm_called": 513,
+  "rag": true,
+  "answers_valid_json": 513,
+  "answers_valid_json_with_number": 513,
+  "answers_not_valid_json_with_number": 0,
+  "invalid_rows": [],
+  "ratings_outside_0_10": 0,
+  "ratings_outside_0_10_rows": [],
+  "answers_with_extra_json_keys": 0,
+  "regression_mae_all_test_films": 0.8474,
+  "regression_mae_on_numbered_subset": 0.8474,
+  "regression_coef": [
+    0.0053393,
+    -4.384e-05,
+    8.05e-06
+  ],
+  "regression_intercept": -4.556054,
+  "examples": [
+    {
+      "row": 4418,
+      "title": "Druk",
+      "year": 2020,
+      "true": 7.7,
+      "question": "A Danish film from 2020 is 117 minutes long and has 233537 IMDb votes. What IMDb rating would you predict?",
+      "answer": "{\"rating\": 6.2}",
+      "rating": 6.2,
+      "retrieved": [
+        {
+          "score": 0.8022280526458502,
+          "text": "Dr├╕mmebyggerne (2020). IMDb rating 6.0 from 2178 votes."
+        },
+        {
+          "score": 0.793962063690587,
+          "text": "K├╕d og blod (2020). IMDb rating 5.8 from 2149 votes."
+        },
+        {
+          "score": 0.793080773917326,
+          "text": "De forbandede ├Ñr (2020). IMDb rating 6.5 from 2330 votes."
+        },
+        {
+          "score": 0.7861699784469857,
+          "text": "Margrete den F├╕rste (2021). IMDb rating 6.6 from 3993 votes."
+        },
+        {
+          "score": 0.7836534160769368,
+          "text": "Far til fire og vikingerne (2020). IMDb rating 3.4 from 165 votes."
+        },
+        {
+          "score": 0.7829792516212727,
+          "text": "Danmarks s├╕nner (2019). IMDb rating 6.4 from 2069 votes."
+        },
+        {
+          "score": 0.781732588607329,
+          "text": "Den n├ªstsidste (2021). IMDb rating 5.9 from 246 votes."
+        },
+        {
+          "score": 0.7800431984367038,
+          "text": "Blokhavn (2020). IMDb rating 5.1 from 241 votes."
+        },
+        {
+          "score": 0.7778090840157822,
+          "text": "Sunken Danish (2012). IMDb rating 3.6 from 45 votes."
+        },
+        {
+          "score": 0.7753788496805215,
+          "text": "Krudtt├╕nden (2020). IMDb rating 5.6 from 962 votes."
+        }
+      ]
+    },
+    {
+      "row": 2142,
+      "title": "Peter von Scholten",
+      "year": 1987,
+      "true": 5.8,
+      "question": "A Danish film from 1987 is 113 minutes long and has 197 IMDb votes. What IMDb rating would you predict?",
+      "answer": "{\n  \"rating\": 7.0\n}",
+      "rating": 7.0,
+      "retrieved": [
+        {
+          "score": 0.7926091546815266,
+          "text": "Notater fra Kina (1987). IMDb rating 7.1 from 46 votes."
+        },
+        {
+          "score": 0.7814622287888559,
+          "text": "Mord i Paradis (1988). IMDb rating 5.4 from 247 votes."
+        },
+        {
+          "score": 0.7780876070766795,
+          "text": "Strit og Stumme (1987). IMDb rating 7.0 from 242 votes."
+        },
+        {
+          "score": 0.7762839897615773,
+          "text": "Ib Sch├╕nberg (2000). IMDb rating 7.3 from 25 votes."
+        },
+        {
+          "score": 0.7749135837610986,
+          "text": "Hodja fra Pjort (1985). IMDb rating 5.4 from 371 votes."
+        },
+        {
+          "score": 0.7747600393110833,
+          "text": "Ofelia kommer til byen (1985). IMDb rating 4.9 from 85 votes."
+        },
+        {
+          "score": 0.7738428722253698,
+          "text": "Sunken Danish (2012). IMDb rating 3.6 from 45 votes."
+        },
+        {
+          "score": 0.7738024027141938,
+          "text": "T├ªl til 100 (2004). IMDb rating 5.0 from 182 votes."
+        },
+        {
+          "score": 0.7727946872920389,
+          "text": "...og det var Danmark (2008). IMDb rating 7.6 from 390 votes."
+        },
+        {
+          "score": 0.7721125948231609,
+          "text": "Babettes g├ªstebud (1987). IMDb rating 7.7 from 24459 votes."
+        }
+      ]
+    },
+    {
+      "row": 3777,
+      "title": "Sort hvid dreng",
+      "year": 2012,
+      "true": 7.0,
+      "question": "A Danish film from 2012 is 57 minutes long and has 37 IMDb votes. What IMDb rating would you predict?",
+      "answer": "{\n  \"rating\": 6.5\n}",
+      "rating": 6.5,
+      "retrieved": [
+        {
+          "score": 0.8131489370703325,
+          "text": "Sunken Danish (2012). IMDb rating 3.6 from 45 votes."
+        },
+        {
+          "score": 0.791411822649086,
+          "text": "Flugten til Hollywood (2012). IMDb rating 6.9 from 19 votes."
+        },
+        {
+          "score": 0.7858619325462854,
+          "text": "Marie Kr├╕yer (2012). IMDb rating 6.3 from 1519 votes."
+        },
+        {
+          "score": 0.7846718020193924,
+          "text": "Niko 2 - De flyvende br├╕dre (2012). IMDb rating 5.7 from 1587 votes."
+        },
+        {
+          "score": 0.7833433815253529,
+          "text": "Fuglejagten (2012). IMDb rating 6.2 from 87 votes."
+        },
+        {
+          "score": 0.7831059471616988,
+          "text": "Ud af m├╕rket (2012). IMDb rating 6.5 from 28 votes."
+        },
+        {
+          "score": 0.7775298724476867,
+          "text": "Vicev├ªrten (2012). IMDb rating 5.3 from 824 votes."
+        },
+        {
+          "score": 0.7773952274505833,
+          "text": "Min Barndom i helvede (2012). IMDb rating 7.2 from 13 votes."
+        },
+        {
+          "score": 0.7762505592165058,
+          "text": "En kongelig aff├ªre (2012). IMDb rating 7.5 from 54748 votes."
+        },
+        {
+          "score": 0.7749533422659832,
+          "text": "Far til fire - til s├╕s (2012). IMDb rating 3.8 from 378 votes."
+        }
+      ]
+    }
+  ],
+  "llm_mae_on_all_513": 0.9101,
+  "run_seconds": 827.4,
+  "finished": "2026-12-05T19:14:33",
+  "data_csv_rows": 4857,
+  "model": {
+    "name": "Qwen3.5-4B Q8_0 (unsloth/Qwen3.5-4B-MTP-GGUF, draft-mtp)",
+    "file": "models/qwen3.5/Qwen3.5-4B-Q8_0.gguf",
+    "sha256": "4f40ff26e3b6e23888e520e9c33d9a309d919b940cd1375b421710c6cb6cc8dd",
+    "llama_model_path": "/root/.cache/huggingface/qwen3.5/Qwen3.5-4B-Q8_0.gguf",
+    "llama_build": "b12888-713fee7fb",
+    "speculative_types_at_finish": "none,draft-mtp"
+  }
+}

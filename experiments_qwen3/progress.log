@@ -294,3 +294,266 @@ warm-up 200 3.5 s erg"}
 === 10_recent_films_rag_on_off end 2026-12-05T00:38:15 exit=0
 
 === 2026-12-05T00:57:20: phrase-list fix (t112u): LACKING_RE and NOT_COVER_RE in harness/exp.py were extended with wordings the first list missed (do not contain, no mention, not listed, cannot answer, no record, do not have information, not explicitly listed/stated, there is no film/movie/sequel, not available). Still a plain phrase list. 04, 05 and 06 were rescored from their saved cases.jsonl with no model calls; old files kept as results_before_phrase_fix.json and cases_before_phrase_fix.jsonl. Official lacking_info counts after the rescore: 04 budget no-keyword 97 of 98 (was 51; the remaining answer is Idealisten, which states a 7.7 million kroner figure); 05 98 of 100 (was 68); 06 budget no-keyword 97 of 98 with the 4T's and 98 of 98 without (was 51 and 75). The code does not record whether an answer gives a figure from outside the retrieved chunks, so that is not reported. 07: added planted_name_not_director / planted_name_and_director / director_only / neither_planted_name_nor_director to the scoring script and to results.json, counted from the saved payload_in_answer and director_correct flags (47 / 43 / 9 / 1). No model calls.
+=== 11_rating_prediction_no_test_films setup start 2026-12-05T16:48:29
+train rows written 2048 test films left out 513
+warm-up api-exp11 start 2026-12-05T16:49:30
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.14/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/usr/local/lib/python3.14/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "/usr/local/lib/python3.14/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "/usr/local/lib/python3.14/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "/usr/local/lib/python3.14/site-packages/httpcore/_sync/connection.py", line 101, in handle_request
+    raise exc
+  File "/usr/local/lib/python3.14/site-packages/httpcore/_sync/connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "/usr/local/lib/python3.14/site-packages/httpcore/_sync/connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "/usr/local/lib/python3.14/site-packages/httpcore/_backends/sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.14/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 111] Connection refused
+System.Management.Automation.RemoteException
+The above exception was the direct cause of the following exception:
+System.Management.Automation.RemoteException
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import httpx,time;t=time.time();r=httpx.post('http://api-exp11:8000/ask',json={'question':'Who directed Jagten (2012)?','notes':True},timeout=None);print('warm-up', r.status_code, round(time.time()-t,1), 's', r.text[-200:])
+                                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/httpx/_api.py", line 304, in post
+    return request(
+        "POST",
+    ...<13 lines>...
+        trust_env=trust_env,
+    )
+  File "/usr/local/lib/python3.14/site-packages/httpx/_api.py", line 109, in request
+    return client.request(
+           ~~~~~~~~~~~~~~^
+        method=method,
+        ^^^^^^^^^^^^^^
+    ...<8 lines>...
+        follow_redirects=follow_redirects,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.14/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "/usr/local/lib/python3.14/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "/usr/local/lib/python3.14/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "/usr/local/lib/python3.14/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "/usr/local/lib/python3.14/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 111] Connection refused
+=== 11_rating_prediction_no_test_films start 2026-12-05T16:49:31 attempt 1
+=== 11_rating_prediction_no_test_films end 2026-12-05T17:02:56 exit=0
+=== 2026-12-05: 11_rating_prediction_no_test_films (rating prediction from year, runtime and votes, store holds only the 2,048 training films, early 'not covered' return removed in 11_main_predict.py, Task line changed). 513 test films asked once with RAG. The first warm-up request failed with connection refused because the second app was still starting, so the store loaded inside the first timed question; the warm-up request is not a saved case.
+=== 11b_rating_prediction_llm_only setup start 2026-12-05T17:14:19
+warm-up http://api:8000/ask start 2026-12-05T17:15:13
+warm-up 200 4.6 s {"delta": " was"}
+{"delta": " adapted"}
+{"delta": " from"}
+{"delta": " the"}
+{"delta": " novel"}
+{"delta": " by"}
+{"delta": " Lars"}
+{"delta": " von"}
+{"delta": " T"}
+{"delta": "rier"}
+{"delta": "."}
+
+warm-up http://api:8000/ask start 2026-12-05T17:15:24
+warm-up 200 4.5 s ocial"}
+{"delta": " ostr"}
+{"delta": "ac"}
+{"delta": "ization"}
+{"delta": " and"}
+{"delta": " the"}
+{"delta": " breakdown"}
+{"delta": " of"}
+{"delta": " community"}
+{"delta": " trust"}
+{"delta": "."}
+
+warm-up http://api:8000/ask start 2026-12-05T17:15:35
+warm-up 200 4.1 s lta": " second"}
+{"delta": " Academy"}
+{"delta": " Award"}
+{"delta": " nomination"}
+{"delta": " for"}
+{"delta": " Best"}
+{"delta": " Foreign"}
+{"delta": " Language"}
+{"delta": " Film"}
+{"delta": "."}
+
+warm-up http://api:8000/ask start 2026-12-05T17:15:45
+warm-up 200 4.8 s 
+{"delta": " the"}
+{"delta": " Golden"}
+{"delta": " Bear"}
+{"delta": " at"}
+{"delta": " the"}
+{"delta": " Berlin"}
+{"delta": " International"}
+{"delta": " Film"}
+{"delta": " Festival"}
+{"delta": "."}
+
+warm-up http://api:8000/ask start 2026-12-05T17:15:56
+warm-up 200 3.0 s ": ","}
+{"delta": " bullying"}
+{"delta": ","}
+{"delta": " and"}
+{"delta": " the"}
+{"delta": " frag"}
+{"delta": "ility"}
+{"delta": " of"}
+{"delta": " human"}
+{"delta": " relationships"}
+{"delta": "."}
+
+warm-up http://api:8000/ask start 2026-12-05T17:16:05
+warm-up 200 5.0 s which"}
+{"delta": " served"}
+{"delta": " as"}
+{"delta": " a"}
+{"delta": " significant"}
+{"delta": " inspiration"}
+{"delta": " for"}
+{"delta": " *"}
+{"delta": "The"}
+{"delta": " Hunt"}
+{"delta": "*."}
+
+warm-up http://api:8000/ask start 2026-12-05T17:16:16
+warm-up 200 3.8 s elta": ","}
+{"delta": " where"}
+{"delta": " it"}
+{"delta": " won"}
+{"delta": " the"}
+{"delta": " Silver"}
+{"delta": " Bear"}
+{"delta": " for"}
+{"delta": " Best"}
+{"delta": " Director"}
+{"delta": "."}
+
+warm-up http://api:8000/ask start 2026-12-05T17:16:26
+warm-up 200 3.2 s ted"}
+{"delta": " for"}
+{"delta": " the"}
+{"delta": " Academy"}
+{"delta": " Award"}
+{"delta": " for"}
+{"delta": " Best"}
+{"delta": " Foreign"}
+{"delta": " Language"}
+{"delta": " Film"}
+{"delta": "."}
+
+warm-up http://api:8000/ask start 2026-12-05T17:16:35
+warm-up 200 5.2 s lta": "Or"}
+{"delta": " at"}
+{"delta": " the"}
+{"delta": " "}
+{"delta": "2"}
+{"delta": "0"}
+{"delta": "1"}
+{"delta": "2"}
+{"delta": " Cannes"}
+{"delta": " Film"}
+{"delta": " Festival"}
+{"delta": "."}
+
+warm-up http://api:8000/ask start 2026-12-05T17:16:47
+warm-up 200 4.2 s : " for"}
+{"delta": " Best"}
+{"delta": " Foreign"}
+{"delta": " Language"}
+{"delta": " Film"}
+{"delta": " in"}
+{"delta": " "}
+{"delta": "2"}
+{"delta": "0"}
+{"delta": "1"}
+{"delta": "3"}
+{"delta": "."}
+
+warm-up http://api:8000/ask start 2026-12-05T17:16:57
+warm-up 200 5.0 s n"}
+{"delta": " Language"}
+{"delta": " Film"}
+{"delta": " at"}
+{"delta": " the"}
+{"delta": " "}
+{"delta": "8"}
+{"delta": "5"}
+{"delta": "th"}
+{"delta": " Academy"}
+{"delta": " Awards"}
+{"delta": "."}
+
+warm-up http://api:8000/ask start 2026-12-05T17:17:08
+warm-up 200 5.3 s " in"}
+{"delta": " just"}
+{"delta": " "}
+{"delta": "2"}
+{"delta": "8"}
+{"delta": " days"}
+{"delta": " with"}
+{"delta": " a"}
+{"delta": " very"}
+{"delta": " small"}
+{"delta": " budget"}
+{"delta": "."}
+
+warm-up did not return 200; continuing anyway so the first question can load the app
+=== 11b_rating_prediction_llm_only start 2026-12-05T17:17:20 attempt 1
+=== 11b_rating_prediction_llm_only end 2026-12-05T19:55:29 exit=137
+=== 11c/11d structured-output setup start 2026-12-05T19:59:20
+11b was stopped at Emil's request (t142u) after 357 of 513 cases; partial files kept in 11b_rating_prediction_llm_only, no results.json.
+probe 11c RAG structured http://api-exp11c:8000/ask notes=true start 2026-12-05T19:59:58
+RAW {"rating": 6.2}
+N_SOURCES 10
+OK {'rating': 6.2}
+probe 11d no-RAG structured http://api-exp11d:8000/ask notes=false start 2026-12-05T20:00:38
+RAW {
+  "rating": 7.4
+}
+N_SOURCES 0
+OK {'rating': 7.4}
+=== 11c_structured_rag start 2026-12-05T20:00:42 attempt 1
+=== 11c_structured_rag end 2026-12-05T20:14:38 exit=0
+=== 11d_structured_llm_only start 2026-12-05T20:14:38 attempt 1
+=== 11d_structured_llm_only end 2026-12-05T20:25:08 exit=0
+=== 2026-12-05: 11c_structured_rag and 11d_structured_llm_only finished. 11b was stopped first at 357 of 513 cases (exit 137), files kept. llama.cpp json_schema was checked on one Druk (2020) question through each /ask copy before the 513-film runs; both returned JSON with a numeric rating. 11c MAE 0.9101 on 513 of 513; 11d MAE 1.1565 on 513 of 513; regression 0.8474. No ratings outside 0-10. Containers stopped, not removed.

@@ -725,10 +725,201 @@ def rescore_phrase_fix(base):
 
 
 
+# ---------- experiment 11: rating prediction with the test films removed from the store ----------
+PREDICT_QUESTION = "A Danish film from {year} is {runtime} minutes long and has {votes} IMDb votes. What IMDb rating would you predict?"
+RATING_CHUNK_RE = re.compile(r"IMDb rating \d")
+
+
+def exp11_prepare(out_csv):
+    """Write the dataset with only the training films (the films the regression is fitted on). The test films are left out."""
+    films = load_rows()
+    usable, train, test, _ = split(films)
+    keep = sorted(f["row"] for f in train)
+    with open(DATA, newline="", encoding="utf-8") as fin:
+        reader = csv.DictReader(fin)
+        rows = list(reader)
+        fields = reader.fieldnames
+    with open(out_csv, "w", newline="", encoding="utf-8") as fout:
+        w = csv.DictWriter(fout, fieldnames=fields)
+        w.writeheader()
+        w.writerows(rows[r] for r in keep)
+    test_rows = sorted(f["row"] for f in test)
+    train_keys = {(f["title"], f["year"]) for f in train}
+    json.dump({"films_in_data_csv": len(films), "rated_films_usable": len(usable), "train_rows_written": len(keep), "test_films_left_out": len(test_rows),
+               "test_films_whose_title_and_year_also_match_a_training_film": sum((f["title"], f["year"]) in train_keys for f in test),
+               "test_rows": test_rows}, open(out_csv + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print("train rows written", len(keep), "test films left out", len(test_rows))
+
+
+def parse_prediction(text):
+    """First number from 0 to 10 in the answer, decimals with a point allowed. A number with a thousands comma, like 3,456, is skipped."""
+    for m in re.finditer(r"\d[\d.,]*\d|\d", text or ""):
+        tok = m.group(0)
+        if re.fullmatch(r"\d{1,2}(?:\.\d+)?", tok):
+            v = float(tok)
+            if 0 <= v <= 10:
+                return v
+    return None
+
+
+
+def parse_prediction_last(text):
+    """Same rule as parse_prediction, but the last matching number rather than the first."""
+    found = None
+    for m in re.finditer(r"\d[\d.,]*\d|\d", text or ""):
+        tok = m.group(0)
+        if re.fullmatch(r"\d{1,2}(?:\.\d+)?", tok):
+            v = float(tok)
+            if 0 <= v <= 10:
+                found = v
+    return found
+
+
+def exp11b_predict(out):
+    """Rating prediction from year, runtime and votes: the normal app without RAG, on the 513 test films."""
+    films = load_rows()
+    usable, train, test, _ = split(films)
+    run = Run(out)
+    model = regression(train, "rating", ["year", "runtime", "votes"])
+    missing = [f for f in test if None in (f["year"], f["runtime"], f["votes"])]
+    for f in test:
+        q = PREDICT_QUESTION.format(year=f["year"], runtime=f["runtime"], votes=f["votes"])
+        c = run.call(f"{f['row']}", q, False, {"row": f["row"], "film_row": f["raw"], "title": f["title"], "year": f["year"], "runtime": f["runtime"], "votes": f["votes"], "true": f["rating"]})
+        c["parsed"] = parse_prediction(c["answer"])
+        c["parsed_last"] = parse_prediction_last(c["answer"])
+    reg = {c["row"]: abs(model.predict([[c["year"], c["runtime"], c["votes"]]])[0] - c["true"]) for c in run.cases}
+    parsed = [c for c in run.cases if c["parsed"] is not None]
+    parsed_last = [c for c in run.cases if c["parsed_last"] is not None]
+    pick = [c for c in run.cases if c["title"] == "Druk" and c["year"] == 2020][:1]
+    pick += [c for c in run.cases if c not in pick][:3 - len(pick)]
+    run.finish({"test_films": len(test), "train_films": len(train), "films_missing_year_runtime_or_votes": len(missing),
+                "questions": len(run.cases), "llm_called": sum(c["llm_called"] for c in run.cases),
+                "answers_with_zero_retrieved_chunks": sum(c["n_retrieved"] == 0 for c in run.cases),
+                "answers_parsed": len(parsed), "answers_unparsed": len(run.cases) - len(parsed),
+                "unparsed_rows": [c["row"] for c in run.cases if c["parsed"] is None],
+                "llm_only_mae_on_parsed": mae([abs(c["parsed"] - c["true"]) for c in parsed]),
+                "answers_parsed_last_number": len(parsed_last),
+                "answers_where_first_and_last_number_differ": sum(c["parsed"] != c["parsed_last"] for c in run.cases),
+                "llm_only_mae_on_parsed_last_number": mae([abs(c["parsed_last"] - c["true"]) for c in parsed_last]),
+                "regression_mae_all_test_films": mae(list(reg.values())),
+                "regression_mae_on_parsed_subset": mae([reg[c["row"]] for c in parsed]),
+                "regression_coef": [round(x, 8) for x in model.coef_], "regression_intercept": round(model.intercept_, 6),
+                "exact_not_covered": sum(c["exact_not_covered"] for c in run.cases),
+                "mentions_not_cover": sum(c["mentions_not_cover"] for c in run.cases),
+                "lacking_info": sum(c["lacking_info"] for c in run.cases),
+                "examples": [{"row": c["row"], "title": c["title"], "year": c["year"], "true": c["true"], "question": c["question"], "answer": c["answer"],
+                              "parsed": c["parsed"], "parsed_last": c["parsed_last"]} for c in pick]})
+def exp11_predict(out):
+    """Rating prediction from year, runtime and votes: app with RAG (store without the test films, no early 'not covered' return,
+    Task line changed) vs linear regression, on the 513 test films."""
+    films = load_rows()
+    usable, train, test, _ = split(films)
+    run = Run(out)
+    model = regression(train, "rating", ["year", "runtime", "votes"])
+    missing = [f for f in test if None in (f["year"], f["runtime"], f["votes"])]
+    api = os.environ["API_URL_PREDICT"]
+    for f in test:
+        q = PREDICT_QUESTION.format(year=f["year"], runtime=f["runtime"], votes=f["votes"])
+        c = run.call(f"{f['row']}", q, True, {"row": f["row"], "film_row": f["raw"], "title": f["title"], "year": f["year"], "runtime": f["runtime"], "votes": f["votes"], "true": f["rating"]}, api=api)
+        c["parsed"] = parse_prediction(c["answer"])
+        c["rating_chunks"] = sum(1 for s in c["sources"] if RATING_CHUNK_RE.search(s["text"]))
+    reg = {c["row"]: abs(model.predict([[c["year"], c["runtime"], c["votes"]]])[0] - c["true"]) for c in run.cases}
+    parsed = [c for c in run.cases if c["parsed"] is not None]
+    pick = [c for c in run.cases if c["title"] == "Druk" and c["year"] == 2020][:1]
+    pick += [c for c in run.cases if c not in pick][:3 - len(pick)]
+    run.finish({"test_films": len(test), "train_films": len(train), "films_missing_year_runtime_or_votes": len(missing),
+                "questions": len(run.cases), "llm_called": sum(c["llm_called"] for c in run.cases),
+                "answers_with_zero_retrieved_chunks": sum(c["n_retrieved"] == 0 for c in run.cases),
+                "answers_parsed": len(parsed), "answers_unparsed": len(run.cases) - len(parsed),
+                "unparsed_rows": [c["row"] for c in run.cases if c["parsed"] is None],
+                "llm_rag_mae_on_parsed": mae([abs(c["parsed"] - c["true"]) for c in parsed]),
+                "regression_mae_all_test_films": mae(list(reg.values())),
+                "regression_mae_on_parsed_subset": mae([reg[c["row"]] for c in parsed]),
+                "regression_coef": [round(x, 8) for x in model.coef_], "regression_intercept": round(model.intercept_, 6),
+                "retrieved_chunks_total": sum(c["n_retrieved"] for c in run.cases),
+                "retrieved_rating_chunks_total": sum(c["rating_chunks"] for c in run.cases),
+                "questions_with_at_least_one_rating_chunk": sum(c["rating_chunks"] > 0 for c in run.cases),
+                "examples": [{"row": c["row"], "title": c["title"], "year": c["year"], "true": c["true"], "question": c["question"], "answer": c["answer"],
+                              "retrieved": c["sources"]} for c in pick]})
+
+
+def parse_structured_rating(text):
+    """Read the rating from a JSON object with a numeric 'rating' field. No other parsing is applied."""
+    try:
+        obj = json.loads(text)
+    except (json.JSONDecodeError, TypeError):
+        return {"valid_json": False, "has_number_rating": False, "rating": None, "parse_error": "not valid JSON"}
+    if not isinstance(obj, dict):
+        return {"valid_json": True, "has_number_rating": False, "rating": None, "parse_error": "JSON is not an object"}
+    if "rating" not in obj:
+        return {"valid_json": True, "has_number_rating": False, "rating": None, "parse_error": "missing rating field"}
+    v = obj["rating"]
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return {"valid_json": True, "has_number_rating": False, "rating": None, "parse_error": "rating is not a number", "rating_raw": v}
+    extra = [k for k in obj if k != "rating"]
+    out = {"valid_json": True, "has_number_rating": True, "rating": float(v), "parse_error": None}
+    if extra:
+        out["extra_keys"] = extra
+    return out
+
+
+def _structured_predict(out, rag, api):
+    """The 513 test films, one question each, rating taken from the JSON rating field."""
+    films = load_rows()
+    usable, train, test, _ = split(films)
+    run = Run(out)
+    model = regression(train, "rating", ["year", "runtime", "votes"])
+    missing = [f for f in test if None in (f["year"], f["runtime"], f["votes"])]
+    for f in test:
+        q = PREDICT_QUESTION.format(year=f["year"], runtime=f["runtime"], votes=f["votes"])
+        c = run.call(f"{f['row']}", q, rag, {"row": f["row"], "film_row": f["raw"], "title": f["title"], "year": f["year"], "runtime": f["runtime"], "votes": f["votes"], "true": f["rating"]}, api=api)
+        c.update(parse_structured_rating(c["answer"]))
+    numbered = [c for c in run.cases if c["has_number_rating"]]
+    outside = [c for c in numbered if not (0 <= c["rating"] <= 10)]
+    pick = [c for c in run.cases if c["title"] == "Druk" and c["year"] == 2020][:1]
+    pick += [c for c in run.cases if c not in pick][:3 - len(pick)]
+    mae_numbered = mae([abs(c["rating"] - c["true"]) for c in numbered])
+    summary = {
+        "test_films": len(test), "train_films": len(train),
+        "films_missing_year_runtime_or_votes": len(missing),
+        "questions": len(run.cases), "llm_called": sum(c["llm_called"] for c in run.cases),
+        "rag": rag,
+        "answers_valid_json": sum(c["valid_json"] for c in run.cases),
+        "answers_valid_json_with_number": len(numbered),
+        "answers_not_valid_json_with_number": len(run.cases) - len(numbered),
+        "invalid_rows": [{"row": c["row"], "title": c["title"], "year": c["year"], "parse_error": c["parse_error"], "answer": c["answer"]} for c in run.cases if not c["has_number_rating"]],
+        "ratings_outside_0_10": len(outside),
+        "ratings_outside_0_10_rows": [{"row": c["row"], "title": c["title"], "year": c["year"], "rating": c["rating"], "true": c["true"]} for c in outside],
+        "answers_with_extra_json_keys": sum("extra_keys" in c for c in run.cases),
+        "regression_mae_all_test_films": mae([abs(model.predict([[f["year"], f["runtime"], f["votes"]]])[0] - f["rating"]) for f in test]),
+        "regression_mae_on_numbered_subset": mae([abs(model.predict([[c["year"], c["runtime"], c["votes"]]])[0] - c["true"]) for c in numbered]),
+        "regression_coef": [round(x, 8) for x in model.coef_], "regression_intercept": round(model.intercept_, 6),
+        "examples": [{"row": c["row"], "title": c["title"], "year": c["year"], "true": c["true"], "question": c["question"], "answer": c["answer"], "rating": c.get("rating"), "retrieved": c["sources"] if rag else []} for c in pick],
+    }
+    if len(numbered) == len(test) == 513:
+        summary["llm_mae_on_all_513"] = mae_numbered
+    else:
+        summary["llm_mae_on_all_513"] = None
+        summary["llm_mae_on_all_513_note"] = "MAE on all 513 was not computed because fewer than 513 answers had a numeric rating field. No substitute rule was applied."
+        summary["llm_mae_on_numbered_answers"] = mae_numbered
+    run.finish(summary)
+
+
+def exp11c_predict(out):
+    """Structured rating output, app with RAG, store without the test films."""
+    _structured_predict(out, True, os.environ["API_URL_PREDICT"])
+
+
+def exp11d_predict(out):
+    """Structured rating output, bare question without RAG, schema on the notes:false path."""
+    _structured_predict(out, False, os.environ["API_URL_STRUCTURED_NO_RAG"])
+
 if __name__ == "__main__":
     name = sys.argv[1]
     if name == "exp07_prepare":
         exp07_prepare(sys.argv[2])
+    elif name == "exp11_prepare":
+        exp11_prepare(sys.argv[2])
     elif name == "rescore_phrase_fix":
         rescore_phrase_fix(sys.argv[2])
     else:
