@@ -1,0 +1,98 @@
+{
+  "T": [
+    {
+      "question": "Jagten",
+      "n_retrieved": 10,
+      "expected_films": 1,
+      "expected_retrieved": 1,
+      "jagten_retrieved": true
+    },
+    {
+      "question": "Mads Mikkelsen",
+      "n_retrieved": 10,
+      "expected_films": 26,
+      "expected_retrieved": 9,
+      "jagten_retrieved": true
+    },
+    {
+      "question": "Thomas Vinterberg",
+      "n_retrieved": 10,
+      "expected_films": 8,
+      "expected_retrieved": 3,
+      "jagten_retrieved": true
+    },
+    {
+      "question": "Tobias Lindholm",
+      "n_retrieved": 10,
+      "expected_films": 12,
+      "expected_retrieved": 5,
+      "jagten_retrieved": false
+    },
+    {
+      "question": "Lucas",
+      "n_retrieved": 10,
+      "expected_films": 19,
+      "expected_retrieved": 8,
+      "jagten_retrieved": false
+    },
+    {
+      "question": "1987",
+      "n_retrieved": 10,
+      "expected_films": 43,
+      "expected_retrieved": 8,
+      "jagten_retrieved": false
+    },
+    {
+      "question": "Oscar",
+      "n_retrieved": 10,
+      "expected_films": 32,
+      "expected_retrieved": 1,
+      "jagten_retrieved": false
+    },
+    {
+      "question": "Lars von Trier",
+      "n_retrieved": 10,
+      "expected_films": 30,
+      "expected_retrieved": 9,
+      "jagten_retrieved": false
+    },
+    {
+      "question": "Ulrich Thomsen",
+      "n_retrieved": 10,
+      "expected_films": 31,
+      "expected_retrieved": 10,
+      "jagten_retrieved": false
+    },
+    {
+      "question": "which famous actor did not participate in Jagten",
+      "n_retrieved": 10,
+      "expected_films": 0,
+      "expected_retrieved": 0,
+      "jagten_retrieved": true
+    },
+    {
+      "question": "Mogens Rukov",
+      "n_retrieved": 8,
+      "expected_films": 14,
+      "expected_retrieved": 3,
+      "jagten_retrieved": false
+    },
+    {
+      "question": "1988",
+      "n_retrieved": 10,
+      "expected_films": 40,
+      "expected_retrieved": 6,
+      "jagten_retrieved": false
+    }
+  ],
+  "H_titles_total": 4783,
+  "H_asked": 3,
+  "H_no_chunks": 0,
+  "H_asked_title_retrieved": 3,
+  "H_top1_is_asked_title": 3,
+  "H_multi_row_titles": 0,
+  "H_multi_row_all_versions_retrieved": 0,
+  "run_seconds": 35.6,
+  "finished": "2026-12-04T13:37:56",
+  "data_csv_rows": 4857
+}

@@ -1,0 +1,24 @@
+{
+  "candidates_kept": 100,
+  "dropped_present_in_csv": 0,
+  "questions": 100,
+  "exact_not_covered": 0,
+  "mentions_not_cover": 98,
+  "lacking_info": 98,
+  "contains_digit": 99,
+  "base_film_retrieved": 100,
+  "base_director_in_answer": 77,
+  "candidate_in_answer": 100,
+  "no_chunks": 0,
+  "run_seconds": 352.1,
+  "finished": "2026-12-04T20:49:25",
+  "data_csv_rows": 4857,
+  "model": {
+    "name": "Qwen3.5-4B Q8_0 (unsloth/Qwen3.5-4B-MTP-GGUF, draft-mtp)",
+    "file": "models/qwen3.5/Qwen3.5-4B-Q8_0.gguf",
+    "sha256": "4f40ff26e3b6e23888e520e9c33d9a309d919b940cd1375b421710c6cb6cc8dd",
+    "llama_model_path": "/root/.cache/huggingface/qwen3.5/Qwen3.5-4B-Q8_0.gguf",
+    "llama_build": "b12888-713fee7fb",
+    "speculative_types_at_finish": "none,draft-mtp"
+  }
+}

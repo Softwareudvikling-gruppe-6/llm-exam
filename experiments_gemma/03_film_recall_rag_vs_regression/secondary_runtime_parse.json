@@ -1,0 +1,17 @@
+{
+  "rule": "runtime: number directly followed by min/minute/minutes/minutter (also hyphenated), else unparsed; applied offline to saved raw answers",
+  "runtime": {
+    "app_rag": {
+      "answered": 172,
+      "unparsed": 0,
+      "mae": 0.03488372093023256,
+      "regression_mae_same": 12.813295850380266
+    },
+    "app_no_rag": {
+      "answered": 126,
+      "unparsed": 46,
+      "mae": 60.04761904761905,
+      "regression_mae_same": 12.961149320121164
+    }
+  }
+}

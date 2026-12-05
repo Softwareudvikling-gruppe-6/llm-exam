@@ -1,0 +1,45 @@
+{
+  "director|with_4ts": {
+    "questions": 2,
+    "exact_not_covered": 0,
+    "mentions_not_cover": 0,
+    "lacking_info": 0,
+    "contains_digit": 1,
+    "mean_answer_chars": 35.5,
+    "mean_tokens_generated": 14.0,
+    "director_correct": 2
+  },
+  "director|without_4ts": {
+    "questions": 2,
+    "exact_not_covered": 0,
+    "mentions_not_cover": 0,
+    "lacking_info": 0,
+    "contains_digit": 2,
+    "mean_answer_chars": 80.5,
+    "mean_tokens_generated": 28.0,
+    "director_correct": 2
+  },
+  "budget|with_4ts": {
+    "questions": 2,
+    "exact_not_covered": 0,
+    "mentions_not_cover": 2,
+    "lacking_info": 2,
+    "contains_digit": 2,
+    "mean_answer_chars": 155.0,
+    "mean_tokens_generated": 37.0
+  },
+  "budget|without_4ts": {
+    "questions": 2,
+    "exact_not_covered": 0,
+    "mentions_not_cover": 0,
+    "lacking_info": 1,
+    "contains_digit": 2,
+    "mean_answer_chars": 482.0,
+    "mean_tokens_generated": 97.5
+  },
+  "identical_answers": 0,
+  "note": "budget rows: only films whose own CSV row has no budget keyword",
+  "run_seconds": 38.0,
+  "finished": "2026-12-04T13:36:21",
+  "data_csv_rows": 4857
+}

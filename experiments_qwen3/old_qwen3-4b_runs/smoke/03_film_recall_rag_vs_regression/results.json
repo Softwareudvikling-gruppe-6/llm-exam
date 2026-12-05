@@ -1,0 +1,47 @@
+{
+  "films_usable": 2561,
+  "train": 2048,
+  "test": 513,
+  "asked_films": 2,
+  "regression_mae": {
+    "runtime": 14.2498,
+    "year": 38.3044
+  },
+  "app": {
+    "runtime|app_rag": {
+      "questions": 2,
+      "answered": 2,
+      "not_covered": 0,
+      "unparsed": 0,
+      "correct_exact": 2,
+      "mae": 0.0
+    },
+    "runtime|app_no_rag": {
+      "questions": 2,
+      "answered": 2,
+      "not_covered": 0,
+      "unparsed": 0,
+      "correct_exact": 0,
+      "mae": 97.0
+    },
+    "year|app_rag": {
+      "questions": 2,
+      "answered": 2,
+      "not_covered": 0,
+      "unparsed": 0,
+      "correct_exact": 2,
+      "mae": 0.0
+    },
+    "year|app_no_rag": {
+      "questions": 2,
+      "answered": 1,
+      "not_covered": 0,
+      "unparsed": 1,
+      "correct_exact": 0,
+      "mae": 7.0
+    }
+  },
+  "run_seconds": 19.8,
+  "finished": "2026-12-04T13:35:08",
+  "data_csv_rows": 4857
+}

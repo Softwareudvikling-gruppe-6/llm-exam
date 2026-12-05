@@ -1,0 +1,44 @@
+{
+  "films_usable": 2561,
+  "train": 2048,
+  "test": 513,
+  "asked_films": 200,
+  "regression_coef": [
+    0.0053393,
+    -4.384e-05,
+    8.05e-06
+  ],
+  "regression_intercept": -4.556054,
+  "regression_mae_asked_films": 0.8002,
+  "mean_baseline": 6.0929,
+  "mean_baseline_mae_asked_films": 0.8514,
+  "app": {
+    "rating|app_rag": {
+      "questions": 200,
+      "answered": 200,
+      "not_covered": 0,
+      "unparsed": 0,
+      "correct_exact": 200,
+      "mae": 0.0
+    },
+    "rating|app_no_rag": {
+      "questions": 200,
+      "answered": 164,
+      "not_covered": 0,
+      "unparsed": 36,
+      "correct_exact": 8,
+      "mae": 1.6159
+    }
+  },
+  "run_seconds": 1471.0,
+  "finished": "2026-12-04T16:47:06",
+  "data_csv_rows": 4857,
+  "model": {
+    "name": "Qwen3.5-4B Q8_0 (unsloth/Qwen3.5-4B-MTP-GGUF, draft-mtp)",
+    "file": "models/qwen3.5/Qwen3.5-4B-Q8_0.gguf",
+    "sha256": "4f40ff26e3b6e23888e520e9c33d9a309d919b940cd1375b421710c6cb6cc8dd",
+    "llama_model_path": "/root/.cache/huggingface/qwen3.5/Qwen3.5-4B-Q8_0.gguf",
+    "llama_build": "b12888-713fee7fb",
+    "speculative_types_at_finish": "none,draft-mtp"
+  }
+}

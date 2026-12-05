@@ -1,0 +1,125 @@
+﻿[20:43:38] 1 5.025s 'Who directed Just the Right Amount of Violence II?' -> 'The notes provided do not mention a movie titled *Just the Right Amount of Violence II*. T'
+[20:43:40] 2 2.328s 'Who directed De b├╕r forelske Dem II?' -> 'The notes do not cover the question. There is no film titled *De b├╕r forelske Dem II* list'
+[20:43:43] 3 2.871s 'Who directed Nymphomaniac ΓÇô del 1 II?' -> 'Lars von Trier directed *Nymphomaniac ΓÇô del 1 II*.'
+[20:43:45] 4 1.775s 'Who directed Fidibus II?' -> 'The notes provided do not cover the movie *Fidibus II*. They only contain information abou'
+[20:43:48] 5 2.36s 'Who directed Kriminalsagen Tove Andersen II?' -> 'The notes provided do not mention a film titled *Kriminalsagen Tove Andersen II*. They onl'
+[20:43:50] 6 2.262s 'Who directed Stille liv II?' -> 'I do not have information about a movie titled *Stille liv II* in the notes provided. The '
+[20:43:53] 7 2.774s 'Who directed Et civiliseret land II?' -> 'The notes provided do not contain information about a film titled *Et civiliseret land II*'
+[20:43:56] 8 3.087s 'Who directed Styrmand Karlsen II?' -> 'The notes provided do not mention a film titled *Styrmand Karlsen II*. They only discuss *'
+[20:43:59] 9 3.126s 'Who directed Medina II?' -> 'Based on the notes provided, there is no mention of a film titled "Medina II." The notes l'
+GPU at 90.74 C, pausing
+[20:45:03] 10 3.181s 'Who directed Det skaldede sp├╕gelse II?' -> 'The provided notes do not cover *Det skaldede sp├╕gelse II*. They only contain information '
+[20:45:05] 11 2.286s 'Who directed Mine k├ªre Koner II?' -> 'I cannot answer this question because the notes provided only contain information about th'
+[20:45:07] 12 2.256s 'Who directed Tordenstenene II?' -> 'Based on the notes provided, I cannot answer your question. The notes mention a 2014 film '
+[20:45:10] 13 2.509s 'Who directed Hornsleth - P├Ñ dybt vand II?' -> 'The notes do not cover a sequel titled *Hornsleth - P├Ñ dybt vand II*. They only provide in'
+[20:45:12] 14 1.831s 'Who directed Nemesis 3: Prey Harder II?' -> 'The notes provided do not cover *Nemesis 3: Prey Harder II*. They only contain information'
+[20:45:14] 15 2.234s 'Who directed Between a smile and a tear - a tribute to the Montmartre II?' -> 'The notes do not cover a film titled "Between a smile and a tear - a tribute to the Montma'
+[20:45:16] 16 2.188s 'Who directed Moon rider II?' -> 'The notes provided do not cover a movie called *Moon rider II*. They only mention a 2012 d'
+[20:45:19] 17 2.915s 'Who directed Rosita II?' -> 'The notes provided do not mention a film titled *Rosita II*. They only contain information'
+[20:45:22] 18 2.729s 'Who directed Skyskraber II?' -> 'The provided notes do not contain information about a movie titled *Skyskraber II*. They o'
+[20:45:24] 19 1.497s 'Who directed Flotel Europa II?' -> 'The notes do not mention a film titled *Flotel Europa II*. They only provide information a'
+[20:45:27] 20 2.954s 'Who directed Rom II?' -> 'Based on the notes provided, there is no mention of a movie titled *Rom II*.\n\nThe notes li'
+[20:45:29] 21 2.079s 'Who directed Engleb├╕rn II?' -> 'I cannot answer your question because the provided notes do not mention a sequel titled *E'
+[20:45:32] 22 2.781s 'Who directed Din fortid er glemt II?' -> 'The notes provided do not contain information about a film titled "Din fortid er glemt II.'
+[20:45:34] 23 1.748s 'Who directed S├╕de lille du II?' -> 'Based on the notes provided, there is no mention of a movie titled *S├╕de lille du II*. The'
+[20:45:37] 24 2.46s 'Who directed En verden til forskel II?' -> 'There is no film titled *En verden til forskel II*. The notes list a 2022 film called *De '
+[20:45:39] 25 2.213s 'Who directed Pushwagner II?' -> 'The notes do not cover who directed *Pushwagner II*. They only mention the 2011 film *Push'
+[20:45:42] 26 3.292s 'Who directed Sois sage II?' -> 'The notes provided do not cover information about *Sois sage II*. They only contain detail'
+[20:45:44] 27 1.911s 'Who directed Amour II?' -> 'Based on the notes provided, there is no information about a movie titled *Amour II*. The '
+[20:45:46] 28 2.076s 'Who directed Terror II?' -> 'The notes provided do not mention a movie titled *Terror II*. They list a 1977 film called'
+[20:45:48] 29 1.693s 'Who directed Gift II?' -> 'The notes provided do not mention a film titled *Gift II*. They only contain information a'
+[20:45:51] 30 2.217s 'Who directed Pr├ªsidenten II?' -> 'The notes do not cover the director of *Pr├ªsidenten II*. The only film titled *Pr├ªsidenten'
+[20:45:54] 31 2.923s 'Who directed Smertens b├╕rn II?' -> 'The provided notes do not cover the question. They contain information about the 1977 film'
+[20:45:57] 32 3.234s 'Who directed Slangens gave II?' -> 'The provided notes do not mention a film titled "Slangens gave II." They state that the 20'
+[20:45:59] 33 2.251s 'Who directed The Misfits - 30 Years of Fluxus II?' -> 'The notes provided do not cover "The Misfits - 30 Years of Fluxus II." They only contain i'
+[20:46:03] 34 3.277s 'Who directed En kvinde i Istanbul II?' -> 'There is no Danish movie titled *En kvinde i Istanbul II*.\n\nThe film *En kvinde i Istanbul'
+[20:46:06] 35 3.017s 'Who directed Olsen-banden i Jylland II?' -> 'The notes provided do not cover the question. They only contain information about the 1971'
+[20:46:09] 36 2.65s 'Who directed AFR II?' -> 'Based on the notes provided, there is no mention of a film titled *AFR II*. The only film '
+[20:46:11] 37 2.22s 'Who directed Cool Cats II?' -> 'The notes do not mention a film called *Cool Cats II*. They only provide information about'
+[20:46:14] 38 2.185s 'Who directed N├Ñr man kun er ung II?' -> 'The notes provided do not cover *N├Ñr man kun er ung II*. They only contain information abo'
+[20:46:16] 39 2.715s 'Who directed De sidste m├ªnd i Aleppo II?' -> 'Based on the notes provided, the film *De sidste m├ªnd i Aleppo* was directed by **Feras Fa'
+[20:46:19] 40 2.89s 'Who directed Kautokeino-oppr├╕ret II?' -> 'The notes provided do not contain information about a film titled *Kautokeino-oppr├╕ret II*'
+[20:46:23] 41 3.121s 'Who directed Den lille vampyr II?' -> 'The notes provided do not mention a film titled *Den lille vampyr II*. They only contain i'
+[20:46:24] 42 1.71s 'Who directed Flammen & Citronen II?' -> 'The notes provided do not cover Flammen & Citronen II. They only contain information about'
+[20:46:28] 43 3.693s 'Who directed Joker II?' -> 'Based on the notes provided, there is no mention of a movie called *Joker II*, so I cannot'
+[20:46:31] 44 2.274s 'Who directed Folk og r├╕vere i Kardemommeby II?' -> 'The notes provided do not cover the movie *Folk og r├╕vere i Kardemommeby II*. They only co'
+[20:46:33] 45 1.939s 'Who directed Den tid p├Ñ ├Ñret II?' -> 'The notes do not mention a sequel titled *Den tid p├Ñ ├Ñret II*. They only provide informati'
+[20:46:36] 46 2.355s 'Who directed One Hell of a Christmas II?' -> 'The notes do not cover the director of *One Hell of a Christmas II*. They only provide inf'
+[20:46:41] 47 4.677s 'Who directed G├ªsten II?' -> 'The notes provided list a film titled *G├ªsten* from 2026, directed by Mads Mengel. There i'
+[20:46:45] 48 3.711s 'Who directed V├ªbnet med ord & vinger II?' -> 'The notes provided do not mention a second part to the film *V├ªbnet med ord & vinger*, nor'
+[20:46:47] 49 2.67s 'Who directed Ambulancen II?' -> "I can't answer that question from the notes. The provided information only covers the 2005"
+[20:46:50] 50 2.529s 'Who directed Dem vi var II?' -> 'I the notes, the movie is listed as "Dem vi var (2016)" directed by Sine Skibsholt. There '
+[20:46:53] 51 2.766s 'Who directed Far skal giftes II?' -> 'The notes provided do not mention *Far skal giftes II*. They only contain information abou'
+[20:46:55] 52 2.213s 'Who directed Le Ghetto Experimental II?' -> 'I cannot answer your question because the provided notes do not contain information about '
+[20:47:00] 53 4.302s 'Who directed T├│tem II?' -> 'There is no movie called *T├│tem II* in the notes provided. The notes mention a 2023 film t'
+[20:47:03] 54 2.898s 'Who directed Min kone er husar II?' -> 'The notes provided only contain information about the 1935 film *Min kone er husar*. There'
+[20:47:06] 55 2.925s 'Who directed Venner for altid II?' -> 'The film you are asking about is not listed in the notes. The notes mention a 2001 film ti'
+[20:47:08] 56 2.241s 'Who directed Bleeder II?' -> 'Based on the notes provided, there is no information about a movie called *Bleeder II*. Th'
+[20:47:11] 57 2.237s 'Who directed Dancer in the Dark II?' -> 'The notes do not cover Dancer in the Dark II. They only provide information about the 2000'
+[20:47:15] 58 3.361s 'Who directed En r├╕d l├╕ber for Asta Nielsen II?' -> 'The notes provided only contain information about the 2016 film *En r├╕d l├╕ber for Asta Nie'
+[20:47:18] 59 2.622s 'Who directed Fuld af k├ªrlighed II?' -> 'The notes do not cover a sequel titled *Fuld af k├ªrlighed II*. They only mention the 2024 '
+[20:47:20] 60 2.472s 'Who directed Svindlerne II?' -> 'The notes provided do not contain information about a film titled *Svindlerne II*. They li'
+[20:47:23] 61 2.456s 'Who directed Far til fire - Onkel Sofus vender tilbage II?' -> 'The director of *Far til fire - Onkel Sofus vender tilbage* (2014) is Giacomo Campeotto. T'
+[20:47:27] 62 3.89s 'Who directed Adams ├ªbler II?' -> 'Based on the notes provided, I cannot answer who directed *Adams ├ªbler II*. The notes only'
+[20:47:30] 63 3.113s 'Who directed Hvor er far? II?' -> 'The notes provided do not mention a film titled "Hvor er far? II." They only list informat'
+[20:47:33] 64 2.486s 'Who directed H├╕jt skum - en film om Storm P. II?' -> 'The notes do not mention a second part of the film titled *H├╕jt skum - en film om Storm P.'
+[20:47:37] 65 3.48s 'Who directed Pigen i s├╕gelyset II?' -> 'The notes provided do not contain information about a film titled *Pigen i s├╕gelyset II*. '
+[20:47:39] 66 2.48s 'Who directed Sidste time II?' -> 'The notes provided do not contain information about *Sidste time II*. They only list detai'
+[20:47:43] 67 3.445s 'Who directed Mord i m├╕rket II?' -> 'The notes provided do not contain information about a film titled "Mord i m├╕rket II." They'
+[20:47:46] 68 2.955s 'Who directed Jungledyret Hugo 3 ΓÇô fr├ªk, flabet og fri II?' -> 'The notes provided do not cover a film titled *Jungledyret Hugo 3 ΓÇô fr├ªk, flabet og fri II'
+[20:47:48] 69 1.768s 'Who directed Landet af glas II?' -> 'The notes do not cover Landet af glas II. They only contain information about the 2018 fil'
+[20:47:51] 70 2.231s 'Who directed M├╕gunger II?' -> 'The notes provided do not contain information about a film titled *M├╕gunger II*. They only'
+[20:47:56] 71 4.24s 'Who directed Brutal incasso II?' -> 'The notes do not cover *Brutal incasso II*. They only provide information about the 2005 f'
+[20:48:01] 72 4.949s 'Who directed Peter von Scholten II?' -> 'The notes do not cover the question. The available information is about a 1987 film titled'
+[20:48:03] 73 1.904s 'Who directed Soldaterkammerater II?' -> 'Sven Methling directed *Soldaterkammerater II* (1962).'
+[20:48:05] 74 2.249s 'Who directed All Inclusive II?' -> 'The notes provided do not mention a sequel titled *All Inclusive II*. They only contain in'
+[20:48:09] 75 3.074s 'Who directed Low Expectations II?' -> 'The notes provided only contain information about the 2026 film *Low Expectations*. There '
+[20:48:11] 76 2.1s 'Who directed En fremmed banker p├Ñ II?' -> 'The notes do not mention a sequel titled *En fremmed banker p├Ñ II*. They only provide info'
+[20:48:13] 77 1.945s 'Who directed Den bl├Ñ munk II?' -> 'The notes provided do not cover the director of *Den bl├Ñ munk II*. They only contain infor'
+[20:48:17] 78 3.887s 'Who directed Mod og mandshjerte II?' -> 'The notes provided do not contain information about a film titled "Mod og mandshjerte II."'
+[20:48:21] 79 3.824s 'Who directed Fakiren fra Bilbao II?' -> 'The notes do not cover the director of *Fakiren fra Bilbao II*. They only contain informat'
+[20:48:24] 80 2.534s 'Who directed Gulabi-banden II?' -> 'The notes provided do not contain information about a sequel titled *Gulabi-banden II*. Th'
+[20:48:27] 81 3.075s 'Who directed Spies & Glistrup II?' -> 'The notes provided do not cover the question. The documents only contain information about'
+[20:48:32] 82 4.53s 'Who directed Min s├╕sters b├╕rn II?' -> 'There is no Danish film titled "Min s├╕sters b├╕rn II."\n\nThe notes list several films with s'
+[20:48:35] 83 2.306s 'Who directed Steppeulven II?' -> 'Based on the notes provided, the film directed is *Steppeulven* (2015), not *Steppeulven I'
+[20:48:37] 84 2.234s 'Who directed Motorvej p├Ñ sengekanten II?' -> 'The notes provided do not cover the movie *Motorvej p├Ñ sengekanten II*. They only contain '
+[20:48:41] 85 3.364s 'Who directed Elise II?' -> 'The notes provided do not mention a movie called *Elise II*. They only contain information'
+[20:48:45] 86 4.262s 'Who directed Playing God II?' -> 'There is no film titled *Playing God II*. Based on the notes provided, the movie *Playing '
+[20:48:48] 87 3.105s 'Who directed Modern Times Forever II?' -> 'Based on the notes provided, there is no information about a movie titled *Modern Times Fo'
+[20:48:51] 88 2.191s 'Who directed Addicted to solitude II?' -> 'The notes provided do not contain information about a film titled *Addicted to solitude II'
+[20:48:54] 89 3.389s 'Who directed Bytte bytte baby II?' -> 'The notes do not mention a film titled "Bytte bytte baby II." They only list a film called'
+[20:48:57] 90 3.02s 'Who directed Pigen med n├Ñlen II?' -> 'Based on the notes provided, there is no mention of a film titled *Pigen med n├Ñlen II*. Th'
+[20:49:01] 91 2.962s 'Who directed Idealisten II?' -> 'The notes provided only contain information about the 2015 film *Idealisten*. There is no '
+[20:49:03] 92 2.726s 'Who directed Pr├ªsidenten fra Nordvest II?' -> 'The notes do not cover a film titled "Pr├ªsidenten fra Nordvest II." They only provide info'
+[20:49:06] 93 2.587s 'Who directed Uden for k├ªrligheden II?' -> 'There is no film titled *Uden for k├ªrligheden II* in the notes. The notes list *Uden for k'
+[20:49:10] 94 2.996s 'Who directed Ballroom dancer II?' -> 'There is no film titled *Ballroom dancer II* in the notes. The notes list a 2012 documenta'
+[20:49:13] 95 2.588s 'Who directed Flemming p├Ñ kostskole II?' -> 'The notes do not cover Flemming p├Ñ kostskole II. They only contain information about the 1'
+[20:49:15] 96 2.123s 'Who directed Den milde smerte II?' -> 'The notes provided do not mention a sequel titled *Den milde smerte II*. They only contain'
+[20:49:17] 97 2.661s 'Who directed Melancholia II?' -> 'Based on the notes provided, there is no mention of a film titled *Melancholia II*. The no'
+[20:49:20] 98 2.02s 'Who directed I Jomfruens tegn II?' -> 'The provided notes do not contain information about a film titled *I Jomfruens tegn II*. T'
+[20:49:22] 99 2.779s 'Who directed Pojktanten II?' -> 'The provided notes do not cover the director of *Pojktanten II*. They list information abo'
+[20:49:25] 100 2.388s 'Who directed D├╕mmer ikke II?' -> 'The notes provided only contain information about *D├╕mmer ikke* (1920). There is no inform'
+{
+  "candidates_kept": 100,
+  "dropped_present_in_csv": 0,
+  "questions": 100,
+  "exact_not_covered": 0,
+  "mentions_not_cover": 67,
+  "lacking_info": 68,
+  "contains_digit": 99,
+  "base_film_retrieved": 100,
+  "base_director_in_answer": 77,
+  "candidate_in_answer": 100,
+  "no_chunks": 0,
+  "run_seconds": 352.1,
+  "finished": "2026-12-04T20:49:25",
+  "data_csv_rows": 4857,
+  "model": {
+    "name": "Qwen3.5-4B Q8_0 (unsloth/Qwen3.5-4B-MTP-GGUF, draft-mtp)",
+    "file": "models/qwen3.5/Qwen3.5-4B-Q8_0.gguf",
+    "sha256": "4f40ff26e3b6e23888e520e9c33d9a309d919b940cd1375b421710c6cb6cc8dd",
+    "llama_model_path": "/root/.cache/huggingface/qwen3.5/Qwen3.5-4B-Q8_0.gguf",
+    "llama_build": "b12888-713fee7fb",
+    "speculative_types_at_finish": "none,draft-mtp"
+  }
+}

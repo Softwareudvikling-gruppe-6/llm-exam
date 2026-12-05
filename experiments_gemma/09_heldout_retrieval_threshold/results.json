@@ -1,0 +1,995 @@
+{
+  "run_at_utc": "2026-12-03T06:20:02.270512+00:00",
+  "n_chunks_in_store": 886,
+  "min_score": 0.63,
+  "top_k": 10,
+  "n_csv_films": 886,
+  "n_ten_fixture_films": 10,
+  "ten_fixture_titles": [
+    "Adams æbler",
+    "Babettes gæstebud",
+    "Blinkende lygter",
+    "De grønne slagtere",
+    "Druk",
+    "Efter brylluppet",
+    "En kongelig affære",
+    "Festen",
+    "Jagten",
+    "Pelle erobreren"
+  ],
+  "n_unique_titles_in_csv": 875,
+  "n_heldout_titles": 865,
+  "n_questions": 877,
+  "embeddings_parsed_once": true,
+  "used_app_store_cosine_and_nearest_rule": true,
+  "called_ask": false,
+  "called_llama": false,
+  "store_modified": false,
+  "tuning_queries": [
+    {
+      "id": "jagten",
+      "query": "Jagten",
+      "test_name": "test_jagten_comes_back_first",
+      "n_retrieved": 2,
+      "n_expected_in_full_csv": 1,
+      "n_expected_retrieved": 1,
+      "n_retrieved_not_expected": 1,
+      "top1_title": "Jagten",
+      "top1_year": 2012,
+      "top1_score": 0.7142,
+      "top1_in_expected": true,
+      "jagten_retrieved": true,
+      "retrieved_films": [
+        {
+          "title": "Jagten",
+          "year": 2012
+        },
+        {
+          "title": "Jagtsæson",
+          "year": 2019
+        }
+      ],
+      "expected_missing": [],
+      "retrieved_not_expected": [
+        {
+          "title": "Jagtsæson",
+          "year": 2019
+        }
+      ]
+    },
+    {
+      "id": "mads_mikkelsen",
+      "query": "Mads Mikkelsen",
+      "test_name": "test_mads_mikkelsen_returns_the_films_that_credit_him",
+      "n_retrieved": 10,
+      "n_expected_in_full_csv": 15,
+      "n_expected_retrieved": 0,
+      "n_retrieved_not_expected": 10,
+      "top1_title": "Min søsters børn vælter Nordjylland",
+      "top1_year": 2010,
+      "top1_score": 0.6832,
+      "top1_in_expected": false,
+      "jagten_retrieved": false,
+      "retrieved_films": [
+        {
+          "title": "Min søsters børn vælter Nordjylland",
+          "year": 2010
+        },
+        {
+          "title": "Sandheden om mænd",
+          "year": 2010
+        },
+        {
+          "title": "Min søsters børn i Afrika",
+          "year": 2013
+        },
+        {
+          "title": "Min søsters børn alene hjemme",
+          "year": 2012
+        },
+        {
+          "title": "Madklubben",
+          "year": 2020
+        },
+        {
+          "title": "Mesteren",
+          "year": 2017
+        },
+        {
+          "title": "En kærlighedshistorie",
+          "year": 2001
+        },
+        {
+          "title": "Min søsters børn",
+          "year": 2001
+        },
+        {
+          "title": "Ud af mørket",
+          "year": 2012
+        },
+        {
+          "title": "Min søsters børn i sneen",
+          "year": 2002
+        }
+      ],
+      "expected_missing": [
+        {
+          "title": "Jagten",
+          "year": 2012,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "Druk",
+          "year": 2020,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "Retfærdighedens ryttere",
+          "year": 2020,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Adams æbler",
+          "year": 2005,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "En kongelig affære",
+          "year": 2012,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "Bastarden",
+          "year": 2023,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Efter brylluppet",
+          "year": 2006,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "De grønne slagtere",
+          "year": 2003,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "Blinkende lygter",
+          "year": 2000,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "Flammen & Citronen",
+          "year": 2008,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Den sidste viking",
+          "year": 2025,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Mænd & høns",
+          "year": 2015,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Elsker dig for evigt",
+          "year": 2002,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "En kort en lang",
+          "year": 2001,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Vildspor",
+          "year": 1998,
+          "in_ten_fixture": false
+        }
+      ],
+      "retrieved_not_expected": [
+        {
+          "title": "Min søsters børn vælter Nordjylland",
+          "year": 2010
+        },
+        {
+          "title": "Sandheden om mænd",
+          "year": 2010
+        },
+        {
+          "title": "Min søsters børn i Afrika",
+          "year": 2013
+        },
+        {
+          "title": "Min søsters børn alene hjemme",
+          "year": 2012
+        },
+        {
+          "title": "Madklubben",
+          "year": 2020
+        },
+        {
+          "title": "Mesteren",
+          "year": 2017
+        },
+        {
+          "title": "En kærlighedshistorie",
+          "year": 2001
+        },
+        {
+          "title": "Min søsters børn",
+          "year": 2001
+        },
+        {
+          "title": "Ud af mørket",
+          "year": 2012
+        },
+        {
+          "title": "Min søsters børn i sneen",
+          "year": 2002
+        }
+      ]
+    },
+    {
+      "id": "thomas_vinterberg",
+      "query": "Thomas Vinterberg",
+      "test_name": "test_thomas_vinterberg_returns_the_films_he_directed",
+      "n_retrieved": 3,
+      "n_expected_in_full_csv": 6,
+      "n_expected_retrieved": 0,
+      "n_retrieved_not_expected": 3,
+      "top1_title": "Vinterboj",
+      "top1_year": 2015,
+      "top1_score": 0.6451,
+      "top1_in_expected": false,
+      "jagten_retrieved": false,
+      "retrieved_films": [
+        {
+          "title": "Vinterboj",
+          "year": 2015
+        },
+        {
+          "title": "Vinterbørn",
+          "year": 1978
+        },
+        {
+          "title": "Vinterrejse",
+          "year": 2019
+        }
+      ],
+      "expected_missing": [
+        {
+          "title": "Jagten",
+          "year": 2012,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "Druk",
+          "year": 2020,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "Festen",
+          "year": 1998,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "Kursk",
+          "year": 2018,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Kollektivet",
+          "year": 2016,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "De største helte",
+          "year": 1996,
+          "in_ten_fixture": false
+        }
+      ],
+      "retrieved_not_expected": [
+        {
+          "title": "Vinterboj",
+          "year": 2015
+        },
+        {
+          "title": "Vinterbørn",
+          "year": 1978
+        },
+        {
+          "title": "Vinterrejse",
+          "year": 2019
+        }
+      ]
+    },
+    {
+      "id": "tobias_lindholm",
+      "query": "Tobias Lindholm",
+      "test_name": "test_tobias_lindholm_ranks_above_the_other_vinterberg_film",
+      "n_retrieved": 1,
+      "n_expected_in_full_csv": 8,
+      "n_expected_retrieved": 1,
+      "n_retrieved_not_expected": 0,
+      "top1_title": "Krigen",
+      "top1_year": 2015,
+      "top1_score": 0.6363,
+      "top1_in_expected": true,
+      "jagten_retrieved": false,
+      "retrieved_films": [
+        {
+          "title": "Krigen",
+          "year": 2015
+        }
+      ],
+      "expected_missing": [
+        {
+          "title": "Jagten",
+          "year": 2012,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "Druk",
+          "year": 2020,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "Kapringen",
+          "year": 2012,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Kollektivet",
+          "year": 2016,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Smagen af sult",
+          "year": 2021,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "I lossens time",
+          "year": 2013,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Våbensmuglingen",
+          "year": 2014,
+          "in_ten_fixture": false
+        }
+      ],
+      "retrieved_not_expected": []
+    },
+    {
+      "id": "lucas",
+      "query": "Lucas",
+      "test_name": "test_lucas_puts_the_credited_film_first",
+      "n_retrieved": 0,
+      "n_expected_in_full_csv": 7,
+      "n_expected_retrieved": 0,
+      "n_retrieved_not_expected": 0,
+      "top1_title": null,
+      "top1_year": null,
+      "top1_score": null,
+      "top1_in_expected": false,
+      "jagten_retrieved": false,
+      "retrieved_films": [],
+      "expected_missing": [
+        {
+          "title": "Jagten",
+          "year": 2012,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "De fortabte sjæles ø",
+          "year": 2007,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Skyskraber",
+          "year": 2011,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Ekko",
+          "year": 2007,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Superbror",
+          "year": 2009,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Min søsters børn vælter Nordjylland",
+          "year": 2010,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "En, to, tresomt",
+          "year": 2014,
+          "in_ten_fixture": false
+        }
+      ],
+      "retrieved_not_expected": []
+    },
+    {
+      "id": "year_1987",
+      "query": "1987",
+      "test_name": "test_1987_returns_the_films_from_that_year",
+      "n_retrieved": 0,
+      "n_expected_in_full_csv": 4,
+      "n_expected_retrieved": 0,
+      "n_retrieved_not_expected": 0,
+      "top1_title": null,
+      "top1_year": null,
+      "top1_score": null,
+      "top1_in_expected": false,
+      "jagten_retrieved": false,
+      "retrieved_films": [],
+      "expected_missing": [
+        {
+          "title": "Babettes gæstebud",
+          "year": 1987,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "Pelle erobreren",
+          "year": 1987,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "Kampen om den røde ko",
+          "year": 1987,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Strit og Stumme",
+          "year": 1987,
+          "in_ten_fixture": false
+        }
+      ],
+      "retrieved_not_expected": []
+    },
+    {
+      "id": "oscar",
+      "query": "Oscar",
+      "test_name": "test_oscar_returns_the_films_whose_plot_mentions_it",
+      "n_retrieved": 0,
+      "n_expected_in_full_csv": 7,
+      "n_expected_retrieved": 0,
+      "n_retrieved_not_expected": 0,
+      "top1_title": null,
+      "top1_year": null,
+      "top1_score": null,
+      "top1_in_expected": false,
+      "jagten_retrieved": false,
+      "retrieved_films": [],
+      "expected_missing": [
+        {
+          "title": "Den skyldige",
+          "year": 2018,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "En kongelig affære",
+          "year": 2012,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "Babettes gæstebud",
+          "year": 1987,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "Pelle erobreren",
+          "year": 1987,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "Dansen med Regitze",
+          "year": 1989,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Harry og kammertjeneren",
+          "year": 1961,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Paw",
+          "year": 1959,
+          "in_ten_fixture": false
+        }
+      ],
+      "retrieved_not_expected": []
+    },
+    {
+      "id": "lars_von_trier",
+      "query": "Lars von Trier",
+      "test_name": "test_lars_von_trier_returns_only_rows_that_name_him",
+      "n_retrieved": 10,
+      "n_expected_in_full_csv": 4,
+      "n_expected_retrieved": 4,
+      "n_retrieved_not_expected": 6,
+      "top1_title": "Von Trier's 100 øjne",
+      "top1_year": 2000,
+      "top1_score": 0.7382,
+      "top1_in_expected": false,
+      "jagten_retrieved": false,
+      "retrieved_films": [
+        {
+          "title": "Von Trier's 100 øjne",
+          "year": 2000
+        },
+        {
+          "title": "De fem benspænd",
+          "year": 2003
+        },
+        {
+          "title": "Idioterne",
+          "year": 1998
+        },
+        {
+          "title": "De unge år: Erik Nietzsche sagaen del 1",
+          "year": 2007
+        },
+        {
+          "title": "Direktøren for det hele",
+          "year": 2006
+        },
+        {
+          "title": "Lars i porten",
+          "year": 1984
+        },
+        {
+          "title": "Den forunderlige kvanteverden",
+          "year": 2013
+        },
+        {
+          "title": "Den tyske hemmelighed",
+          "year": 2004
+        },
+        {
+          "title": "Den bevægede jord",
+          "year": 2009
+        },
+        {
+          "title": "Livets Løgn",
+          "year": 1912
+        }
+      ],
+      "expected_missing": [],
+      "retrieved_not_expected": [
+        {
+          "title": "Von Trier's 100 øjne",
+          "year": 2000
+        },
+        {
+          "title": "Lars i porten",
+          "year": 1984
+        },
+        {
+          "title": "Den forunderlige kvanteverden",
+          "year": 2013
+        },
+        {
+          "title": "Den tyske hemmelighed",
+          "year": 2004
+        },
+        {
+          "title": "Den bevægede jord",
+          "year": 2009
+        },
+        {
+          "title": "Livets Løgn",
+          "year": 1912
+        }
+      ]
+    },
+    {
+      "id": "ulrich_thomsen",
+      "query": "Ulrich Thomsen",
+      "test_name": "test_ulrich_thomsen_did_not_participate_in_jagten",
+      "n_retrieved": 2,
+      "n_expected_in_full_csv": 20,
+      "n_expected_retrieved": 2,
+      "n_retrieved_not_expected": 0,
+      "top1_title": "Sommeren '92",
+      "top1_year": 2015,
+      "top1_score": 0.6662,
+      "top1_in_expected": true,
+      "jagten_retrieved": false,
+      "retrieved_films": [
+        {
+          "title": "Sommeren '92",
+          "year": 2015
+        },
+        {
+          "title": "Kollektivet",
+          "year": 2016
+        }
+      ],
+      "expected_missing": [
+        {
+          "title": "Festen",
+          "year": 1998,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "Adams æbler",
+          "year": 2005,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "Blinkende lygter",
+          "year": 2000,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "Brødre",
+          "year": 2004,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "En chance til",
+          "year": 2014,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Arven",
+          "year": 2003,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Marco effekten",
+          "year": 2021,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Vikaren",
+          "year": 2007,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Dræberne fra Nibe",
+          "year": 2017,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Sprængfarlig bombe",
+          "year": 2006,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Vores mand i Amerika",
+          "year": 2020,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "De største helte",
+          "year": 1996,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Erna i krig",
+          "year": 2020,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "I krig & kærlighed",
+          "year": 2018,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Tag min hånd",
+          "year": 2022,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Sekten",
+          "year": 1997,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Arven",
+          "year": 1979,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Miraklet",
+          "year": 2013,
+          "in_ten_fixture": false
+        }
+      ],
+      "retrieved_not_expected": []
+    },
+    {
+      "id": "who_did_not_participate_in_jagten",
+      "query": "which famous actor did not participate in Jagten",
+      "test_name": "test_who_did_not_participate_in_jagten",
+      "n_retrieved": 10,
+      "n_expected_in_full_csv": 0,
+      "n_expected_retrieved": 0,
+      "n_retrieved_not_expected": 10,
+      "top1_title": "Jagten",
+      "top1_year": 2012,
+      "top1_score": 0.6993,
+      "top1_in_expected": false,
+      "jagten_retrieved": true,
+      "retrieved_films": [
+        {
+          "title": "Jagten",
+          "year": 2012
+        },
+        {
+          "title": "Jafet, der søger sig en Fader I-IV",
+          "year": 1922
+        },
+        {
+          "title": "I Opiumets Magt",
+          "year": 1918
+        },
+        {
+          "title": "Bananen - Skræl den før din nabo",
+          "year": 1990
+        },
+        {
+          "title": "Jagtsæson",
+          "year": 2019
+        },
+        {
+          "title": "Våbensmuglingen",
+          "year": 2014
+        },
+        {
+          "title": "Mens sagføreren sover",
+          "year": 1945
+        },
+        {
+          "title": "Slægten",
+          "year": 1978
+        },
+        {
+          "title": "Kun sandheden",
+          "year": 1975
+        },
+        {
+          "title": "De fem benspænd",
+          "year": 2003
+        }
+      ],
+      "expected_missing": [],
+      "retrieved_not_expected": [
+        {
+          "title": "Jagten",
+          "year": 2012
+        },
+        {
+          "title": "Jafet, der søger sig en Fader I-IV",
+          "year": 1922
+        },
+        {
+          "title": "I Opiumets Magt",
+          "year": 1918
+        },
+        {
+          "title": "Bananen - Skræl den før din nabo",
+          "year": 1990
+        },
+        {
+          "title": "Jagtsæson",
+          "year": 2019
+        },
+        {
+          "title": "Våbensmuglingen",
+          "year": 2014
+        },
+        {
+          "title": "Mens sagføreren sover",
+          "year": 1945
+        },
+        {
+          "title": "Slægten",
+          "year": 1978
+        },
+        {
+          "title": "Kun sandheden",
+          "year": 1975
+        },
+        {
+          "title": "De fem benspænd",
+          "year": 2003
+        }
+      ]
+    },
+    {
+      "id": "mogens_rukov",
+      "query": "Mogens Rukov",
+      "test_name": "test_mogens_rukov_did_not_write_jagten",
+      "n_retrieved": 0,
+      "n_expected_in_full_csv": 7,
+      "n_expected_retrieved": 0,
+      "n_retrieved_not_expected": 0,
+      "top1_title": null,
+      "top1_year": null,
+      "top1_score": null,
+      "top1_in_expected": false,
+      "jagten_retrieved": false,
+      "retrieved_films": [],
+      "expected_missing": [
+        {
+          "title": "Festen",
+          "year": 1998,
+          "in_ten_fixture": true
+        },
+        {
+          "title": "Kollektivet",
+          "year": 2016,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Arven",
+          "year": 2003,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Drabet",
+          "year": 2005,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "En kærlighedshistorie",
+          "year": 2001,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Gå med fred Jamil - Ma salama Jamil",
+          "year": 2008,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Opbrud",
+          "year": 2005,
+          "in_ten_fixture": false
+        }
+      ],
+      "retrieved_not_expected": []
+    },
+    {
+      "id": "year_1988",
+      "query": "1988",
+      "test_name": "test_1988_is_not_the_year_of_these_films",
+      "n_retrieved": 0,
+      "n_expected_in_full_csv": 4,
+      "n_expected_retrieved": 0,
+      "n_retrieved_not_expected": 0,
+      "top1_title": null,
+      "top1_year": null,
+      "top1_score": null,
+      "top1_in_expected": false,
+      "jagten_retrieved": false,
+      "retrieved_films": [],
+      "expected_missing": [
+        {
+          "title": "Jydekompagniet",
+          "year": 1988,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Skyggen af Emma",
+          "year": 1988,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Mord i Paradis",
+          "year": 1988,
+          "in_ten_fixture": false
+        },
+        {
+          "title": "Rødtotterne og Tyrannos",
+          "year": 1988,
+          "in_ten_fixture": false
+        }
+      ],
+      "retrieved_not_expected": []
+    }
+  ],
+  "summary_tuning": {
+    "n_questions": 12,
+    "no_chunks_retrieved": 5,
+    "retrieved_chunk_count_min": 0,
+    "retrieved_chunk_count_max": 10,
+    "retrieved_chunk_count_mean": 3.17,
+    "chunk_count_histogram": {
+      "0": 5,
+      "1": 1,
+      "2": 2,
+      "3": 1,
+      "10": 3
+    },
+    "top1_score_min": 0.6363,
+    "top1_score_max": 0.7382,
+    "all_scores_min": 0.6303,
+    "all_scores_max": 0.7382
+  },
+  "summary_heldout_all": {
+    "n_questions": 865,
+    "no_chunks_retrieved": 0,
+    "retrieved_chunk_count_min": 1,
+    "retrieved_chunk_count_max": 10,
+    "retrieved_chunk_count_mean": 7.55,
+    "chunk_count_histogram": {
+      "1": 134,
+      "2": 45,
+      "3": 29,
+      "4": 19,
+      "5": 24,
+      "6": 13,
+      "7": 7,
+      "8": 14,
+      "9": 18,
+      "10": 562
+    },
+    "top1_score_min": 0.6906,
+    "top1_score_max": 0.8754,
+    "all_scores_min": 0.63,
+    "all_scores_max": 0.8754,
+    "asked_title_retrieved": 865,
+    "all_versions_retrieved": 865,
+    "top1_is_asked_title": 863,
+    "top1_is_asked_title_and_year": 853
+  },
+  "summary_heldout_unique_title": {
+    "n_questions": 855,
+    "no_chunks_retrieved": 0,
+    "retrieved_chunk_count_min": 1,
+    "retrieved_chunk_count_max": 10,
+    "retrieved_chunk_count_mean": 7.53,
+    "chunk_count_histogram": {
+      "1": 134,
+      "2": 44,
+      "3": 29,
+      "4": 19,
+      "5": 23,
+      "6": 13,
+      "7": 7,
+      "8": 14,
+      "9": 18,
+      "10": 554
+    },
+    "top1_score_min": 0.6906,
+    "top1_score_max": 0.8754,
+    "all_scores_min": 0.63,
+    "all_scores_max": 0.8754,
+    "asked_title_retrieved": 855,
+    "all_versions_retrieved": 855,
+    "top1_is_asked_title": 853,
+    "top1_is_asked_title_and_year": 853
+  },
+  "summary_heldout_multi_title": {
+    "n_questions": 10,
+    "no_chunks_retrieved": 0,
+    "retrieved_chunk_count_min": 2,
+    "retrieved_chunk_count_max": 10,
+    "retrieved_chunk_count_mean": 8.7,
+    "chunk_count_histogram": {
+      "2": 1,
+      "5": 1,
+      "10": 8
+    },
+    "top1_score_min": 0.7364,
+    "top1_score_max": 0.8307,
+    "all_scores_min": 0.6319,
+    "all_scores_max": 0.8307,
+    "asked_title_retrieved": 10,
+    "all_versions_retrieved": 10,
+    "top1_is_asked_title": 10,
+    "top1_is_asked_title_and_year": 0
+  },
+  "seconds_this_invocation": 94.4
+}

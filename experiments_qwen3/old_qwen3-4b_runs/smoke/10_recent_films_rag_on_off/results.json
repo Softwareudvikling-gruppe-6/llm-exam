@@ -1,0 +1,49 @@
+{
+  "films_2024_to_2026": 113,
+  "films_asked": 2,
+  "by_target_method": {
+    "director|app_rag": {
+      "questions": 2,
+      "correct": 2,
+      "not_covered": 0
+    },
+    "all|app_rag": {
+      "questions": 6,
+      "correct": 6,
+      "not_covered": 0
+    },
+    "director|app_no_rag": {
+      "questions": 2,
+      "correct": 0,
+      "not_covered": 0
+    },
+    "all|app_no_rag": {
+      "questions": 6,
+      "correct": 0,
+      "not_covered": 0
+    },
+    "year|app_rag": {
+      "questions": 2,
+      "correct": 2,
+      "not_covered": 0
+    },
+    "year|app_no_rag": {
+      "questions": 2,
+      "correct": 0,
+      "not_covered": 0
+    },
+    "runtime|app_rag": {
+      "questions": 2,
+      "correct": 2,
+      "not_covered": 0
+    },
+    "runtime|app_no_rag": {
+      "questions": 2,
+      "correct": 0,
+      "not_covered": 0
+    }
+  },
+  "run_seconds": 28.1,
+  "finished": "2026-12-04T13:38:27",
+  "data_csv_rows": 4857
+}

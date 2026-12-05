@@ -1,0 +1,16 @@
+{
+  "candidates_kept": 2,
+  "dropped_present_in_csv": 0,
+  "questions": 2,
+  "exact_not_covered": 0,
+  "mentions_not_cover": 2,
+  "lacking_info": 2,
+  "contains_digit": 2,
+  "base_film_retrieved": 2,
+  "base_director_in_answer": 2,
+  "candidate_in_answer": 2,
+  "no_chunks": 0,
+  "run_seconds": 2.8,
+  "finished": "2026-12-04T13:35:36",
+  "data_csv_rows": 4857
+}

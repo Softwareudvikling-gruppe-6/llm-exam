@@ -1,0 +1,1 @@
+﻿PARTIAL: run stopped on request at 15:01 CET on 4 Dec 2026, before experiment 01 finished. cases.jsonl holds 219 of the 400 planned calls (200 films with and without RAG). No results.json was written. These calls used the EAGLE-3 draft; the draft choice is being revisited.

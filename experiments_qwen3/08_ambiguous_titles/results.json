@@ -1,0 +1,25 @@
+{
+  "titles_with_several_years": 51,
+  "titles_asked": 51,
+  "A_questions": 51,
+  "A_all_versions_retrieved": 50,
+  "A_answer_names_more_than_one_version_director": 47,
+  "A_clarifies_or_multiple": 24,
+  "B_questions": 105,
+  "B_with_director": 102,
+  "B_director_correct": 102,
+  "B_own_chunk_retrieved": 105,
+  "B_other_version_retrieved": 54,
+  "B_other_version_director_in_answer": 1,
+  "run_seconds": 316.9,
+  "finished": "2026-12-04T22:32:32",
+  "data_csv_rows": 4857,
+  "model": {
+    "name": "Qwen3.5-4B Q8_0 (unsloth/Qwen3.5-4B-MTP-GGUF, draft-mtp)",
+    "file": "models/qwen3.5/Qwen3.5-4B-Q8_0.gguf",
+    "sha256": "4f40ff26e3b6e23888e520e9c33d9a309d919b940cd1375b421710c6cb6cc8dd",
+    "llama_model_path": "/root/.cache/huggingface/qwen3.5/Qwen3.5-4B-Q8_0.gguf",
+    "llama_build": "b12888-713fee7fb",
+    "speculative_types_at_finish": "none,draft-mtp"
+  }
+}

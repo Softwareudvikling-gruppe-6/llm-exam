@@ -8,15 +8,21 @@ services:
     volumes:
       - ./models:/root/.cache/huggingface
     environment:
-      LLAMA_ARG_HF_REPO: ggml-org/gemma-3-4b-it-GGUF
-      LLAMA_ARG_HF_FILE: gemma-3-4b-it-Q8_0.gguf
-      LLAMA_ARG_SPEC_TYPE: draft-simple
-      LLAMA_ARG_SPEC_DRAFT_HF_REPO: ggml-org/gemma-3-1b-it-GGUF:Q4_K_M
+      LLAMA_ARG_MODEL: /root/.cache/huggingface/qwen3.5/Qwen3.5-4B-Q8_0.gguf
+      LLAMA_ARG_MMPROJ_AUTO: "0"
+      LLAMA_ARG_FLASH_ATTN: "on"
+      LLAMA_ARG_SPEC_TYPE: ${SPEC_TYPE:-draft-mtp}
+      LLAMA_ARG_SPEC_DRAFT_N_MAX: "6"
+      LLAMA_ARG_REASONING: "off"
+      LLAMA_ARG_TEMPERATURE: ${LLM_TEMP:-0.7}
+      LLAMA_ARG_TOP_P: 0.8
+      LLAMA_ARG_TOP_K: 20
+      LLAMA_ARG_MIN_P: 0
       LLAMA_ARG_CTX_SIZE: 8192
       LLAMA_ARG_N_PARALLEL: 1
       LLAMA_ARG_N_GPU_LAYERS: all
-      LLAMA_ARG_N_GPU_LAYERS_DRAFT: all
-      LLAMA_ARG_MMPROJ_AUTO: 0
+      LLAMA_ARG_ENDPOINT_METRICS: 1
+      LLAMA_ARG_LOAD_MODE: none
   embed:
     image: ghcr.io/ggml-org/llama.cpp:server
     volumes:
@@ -32,9 +38,15 @@ services:
     build: .
     ports:
       - "8000:8000"
+    volumes:
+      - store:/app/store
     environment:
       LLAMA_BASE_URL: http://llama:8080/v1
       EMBED_BASE_URL: http://embed:8080/v1
+      CHUNKS_DB: /app/store/chunks.sqlite
     depends_on:
       - llama
       - embed
+
+volumes:
+  store:

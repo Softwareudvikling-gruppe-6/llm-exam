@@ -1,0 +1,33 @@
+{
+  "director": {
+    "questions": 2,
+    "exact_not_covered": 0,
+    "mentions_not_cover": 0,
+    "lacking_info": 0,
+    "contains_digit": 1,
+    "no_chunks": 0,
+    "director_correct": 2,
+    "own_chunk_retrieved": 2
+  },
+  "budget_no_keyword_in_row": {
+    "questions": 2,
+    "exact_not_covered": 0,
+    "mentions_not_cover": 2,
+    "lacking_info": 2,
+    "contains_digit": 2,
+    "no_chunks": 0,
+    "budget_word_in_retrieved": 0
+  },
+  "budget_keyword_in_row": {
+    "questions": 0,
+    "exact_not_covered": 0,
+    "mentions_not_cover": 0,
+    "lacking_info": 0,
+    "contains_digit": 0,
+    "no_chunks": 0,
+    "budget_word_in_retrieved": 0
+  },
+  "run_seconds": 3.3,
+  "finished": "2026-12-04T13:35:21",
+  "data_csv_rows": 4857
+}

@@ -1,0 +1,17 @@
+{
+  "titles_with_several_years": 51,
+  "titles_asked": 2,
+  "A_questions": 2,
+  "A_all_versions_retrieved": 2,
+  "A_answer_names_more_than_one_version_director": 2,
+  "A_clarifies_or_multiple": 0,
+  "B_questions": 4,
+  "B_with_director": 4,
+  "B_director_correct": 3,
+  "B_own_chunk_retrieved": 4,
+  "B_other_version_retrieved": 0,
+  "B_other_version_director_in_answer": 0,
+  "run_seconds": 3.6,
+  "finished": "2026-12-04T13:37:15",
+  "data_csv_rows": 4857
+}

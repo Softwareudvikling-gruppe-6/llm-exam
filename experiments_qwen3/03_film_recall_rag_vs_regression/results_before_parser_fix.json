@@ -1,0 +1,59 @@
+{
+  "films_usable": 2561,
+  "train": 2048,
+  "test": 513,
+  "asked_films": 513,
+  "regression_mae": {
+    "runtime": 41.5827,
+    "year": 25.4005
+  },
+  "app": {
+    "runtime|app_rag": {
+      "questions": 513,
+      "answered": 513,
+      "not_covered": 0,
+      "unparsed": 0,
+      "correct_exact": 505,
+      "mae": 27.4776,
+      "regression_mae_same_questions": 41.5827
+    },
+    "runtime|app_no_rag": {
+      "questions": 513,
+      "answered": 483,
+      "not_covered": 0,
+      "unparsed": 30,
+      "correct_exact": 4,
+      "mae": 194.2153,
+      "regression_mae_same_questions": 43.2005
+    },
+    "year|app_rag": {
+      "questions": 513,
+      "answered": 509,
+      "not_covered": 0,
+      "unparsed": 4,
+      "correct_exact": 497,
+      "mae": 0.336,
+      "regression_mae_same_questions": 25.4128
+    },
+    "year|app_no_rag": {
+      "questions": 513,
+      "answered": 494,
+      "not_covered": 0,
+      "unparsed": 19,
+      "correct_exact": 12,
+      "mae": 31.5607,
+      "regression_mae_same_questions": 25.327
+    }
+  },
+  "run_seconds": 9681.0,
+  "finished": "2026-12-04T20:34:00",
+  "data_csv_rows": 4857,
+  "model": {
+    "name": "Qwen3.5-4B Q8_0 (unsloth/Qwen3.5-4B-MTP-GGUF, draft-mtp)",
+    "file": "models/qwen3.5/Qwen3.5-4B-Q8_0.gguf",
+    "sha256": "4f40ff26e3b6e23888e520e9c33d9a309d919b940cd1375b421710c6cb6cc8dd",
+    "llama_model_path": "/root/.cache/huggingface/qwen3.5/Qwen3.5-4B-Q8_0.gguf",
+    "llama_build": "b12888-713fee7fb",
+    "speculative_types_at_finish": "none,draft-mtp"
+  }
+}
