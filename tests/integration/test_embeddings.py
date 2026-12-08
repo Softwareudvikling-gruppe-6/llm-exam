@@ -1,0 +1,147 @@
+import csv
+import json
+import math
+from pathlib import Path
+
+import pytest
+
+from app.store import Index, open_db
+
+
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "ten_films.csv"
+
+
+@pytest.fixture
+def embedding_app(monkeypatch):
+    monkeypatch.setenv(
+        "LLAMA_BASE_URL", "http://localhost:8080/v1"
+    )
+    monkeypatch.setenv(
+        "EMBED_BASE_URL", "http://localhost:8081/v1"
+    )
+    monkeypatch.setenv("CHUNKS_DB", ":memory:")
+
+    from app import main
+
+    return main
+
+
+@pytest.fixture
+def db(tmp_path):
+    database = open_db(str(tmp_path / "embeddings.db"))
+
+    yield database
+
+    database.close()
+
+
+# Equivalence Partitioning (EP)
+@pytest.mark.parametrize("text", [
+    "search_query: Jagten",
+    "search_query: Thomas Vinterberg",
+    "search_document: Jagten is a Danish movie.",
+])
+def test_embedding_api_returns_vector(embedding_app, text):
+    vector = embedding_app.embeddings.embed_query(text)
+
+    assert isinstance(vector, list)
+    assert len(vector) > 0
+    assert all(math.isfinite(value) for value in vector)
+    assert any(value != 0 for value in vector)
+
+
+def test_embedding_dimensions(embedding_app):
+    first = embedding_app.embeddings.embed_query(
+        "search_query: Jagten"
+    )
+
+    second = embedding_app.embeddings.embed_query(
+        "search_document: Danish movies"
+    )
+
+    assert len(first) == len(second)
+    assert len(first) > 0
+
+
+def test_load_chunks(embedding_app, db):
+    embedding_app.load_chunks(db, FIXTURE)
+
+    stored = db.execute(
+        "SELECT text, embedding FROM chunks"
+    ).fetchall()
+
+    with FIXTURE.open(encoding="utf-8", newline="") as handle:
+        expected_chunks = [
+            chunk
+            for row in csv.DictReader(handle)
+            for chunk in embedding_app.film_chunks(row)
+        ]
+
+    assert len(stored) == len(expected_chunks)
+    assert len(stored) > 0
+
+    assert [text for text, _ in stored] == expected_chunks
+
+    dimensions = set()
+
+    for text, raw_embedding in stored:
+        vector = json.loads(raw_embedding)
+
+        assert text
+        assert isinstance(vector, list)
+        assert len(vector) > 0
+        assert all(math.isfinite(value) for value in vector)
+
+        dimensions.add(len(vector))
+
+    assert len(dimensions) == 1
+
+
+@pytest.mark.parametrize("question, expected_title", [
+    ("Jagten", "Jagten"),
+    ("Thomas Vinterberg", "Jagten"),
+])
+def test_search_returns_relevant_chunks(
+    embedding_app, db, monkeypatch, question, expected_title
+):
+    embedding_app.load_chunks(db, FIXTURE)
+
+    monkeypatch.setattr(embedding_app, "index", Index(db))
+
+    results = embedding_app.search(question, db)
+
+    assert len(results) > 0
+    assert len(results) <= 10
+
+    assert all(result["score"] >= 0.63 for result in results)
+
+    assert any(
+        result["text"].startswith(expected_title + " (")
+        for result in results
+    )
+
+
+def test_embedding_cache(embedding_app, db, monkeypatch):
+    embedding_app.load_chunks(db, FIXTURE)
+
+    original = db.execute(
+        "SELECT text, embedding FROM chunks"
+    ).fetchall()
+
+    def unexpected_api_call(*args, **kwargs):
+        pytest.fail("Cached chunks should not be embedded again")
+
+    monkeypatch.setattr(
+        embedding_app.embeddings.__class__,
+        "embed_query",
+        unexpected_api_call,
+    )
+
+    embedding_app.load_chunks(db, FIXTURE)
+
+    cached = db.execute(
+        "SELECT text, embedding FROM chunks"
+    ).fetchall()
+
+    assert len(original) > 0
+    assert cached == original
