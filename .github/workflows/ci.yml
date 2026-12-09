@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: docker compose build api
+      - run: >-
+          docker compose run --rm --no-deps
+          -v "$PWD:/work" -w /work -e PYTHONPATH=/work api
+          sh -ec "pip install -q ruff pytest pytest-cov
+          && ruff check app tests
+          && pytest tests/test_store.py --cov=app --cov-report=xml"
+      - uses: SonarSource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io
