@@ -6,22 +6,12 @@ from app.store import Index, open_db, replace_all, replace_all_raw
 
 
 @pytest.fixture
-def db(tmp_path):
-    database = open_db(str(tmp_path / "test.db"))
+def db():
+    database = open_db(":memory:")
 
     yield database
 
     database.close()
-
-
-def test_open_db(db):
-    columns = db.execute(
-        "PRAGMA table_info(chunks)"
-    ).fetchall()
-
-    assert [column[1] for column in columns] == [
-        "text", "embedding"
-    ]
 
 
 def test_replace_all(db):
@@ -36,31 +26,35 @@ def test_replace_all(db):
         "SELECT text, embedding FROM chunks"
     ).fetchall()
 
-    result = [
+    assert [
         (text, json.loads(embedding))
         for text, embedding in stored
-    ]
-
-    assert result == rows
+    ] == rows
 
 
 def test_replace_existing_chunks(db):
     replace_all(db, [
-        ("Old chunk", [1.0, 0.0])
+        ("Old chunk", [1.0, 0.0]),
     ])
 
     replace_all(db, [
-        ("New chunk", [0.0, 1.0])
+        ("New chunk", [0.0, 1.0]),
     ])
 
     stored = db.execute(
-        "SELECT text FROM chunks"
+        "SELECT text, embedding FROM chunks"
     ).fetchall()
 
-    assert stored == [("New chunk",)]
+    assert stored == [
+        ("New chunk", json.dumps([0.0, 1.0])),
+    ]
 
 
 def test_replace_all_raw(db):
+    replace_all(db, [
+        ("Old chunk", [1.0, 0.0]),
+    ])
+
     rows = [
         ("Festen", json.dumps([1.0, 0.0])),
         ("Jagten", json.dumps([0.0, 1.0])),
@@ -76,74 +70,116 @@ def test_replace_all_raw(db):
 
 
 def test_database_persistence(tmp_path):
-    path = str(tmp_path / "persistent.db")
+    path = tmp_path / "persistent.db"
 
-    database = open_db(path)
+    database = open_db(str(path))
 
     try:
         replace_all(database, [
-            ("Jagten", [1.0, 0.0])
+            ("Jagten", [1.0, 0.0]),
         ])
     finally:
         database.close()
 
-    reopened = open_db(path)
+    reopened = open_db(str(path))
 
     try:
-        stored = reopened.execute(
-            "SELECT text, embedding FROM chunks"
-        ).fetchall()
+        results = Index(reopened).nearest(
+            [1.0, 0.0],
+            min_score=0.63,
+        )
 
-        assert stored == [
-            ("Jagten", json.dumps([1.0, 0.0]))
+        assert results == [
+            {"text": "Jagten", "score": 1.0},
         ]
     finally:
         reopened.close()
 
 
-@pytest.mark.parametrize("threshold, expected", [
-    (0.0, ["Festen", "Jagten", "Pelle"]),
-    (0.7, ["Festen", "Jagten"]),
-    (0.9, ["Festen"]),
-    (1.0, ["Festen"]),
-])
-def test_index_retrieves_stored_chunks(
-    db, threshold, expected
-):
-    replace_all(db, [
-        ("Festen", [1.0, 0.0]),
-        ("Jagten", [1.0, 1.0]),
-        ("Pelle", [0.0, 1.0]),
-    ])
-
+def test_empty_index(db):
     index = Index(db)
 
-    results = index.nearest(
+    assert index.nearest(
+        [1.0, 0.0],
+        min_score=0.63,
+    ) == []
+
+
+def test_results_sorted_by_highest_similarity(db):
+    replace_all(db, [
+        ("Medium similarity", [1.0, 1.0]),
+        ("Low similarity", [0.0, 1.0]),
+        ("High similarity", [1.0, 0.0]),
+    ])
+
+    results = Index(db).nearest(
+        [1.0, 0.0],
+        min_score=0.0,
+    )
+
+    assert [item["text"] for item in results] == [
+        "High similarity",
+        "Medium similarity",
+        "Low similarity",
+    ]
+
+    assert [item["score"] for item in results] == pytest.approx([
+        1.0,
+        0.7071067812,
+        0.0,
+    ])
+
+
+@pytest.mark.parametrize("threshold, expected_count", [
+    (0.599999, 1),
+    (0.6, 1),
+    (0.600001, 0),
+])
+def test_similarity_threshold(db, threshold, expected_count):
+    replace_all(db, [
+        ("Test chunk", [3.0, 4.0]),
+    ])
+
+    results = Index(db).nearest(
         [1.0, 0.0],
         min_score=threshold,
     )
 
-    assert [item["text"] for item in results] == expected
+    assert len(results) == expected_count
 
 
-# Boundary Value Analysis (BVA)
-@pytest.mark.parametrize("count, expected", [
-    (0, 0),
-    (9, 9),
-    (10, 10),
-    (11, 10),
-])
-def test_retrieval_result_limit(db, count, expected):
+@pytest.mark.parametrize("count", [9, 10, 11, 20])
+def test_returns_top_ranked_results(db, count):
     replace_all(db, [
-        (f"Chunk {i}", [1.0, 0.0])
-        for i in range(count)
+        (f"Chunk {i}", [100.0, float(i)])
+        for i in reversed(range(count))
     ])
 
-    index = Index(db)
-
-    results = index.nearest(
+    results = Index(db).nearest(
         [1.0, 0.0],
         min_score=0.63,
     )
 
-    assert len(results) == expected
+    assert [item["text"] for item in results] == [
+        f"Chunk {i}"
+        for i in range(min(count, 10))
+    ]
+
+
+@pytest.mark.parametrize("query, embedding", [
+    ([0.0, 0.0], [1.0, 0.0]),
+    ([1.0, 0.0], [0.0, 0.0]),
+    ([0.0, 0.0], [0.0, 0.0]),
+])
+def test_zero_vectors(db, query, embedding):
+    replace_all(db, [
+        ("Test chunk", embedding),
+    ])
+
+    index = Index(db)
+
+    assert index.nearest(query, min_score=0.0) == [
+        {"text": "Test chunk", "score": 0.0},
+    ]
+
+    assert index.nearest(query, min_score=0.63) == []

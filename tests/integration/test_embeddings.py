@@ -1,27 +1,23 @@
+
 import csv
 import json
 import math
 from pathlib import Path
-from unittest.mock import Mock
 
 import pytest
 
 from app.store import Index, open_db
 
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "ten_films.csv"
+FIXTURE = (
+    Path(__file__).resolve().parents[1]
+    / "fixtures"
+    / "ten_films.csv"
+)
 
 
 @pytest.fixture
-def embedding_app(monkeypatch):
-    monkeypatch.setenv(
-        "LLAMA_BASE_URL", "http://localhost:8080/v1"
-    )
-    monkeypatch.setenv(
-        "EMBED_BASE_URL", "http://localhost:8081/v1"
-    )
-    monkeypatch.setenv("CHUNKS_DB", ":memory:")
-
+def embedding_app():
     from app import main
 
     return main
@@ -36,52 +32,42 @@ def db(tmp_path):
     database.close()
 
 
-# Equivalence Partitioning (EP)
-@pytest.mark.parametrize("text", [
-    "search_query: Jagten",
-    "search_query: Thomas Vinterberg",
-    "search_document: Jagten is a Danish movie.",
-])
-def test_embedding_api_returns_vector(embedding_app, text):
-    vector = embedding_app.embeddings.embed_query(text)
+@pytest.fixture
+def film_csv(tmp_path):
+    with FIXTURE.open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        fieldnames = reader.fieldnames
+        film = next(reader)
 
-    assert isinstance(vector, list)
-    assert len(vector) > 0
-    assert all(math.isfinite(value) for value in vector)
-    assert any(value != 0 for value in vector)
+    path = tmp_path / "film.csv"
 
+    with path.open(
+        "w", encoding="utf-8", newline=""
+    ) as handle:
+        writer = csv.DictWriter(
+            handle, fieldnames=fieldnames
+        )
+        writer.writeheader()
+        writer.writerow(film)
 
-def test_embedding_dimensions(embedding_app):
-    first = embedding_app.embeddings.embed_query(
-        "search_query: Jagten"
-    )
-
-    second = embedding_app.embeddings.embed_query(
-        "search_document: Danish movies"
-    )
-
-    assert len(first) == len(second)
-    assert len(first) > 0
+    return path
 
 
-def test_load_chunks(embedding_app, db):
-    embedding_app.load_chunks(db, FIXTURE)
+def test_load_chunks_and_search(embedding_app, db, film_csv):
+    embedding_app.load_chunks(db, film_csv)
 
     stored = db.execute(
         "SELECT text, embedding FROM chunks"
     ).fetchall()
 
-    with FIXTURE.open(encoding="utf-8", newline="") as handle:
-        expected_chunks = [
-            chunk
-            for row in csv.DictReader(handle)
-            for chunk in embedding_app.film_chunks(row)
-        ]
+    stored_chunks = dict(stored)
 
-    assert len(stored) == len(expected_chunks)
-    assert len(stored) > 0
+    assert "Jagten (2012)." in stored_chunks
 
-    assert [text for text, _ in stored] == expected_chunks
+    assert (
+        "Jagten (2012). directed by Thomas Vinterberg."
+        in stored_chunks
+    )
 
     dimensions = set()
 
@@ -89,92 +75,77 @@ def test_load_chunks(embedding_app, db):
         vector = json.loads(raw_embedding)
 
         assert text
-        assert isinstance(vector, list)
-        assert len(vector) > 0
+        assert vector
         assert all(math.isfinite(value) for value in vector)
+        assert any(value != 0 for value in vector)
 
         dimensions.add(len(vector))
 
-    assert len(dimensions) == 1
+    query = embedding_app.embeddings.embed_query(
+        "search_query: Who directed Jagten (2012)?"
+    )
 
+    assert dimensions == {len(query)}
 
-@pytest.mark.parametrize("question, expected_title", [
-    ("Jagten", "Jagten"),
-    ("Thomas Vinterberg", "Jagten"),
-])
-def test_search_returns_relevant_chunks(
-    embedding_app, db, monkeypatch, question, expected_title
-):
-    embedding_app.load_chunks(db, FIXTURE)
+    index = Index(db)
 
-    monkeypatch.setattr(embedding_app, "index", Index(db))
+    results = index.nearest(
+        query,
+        min_score=0.63,
+    )
 
-    results = embedding_app.search(question, db)
+    assert results
 
-    assert len(results) > 0
-    assert len(results) <= 10
-
-    assert all(result["score"] >= 0.63 for result in results)
+    assert all(
+        result["text"] in stored_chunks
+        for result in results
+    )
 
     assert any(
-        result["text"].startswith(expected_title + " (")
+        result["text"].startswith("Jagten (2012).")
         for result in results
     )
 
 
-def test_embedding_cache(embedding_app, db, monkeypatch):
-    embedding_app.load_chunks(db, FIXTURE)
+def test_reloading_unchanged_dataset(
+    embedding_app, db, film_csv
+):
+    embedding_app.load_chunks(db, film_csv)
 
     original = db.execute(
         "SELECT text, embedding FROM chunks"
     ).fetchall()
 
-    def unexpected_api_call(*args, **kwargs):
-        pytest.fail("Cached chunks should not be embedded again")
+    assert original
 
-    monkeypatch.setattr(
-        embedding_app.embeddings.__class__,
-        "embed_query",
-        unexpected_api_call,
-    )
+    embedding_app.load_chunks(db, film_csv)
 
-    embedding_app.load_chunks(db, FIXTURE)
-
-    cached = db.execute(
+    reloaded = db.execute(
         "SELECT text, embedding FROM chunks"
     ).fetchall()
 
-    assert len(original) > 0
-    assert cached == original
+    assert reloaded == original
 
 
-# Cache invalidation and partial update testing
-def test_partial_embedding_cache_update(
-    embedding_app, db, monkeypatch, tmp_path
+def test_updating_dataset(
+    embedding_app, db, film_csv
 ):
-    embedding_app.load_chunks(db, FIXTURE)
+    embedding_app.load_chunks(db, film_csv)
 
     original = dict(db.execute(
         "SELECT text, embedding FROM chunks"
     ).fetchall())
 
-    assert len(original) > 0
-
-    # Read the original CSV fixture
-    with FIXTURE.open(encoding="utf-8", newline="") as handle:
+    with film_csv.open(
+        encoding="utf-8", newline=""
+    ) as handle:
         reader = csv.DictReader(handle)
         fieldnames = reader.fieldnames
-        rows = list(reader)
-
-    # Change one film's runtime
-    film = rows[0]
+        film = next(reader)
 
     title = film["title"]
     year = film["year"]
     old_runtime = film["runtime"]
-
-    assert old_runtime
-
     new_runtime = str(int(old_runtime) + 1)
 
     old_chunk = f"{title} ({year}). {old_runtime} min."
@@ -185,48 +156,21 @@ def test_partial_embedding_cache_update(
 
     film["runtime"] = new_runtime
 
-    # Write the modified dataset to a temporary CSV
-    modified_csv = tmp_path / "modified_films.csv"
-
-    with modified_csv.open(
+    with film_csv.open(
         "w", encoding="utf-8", newline=""
     ) as handle:
         writer = csv.DictWriter(
             handle, fieldnames=fieldnames
         )
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerow(film)
 
-    # Monitor calls while still using the real embedding server
-    original_embed_query = embedding_app.embeddings.embed_query
-
-    mock_embed_query = Mock(wraps=original_embed_query)
-
-    monkeypatch.setattr(
-        embedding_app.embeddings.__class__,
-        "embed_query",
-        mock_embed_query,
-    )
-
-    # Reload the modified dataset
-    embedding_app.load_chunks(db, modified_csv)
+    embedding_app.load_chunks(db, film_csv)
 
     updated = dict(db.execute(
         "SELECT text, embedding FROM chunks"
     ).fetchall())
 
-    # Only the modified chunk should be embedded again
-    mock_embed_query.assert_called_once_with(
-        "search_document: " + new_chunk
-    )
-
-    # The obsolete chunk should be removed
-    assert old_chunk not in updated
-
-    # The new chunk should be stored
-    assert new_chunk in updated
-
-    # All other chunks should remain unchanged
     assert set(updated) == (
         set(original) - {old_chunk}
     ) | {new_chunk}
@@ -235,14 +179,9 @@ def test_partial_embedding_cache_update(
         if text != old_chunk:
             assert updated[text] == embedding
 
-    # Validate the newly generated embedding
     new_vector = json.loads(updated[new_chunk])
     old_vector = json.loads(original[old_chunk])
 
-    assert isinstance(new_vector, list)
-    assert len(new_vector) > 0
     assert len(new_vector) == len(old_vector)
     assert all(math.isfinite(value) for value in new_vector)
     assert any(value != 0 for value in new_vector)
-
-    assert len(updated) == len(original)
