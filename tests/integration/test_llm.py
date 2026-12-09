@@ -25,7 +25,7 @@ def llm_app(monkeypatch, tmp_path):
         model="local",
         api_key="local",
         base_url="http://localhost:8080/v1",
-        max_tokens=10,
+        max_tokens=64,
         temperature=0,
         timeout=120,
         max_retries=0,
@@ -79,13 +79,18 @@ def assert_generated_answer(events):
 
     assert len(deltas) > 0
     assert all(isinstance(delta, str) for delta in deltas)
-    assert "".join(deltas).strip()
+
+    answer = "".join(deltas).strip()
+
+    assert answer
+
+    return answer
 
 
 # Application -> LLM API -> Streaming response
 def test_ask_without_rag(client):
     response = client.post("/ask", json={
-        "question": "Reply with OK.",
+        "question": "Reply with only the word OK.",
         "notes": False,
     })
 
@@ -93,7 +98,11 @@ def test_ask_without_rag(client):
 
     assert {"sources": []} in events
 
-    assert_generated_answer(events)
+    answer = assert_generated_answer(events)
+
+    assert answer.rstrip(".").casefold() == "ok", (
+        f"Expected OK, but received: {answer!r}"
+    )
 
 
 # Application -> Embedding API -> SQLite -> LLM API
@@ -109,7 +118,7 @@ def test_ask_with_rag(client, llm_app):
     llm_app.index = Index(llm_app.db)
 
     response = client.post("/ask", json={
-        "question": "Jagten (2012). directed by Thomas Vinterberg.",
+        "question": "Who directed Jagten (2012)?",
         "notes": True,
     })
 
@@ -125,4 +134,8 @@ def test_ask_with_rag(client, llm_app):
     assert sources[0]["text"] == chunk
     assert sources[0]["score"] >= 0.63
 
-    assert_generated_answer(events)
+    answer = assert_generated_answer(events)
+
+    assert "thomas vinterberg" in answer.casefold(), (
+        f"Expected Thomas Vinterberg, but received: {answer!r}"
+    )

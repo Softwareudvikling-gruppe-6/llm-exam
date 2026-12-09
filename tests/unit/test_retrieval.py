@@ -82,3 +82,56 @@ def test_maximum_results(number_of_chunks, expected_count):
     result = index.nearest([1, 0], min_score=0.63)
 
     assert len(result) == expected_count
+
+
+# Decision Table Testing (DTT)
+@pytest.mark.parametrize(
+    "query, embedding, expected_score",
+    [
+        ([1, 0], [1, 0], 1.0),
+        ([0, 0], [1, 0], 0.0),
+        ([1, 0], [0, 0], 0.0),
+        ([0, 0], [0, 0], 0.0),
+    ],
+    ids=[
+        "both_non_zero",
+        "zero_query",
+        "zero_embedding",
+        "both_zero",
+    ],
+)
+def test_zero_vectors(query, embedding, expected_score):
+    index = create_index([
+        ("Test chunk", embedding),
+    ])
+
+    result = index.nearest(query, min_score=0.0)
+
+    assert len(result) == 1
+    assert result[0]["text"] == "Test chunk"
+    assert result[0]["score"] == pytest.approx(expected_score)
+
+    if expected_score == 0.0:
+        assert index.nearest(query, min_score=0.63) == []
+
+
+# Ranking and result limitation
+def test_returns_top_ten_ranked_results():
+    index = create_index([
+        (f"Chunk {i}", [10, i])
+        for i in reversed(range(12))
+    ])
+
+    result = index.nearest([1, 0], min_score=0.63)
+
+    assert len(result) == 10
+
+    assert [item["text"] for item in result] == [
+        f"Chunk {i}" for i in range(10)
+    ]
+
+    scores = [item["score"] for item in result]
+
+    assert scores == sorted(scores, reverse=True)
+
+    assert scores[0] == pytest.approx(1.0)

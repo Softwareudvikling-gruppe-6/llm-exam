@@ -117,3 +117,75 @@ def test_all_chunks_contain_title_and_year(film_chunks, film):
         chunk.startswith("Jagten (2012).")
         for chunk in result
     )
+
+
+# Edge Case Testing
+def test_empty_year(film_chunks, film):
+    film["year"] = ""
+
+    result = film_chunks(film)
+
+    assert result[0] == "Jagten ()."
+
+    assert all(
+        chunk.startswith("Jagten ().")
+        for chunk in result
+    )
+
+
+# Negative Testing
+def test_missing_year(film_chunks, film):
+    del film["year"]
+
+    with pytest.raises(KeyError, match="year"):
+        film_chunks(film)
+
+
+# Special Character Testing
+def test_special_characters(film_chunks, film):
+    film["title"] = "Æblet, øen og åen"
+    film["director"] = "Søren Kragh-Jacobsen"
+    film["actors"] = "Nikolaj Lie Kaas; Sidse Babett Knudsen"
+    film["plot"] = "En fortælling om kærlighed og håb."
+
+    result = film_chunks(film)
+
+    assert "Æblet, øen og åen (2012)." in result
+
+    assert (
+        "Æblet, øen og åen (2012). "
+        "directed by Søren Kragh-Jacobsen."
+    ) in result
+
+    assert (
+        "Æblet, øen og åen (2012). "
+        "En fortælling om kærlighed og håb."
+    ) in result
+
+    assert all(
+        chunk.startswith("Æblet, øen og åen (2012).")
+        for chunk in result
+    )
+
+
+# Equivalence Partitioning (EP)
+@pytest.mark.parametrize("plot, expected", [
+    ("   ", []),
+    ("\t\n", []),
+    ("  First sentence.  ", [
+        "Jagten (2012). First sentence.",
+    ]),
+    ("  First sentence.   Second sentence.  ", [
+        "Jagten (2012). First sentence.",
+        "Jagten (2012). Second sentence.",
+    ]),
+])
+def test_plot_whitespace(film_chunks, film, plot, expected):
+    film["plot"] = ""
+    base_chunks = film_chunks(film)
+
+    film["plot"] = plot
+    result = film_chunks(film)
+
+    assert [chunk for chunk in result
+            if chunk not in base_chunks] == expected

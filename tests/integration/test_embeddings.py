@@ -2,6 +2,7 @@ import csv
 import json
 import math
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 
@@ -145,3 +146,103 @@ def test_embedding_cache(embedding_app, db, monkeypatch):
 
     assert len(original) > 0
     assert cached == original
+
+
+# Cache invalidation and partial update testing
+def test_partial_embedding_cache_update(
+    embedding_app, db, monkeypatch, tmp_path
+):
+    embedding_app.load_chunks(db, FIXTURE)
+
+    original = dict(db.execute(
+        "SELECT text, embedding FROM chunks"
+    ).fetchall())
+
+    assert len(original) > 0
+
+    # Read the original CSV fixture
+    with FIXTURE.open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        fieldnames = reader.fieldnames
+        rows = list(reader)
+
+    # Change one film's runtime
+    film = rows[0]
+
+    title = film["title"]
+    year = film["year"]
+    old_runtime = film["runtime"]
+
+    assert old_runtime
+
+    new_runtime = str(int(old_runtime) + 1)
+
+    old_chunk = f"{title} ({year}). {old_runtime} min."
+    new_chunk = f"{title} ({year}). {new_runtime} min."
+
+    assert old_chunk in original
+    assert new_chunk not in original
+
+    film["runtime"] = new_runtime
+
+    # Write the modified dataset to a temporary CSV
+    modified_csv = tmp_path / "modified_films.csv"
+
+    with modified_csv.open(
+        "w", encoding="utf-8", newline=""
+    ) as handle:
+        writer = csv.DictWriter(
+            handle, fieldnames=fieldnames
+        )
+        writer.writeheader()
+        writer.writerows(rows)
+
+    # Monitor calls while still using the real embedding server
+    original_embed_query = embedding_app.embeddings.embed_query
+
+    mock_embed_query = Mock(wraps=original_embed_query)
+
+    monkeypatch.setattr(
+        embedding_app.embeddings.__class__,
+        "embed_query",
+        mock_embed_query,
+    )
+
+    # Reload the modified dataset
+    embedding_app.load_chunks(db, modified_csv)
+
+    updated = dict(db.execute(
+        "SELECT text, embedding FROM chunks"
+    ).fetchall())
+
+    # Only the modified chunk should be embedded again
+    mock_embed_query.assert_called_once_with(
+        "search_document: " + new_chunk
+    )
+
+    # The obsolete chunk should be removed
+    assert old_chunk not in updated
+
+    # The new chunk should be stored
+    assert new_chunk in updated
+
+    # All other chunks should remain unchanged
+    assert set(updated) == (
+        set(original) - {old_chunk}
+    ) | {new_chunk}
+
+    for text, embedding in original.items():
+        if text != old_chunk:
+            assert updated[text] == embedding
+
+    # Validate the newly generated embedding
+    new_vector = json.loads(updated[new_chunk])
+    old_vector = json.loads(original[old_chunk])
+
+    assert isinstance(new_vector, list)
+    assert len(new_vector) > 0
+    assert len(new_vector) == len(old_vector)
+    assert all(math.isfinite(value) for value in new_vector)
+    assert any(value != 0 for value in new_vector)
+
+    assert len(updated) == len(original)
