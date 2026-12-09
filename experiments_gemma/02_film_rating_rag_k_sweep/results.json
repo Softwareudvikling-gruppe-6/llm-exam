@@ -1,0 +1,47 @@
+{
+  "run_at_utc": "2026-12-02T23:27:17.156394+00:00",
+  "rows_in_csv": 886,
+  "dropped": {
+    "missing_rating": 0,
+    "missing_year": 0,
+    "missing_runtime": 28,
+    "missing_votes": 0
+  },
+  "rows_used": 858,
+  "n_train": 686,
+  "n_test": 172,
+  "ks": [
+    10,
+    20,
+    40
+  ],
+  "summary": {
+    "10": {
+      "n_cases": 172,
+      "n_scored": 172,
+      "mae": 0.8337209302325582,
+      "parse_failures": 0,
+      "call_errors": 0,
+      "max_prompt_tokens": 442,
+      "seconds_this_invocation": 78.6
+    },
+    "20": {
+      "n_cases": 172,
+      "n_scored": 172,
+      "mae": 0.8151162790697674,
+      "parse_failures": 0,
+      "call_errors": 0,
+      "max_prompt_tokens": 770,
+      "seconds_this_invocation": 117.0
+    },
+    "40": {
+      "n_cases": 172,
+      "n_scored": 172,
+      "mae": 0.8383720930232558,
+      "parse_failures": 0,
+      "call_errors": 0,
+      "max_prompt_tokens": 1429,
+      "seconds_this_invocation": 243.5
+    }
+  }
+}

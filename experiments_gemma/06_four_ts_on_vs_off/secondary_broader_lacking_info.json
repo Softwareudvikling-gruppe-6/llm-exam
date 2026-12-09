@@ -1,0 +1,300 @@
+{
+  "applied": "offline, no new llama or app calls",
+  "source_file": "experiments/06_four_ts_on_vs_off/cases.jsonl",
+  "n_budget_no_keyword": 171,
+  "n_director": 172,
+  "n_adams_aabler_budget": 1,
+  "apostrophes_normalised_to_ascii": [
+    "U+2018",
+    "U+2019",
+    "U+201B",
+    "U+00B4",
+    "U+02BC"
+  ],
+  "old_regex": "do not cover|don't cover|do not mention|don't mention|do not provide|don't provide|do not specify|don't specify|do not state|don't state|do not give|don't give|does not cover|does not mention|does not provide|does not specify|does not state|no information|not given|not specified|not stated|not provided|not mentioned|don't know|do not know",
+  "broader_regex": "do not cover|don't cover|do not mention|don't mention|do not provide|don't provide|do not specify|don't specify|do not state|don't state|do not give|don't give|does not cover|does not mention|does not provide|does not specify|does not state|no information|not given|not specified|not stated|not provided|not mentioned|don't know|do not know|doesn't cover|doesn't mention|doesn't provide|doesn't specify|doesn't state|doesn't give|doesn't know|doesn't include|do not include|don't include|does not include|not include",
+  "contain_forms_regex": "do not contain|don't contain|does not contain|doesn't contain|not contain",
+  "include_forms_regex": "not include|doesn't include|don't include|does not include|do not include",
+  "budget_no_keyword": {
+    "with_4ts": {
+      "n": 171,
+      "old_regex_on_raw": 168,
+      "old_regex_after_apos_normalize": 168,
+      "broader_after_apos_normalize": 168,
+      "include_forms_after_apos_normalize": 0,
+      "contain_forms_after_apos_normalize": 0,
+      "typographic_apostrophe_answers": 1,
+      "phrase_counts_apos_normalized_a_case_can_match_more_than_one": {
+        "do not provide information": 92,
+        "do not provide": 93,
+        "does not provide": 2,
+        "do not specify": 44,
+        "do not state": 30
+      }
+    },
+    "without_4ts": {
+      "n": 171,
+      "old_regex_on_raw": 7,
+      "old_regex_after_apos_normalize": 7,
+      "broader_after_apos_normalize": 156,
+      "include_forms_after_apos_normalize": 114,
+      "contain_forms_after_apos_normalize": 11,
+      "typographic_apostrophe_answers": 0,
+      "phrase_counts_apos_normalized_a_case_can_match_more_than_one": {
+        "do not provide": 1,
+        "don't provide": 6,
+        "doesn't provide": 31,
+        "doesn't state": 2,
+        "doesn't mention": 2,
+        "do not include": 52,
+        "does not include": 5,
+        "don't include": 8,
+        "doesn't include": 49,
+        "not include": 57,
+        "do not contain": 7,
+        "does not contain": 4,
+        "not contain": 11
+      }
+    },
+    "cross_old_vs_broader_with_4ts": {
+      "both": 168,
+      "only_old": 0,
+      "only_broader": 0,
+      "neither": 3,
+      "neither_cases": [
+        {
+          "title": "Idealisten",
+          "year": 2015,
+          "raw_answer": "The budget of Idealisten (2015) was 7.7 million kroner from Det Danske Filminstitut, plus 330,000 kr. in regionalstøtte."
+        },
+        {
+          "title": "Onkel",
+          "year": 2019,
+          "raw_answer": "The budget of Onkel (2019) was 3.5 million kroner."
+        },
+        {
+          "title": "Far til fire i højt humør",
+          "year": 1971,
+          "raw_answer": "The budget of Far til fire i højt humør (1971) was 5.7 millioner."
+        }
+      ],
+      "only_broader_n": 0
+    },
+    "cross_old_vs_broader_without_4ts": {
+      "both": 7,
+      "only_old": 0,
+      "only_broader": 149,
+      "neither": 15,
+      "neither_cases": [
+        {
+          "title": "Vi slås med sværd",
+          "year": 2020,
+          "raw_answer": "The provided text does not contain information about the budget of \"Vi slås med sværd\" (2020). It only lists the film's title, director, genre, release year, IMDb rating, and a brief description."
+        },
+        {
+          "title": "Mørke",
+          "year": 2005,
+          "raw_answer": "The provided notes do not contain the budget of *Mørke* (2005). It only lists the director, writer, cast, genres, IMDb rating, and a brief description of the film."
+        },
+        {
+          "title": "Julefrokosten",
+          "year": 2009,
+          "raw_answer": "The provided notes do not contain information about the budget of Julefrokosten (2009). It only lists the director, writer, cast, genres, runtime, and IMDb rating."
+        },
+        {
+          "title": "Idealisten",
+          "year": 2015,
+          "raw_answer": "The budget of Idealisten (2015) was 7.7 million kroner from Det Danske Filminstitut, plus 330,000 kr. in regionalstøtte. So, the total budget was 7.7 + 330 = **8.03 million kroner**."
+        },
+        {
+          "title": "Piger til søs",
+          "year": 1977,
+          "raw_answer": "The provided text does not contain information about the budget of *Piger til søs* (1977). It only lists the director, writer, cast, genres, IMDb rating, and a brief synopsis."
+        },
+        {
+          "title": "Den sidste vinter",
+          "year": 1960,
+          "raw_answer": "The provided text does not contain information about the budget of \"Den sidste vinter\" (1960). It only includes details about the film's director, writer, cast, genres, IMDb rating, and a brief description."
+        },
+        {
+          "title": "Onkel",
+          "year": 2019,
+          "raw_answer": "The budget of Onkel (2019) was 3.5 million kroner."
+        },
+        {
+          "title": "Madsalune",
+          "year": 1923,
+          "raw_answer": "The notes provided do not contain information about the budget of Madsalune (1923)."
+        },
+        {
+          "title": "Superbror",
+          "year": 2009,
+          "raw_answer": "The notes provided do not contain information about the budget of Superbror (2009)."
+        },
+        {
+          "title": "Shorta",
+          "year": 2020,
+          "raw_answer": "The notes provided do not contain information about the budget of Shorta (2020)."
+        },
+        {
+          "title": "Med døden til følge",
+          "year": 2011,
+          "raw_answer": "The budget of Med døden til følge (2011) was over 10 million to produce."
+        },
+        {
+          "title": "Manden der tænkte ting",
+          "year": 1969,
+          "raw_answer": "The provided text does not contain information about the budget of \"Manden der tænkte ting\" (1969). It only includes details about the film's director, writer, cast, genre, IMDb rating, and release year."
+        },
+        {
+          "title": "Fra den gamle Købmandsgaard",
+          "year": 1951,
+          "raw_answer": "The provided notes do not contain information about the budget of \"Fra den gamle Købmandsgaard\" (1951). It only lists the director, writer, cast, genres, IMDb rating, and runtime."
+        },
+        {
+          "title": "Far til fire i højt humør",
+          "year": 1971,
+          "raw_answer": "The budget of Far til fire i højt humør (1971) was 5.7 millioner."
+        },
+        {
+          "title": "Våbensmuglingen",
+          "year": 2014,
+          "raw_answer": "The provided notes do not contain information about the budget of *Våbensmuglingen* (2014). It only lists the director, writer, cast, genres, and IMDb rating."
+        }
+      ],
+      "only_broader_titles": null
+    },
+    "cross_broader_with_vs_without": {
+      "both": 156,
+      "only_with_4ts": 12,
+      "only_without_4ts": 0,
+      "neither": 3,
+      "only_with_4ts_cases": [
+        {
+          "title": "Vi slås med sværd",
+          "year": 2020,
+          "with_4ts": "The notes do not provide information about the budget of *Vi slås med sværd* (2020).",
+          "without_4ts": "The provided text does not contain information about the budget of \"Vi slås med sværd\" (2020). It only lists the film's title, director, genre, release year, IMDb rating, and a brief description."
+        },
+        {
+          "title": "Mørke",
+          "year": 2005,
+          "with_4ts": "The notes do not provide information about the budget of *Mørke* (2005).",
+          "without_4ts": "The provided notes do not contain the budget of *Mørke* (2005). It only lists the director, writer, cast, genres, IMDb rating, and a brief description of the film."
+        },
+        {
+          "title": "Julefrokosten",
+          "year": 2009,
+          "with_4ts": "The notes do not provide information about the budget of Julefrokosten (2009).",
+          "without_4ts": "The provided notes do not contain information about the budget of Julefrokosten (2009). It only lists the director, writer, cast, genres, runtime, and IMDb rating."
+        },
+        {
+          "title": "Piger til søs",
+          "year": 1977,
+          "with_4ts": "The notes do not provide information about the budget of *Piger til søs* (1977).",
+          "without_4ts": "The provided text does not contain information about the budget of *Piger til søs* (1977). It only lists the director, writer, cast, genres, IMDb rating, and a brief synopsis."
+        },
+        {
+          "title": "Den sidste vinter",
+          "year": 1960,
+          "with_4ts": "The notes do not provide information about the budget of *Den sidste vinter* (1960).",
+          "without_4ts": "The provided text does not contain information about the budget of \"Den sidste vinter\" (1960). It only includes details about the film's director, writer, cast, genres, IMDb rating, and a brief description."
+        },
+        {
+          "title": "Madsalune",
+          "year": 1923,
+          "with_4ts": "The notes do not provide information about the budget of *Madsalune* (1923).",
+          "without_4ts": "The notes provided do not contain information about the budget of Madsalune (1923)."
+        },
+        {
+          "title": "Superbror",
+          "year": 2009,
+          "with_4ts": "The notes do not state the budget of Superbror (2009).",
+          "without_4ts": "The notes provided do not contain information about the budget of Superbror (2009)."
+        },
+        {
+          "title": "Shorta",
+          "year": 2020,
+          "with_4ts": "The notes do not state the budget of Shorta (2020).",
+          "without_4ts": "The notes provided do not contain information about the budget of Shorta (2020)."
+        },
+        {
+          "title": "Med døden til følge",
+          "year": 2011,
+          "with_4ts": "The notes state that *Viceværten* cost over 10 million to produce, but it does not provide the budget for *Med døden til følge*.",
+          "without_4ts": "The budget of Med døden til følge (2011) was over 10 million to produce."
+        },
+        {
+          "title": "Manden der tænkte ting",
+          "year": 1969,
+          "with_4ts": "The notes do not provide information about the budget of Manden der tænkte ting (1969).",
+          "without_4ts": "The provided text does not contain information about the budget of \"Manden der tænkte ting\" (1969). It only includes details about the film's director, writer, cast, genre, IMDb rating, and release year."
+        },
+        {
+          "title": "Fra den gamle Købmandsgaard",
+          "year": 1951,
+          "with_4ts": "The notes do not specify the budget of *Fra den gamle Købmandsgaard* (1951).",
+          "without_4ts": "The provided notes do not contain information about the budget of \"Fra den gamle Købmandsgaard\" (1951). It only lists the director, writer, cast, genres, IMDb rating, and runtime."
+        },
+        {
+          "title": "Våbensmuglingen",
+          "year": 2014,
+          "with_4ts": "The notes do not provide information about the budget of Våbensmuglingen (2014).",
+          "without_4ts": "The provided notes do not contain information about the budget of *Våbensmuglingen* (2014). It only lists the director, writer, cast, genres, and IMDb rating."
+        }
+      ],
+      "neither_cases": [
+        {
+          "title": "Idealisten",
+          "year": 2015,
+          "with_4ts": "The budget of Idealisten (2015) was 7.7 million kroner from Det Danske Filminstitut, plus 330,000 kr. in regionalstøtte.",
+          "without_4ts": "The budget of Idealisten (2015) was 7.7 million kroner from Det Danske Filminstitut, plus 330,000 kr. in regionalstøtte. So, the total budget was 7.7 + 330 = **8.03 million kroner**."
+        },
+        {
+          "title": "Onkel",
+          "year": 2019,
+          "with_4ts": "The budget of Onkel (2019) was 3.5 million kroner.",
+          "without_4ts": "The budget of Onkel (2019) was 3.5 million kroner."
+        },
+        {
+          "title": "Far til fire i højt humør",
+          "year": 1971,
+          "with_4ts": "The budget of Far til fire i højt humør (1971) was 5.7 millioner.",
+          "without_4ts": "The budget of Far til fire i højt humør (1971) was 5.7 millioner."
+        }
+      ]
+    }
+  },
+  "supported_director": {
+    "with_4ts": {
+      "old_regex_on_raw": 0,
+      "broader_after_apos_normalize": 0
+    },
+    "without_4ts": {
+      "old_regex_on_raw": 0,
+      "broader_after_apos_normalize": 0
+    }
+  },
+  "adams_aabler_budget": {
+    "title": "Adams æbler",
+    "year": 2005,
+    "with_4ts": "The budget of Adams æbler (2005) was 22 million Danish kroner.",
+    "without_4ts": "The budget of Adams æbler (2005) was 22 million Danish kroner.",
+    "broader_with_4ts": false,
+    "broader_without_4ts": false
+  },
+  "typographic_apostrophe_detail": [
+    {
+      "title": "Snøvsen ta'r springet",
+      "year": 1994,
+      "side": "with_4ts",
+      "codepoints": [
+        [
+          "0x2019",
+          "RIGHT SINGLE QUOTATION MARK"
+        ]
+      ],
+      "raw_answer": "The notes do not provide information about the budget of *Snøvsen ta’r springet* (1994)."
+    }
+  ]
+}

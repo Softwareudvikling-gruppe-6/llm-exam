@@ -1,0 +1,7 @@
+01_film_rating_rag_vs_regression failed (exit 125, results.json missing?)
+At C:\Users\emilg\Documents\llm exam\experiments_qwen3\harness\run_all.ps1:54 char:75
++ ... .json"))) { throw "$folder failed (exit $rc, results.json missing?)"  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (01_film_rating_....json missing?):String) [], RuntimeException
+    + FullyQualifiedErrorId : 01_film_rating_rag_vs_regression failed (exit 125, results.json missing?)
+ 
