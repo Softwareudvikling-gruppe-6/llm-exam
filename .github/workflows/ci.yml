@@ -5,18 +5,17 @@ on:
 jobs:
   ci:
     runs-on: ubuntu-latest
-    env:
-      PYTHONPATH: .
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install -r requirements.txt ruff pytest pytest-cov
-      - run: ruff check app tests
-      - run: pytest tests/test_store.py --cov=app --cov-report=xml
+      - run: docker compose build api
+      - run: >-
+          docker compose run --rm --no-deps
+          -v "$PWD:/work" -w /work -e PYTHONPATH=/work api
+          sh -ec "pip install -q ruff pytest pytest-cov
+          && ruff check app tests
+          && pytest tests/test_store.py --cov=app --cov-report=xml"
       - uses: SonarSource/sonarqube-scan-action@v6
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
