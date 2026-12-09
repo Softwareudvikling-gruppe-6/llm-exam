@@ -23,8 +23,11 @@ services:
       LLAMA_ARG_N_GPU_LAYERS: all
       LLAMA_ARG_ENDPOINT_METRICS: 1
       LLAMA_ARG_LOAD_MODE: none
+
   embed:
     image: ghcr.io/ggml-org/llama.cpp:server
+    ports:
+      - "127.0.0.1:8081:8080"
     volumes:
       - ./models:/root/.cache/huggingface
     environment:
@@ -34,6 +37,7 @@ services:
       LLAMA_ARG_CTX_SIZE: 2048
       LLAMA_ARG_BATCH: 2048
       LLAMA_ARG_UBATCH: 2048
+
   api:
     build: .
     ports:
