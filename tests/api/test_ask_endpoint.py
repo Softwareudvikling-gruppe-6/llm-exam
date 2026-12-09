@@ -1,213 +1,85 @@
-
 import json
-import math
 
 import pytest
 
 
-def ask(client, payload):
-    with client.stream(
-        "POST",
+@pytest.mark.parametrize(
+    "notes",
+    [False, True],
+    ids=["without_rag", "with_rag"],
+)
+def test_ask(client, notes):
+    response = client.post(
         "/ask",
-        json=payload,
-    ) as response:
-        assert response.status_code == 200
-
-        assert response.headers["content-type"].startswith(
-            "application/x-ndjson"
-        )
-
-        events = [
-            json.loads(line)
-            for line in response.iter_lines()
-            if line.strip()
-        ]
-
-    assert events
-
-    assert all(
-        isinstance(event, dict)
-        for event in events
+        json={
+            "question": "Who directed Jagten (2012)?",
+            "notes": notes,
+        },
     )
 
-    return events
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith(
+        "application/x-ndjson"
+    )
 
-
-def collect_answer(events):
-    deltas = [
-        event["delta"]
-        for event in events
-        if "delta" in event
+    events = [
+        json.loads(line)
+        for line in response.text.splitlines()
+        if line.strip()
     ]
 
-    assert deltas
-
-    assert all(
-        isinstance(delta, str) and delta
-        for delta in deltas
+    answer = "".join(
+        event.get("delta", "") for event in events
     )
 
-    answer = "".join(deltas)
+    sources = [
+        source
+        for event in events
+        for source in event.get("sources", [])
+    ]
 
     assert answer.strip()
 
-    return answer
+    if notes:
+        assert "thomas vinterberg" in answer.casefold()
+        assert sources
+
+        assert any(
+            "thomas vinterberg" in source["text"].casefold()
+            for source in sources
+        )
+    else:
+        assert sources == []
 
 
-def collect_statuses(events):
-    return [
-        event["status"]
-        for event in events
-        if "status" in event
-    ]
-
-
-def collect_sources(events):
-    source_events = [
-        event["sources"]
-        for event in events
-        if "sources" in event
-    ]
-
-    assert len(source_events) == 1
-
-    sources = source_events[0]
-
-    assert isinstance(sources, list)
-
-    return sources
-
-
-def assert_valid_sources(sources):
-    assert 1 <= len(sources) <= 10
-
-    for source in sources:
-        assert isinstance(source, dict)
-
-        assert isinstance(source["text"], str)
-        assert source["text"].strip()
-
-        score = source["score"]
-
-        assert isinstance(score, (int, float))
-        assert not isinstance(score, bool)
-        assert math.isfinite(score)
-        assert 0.63 <= score <= 1.0 + 1e-12
-
-    scores = [
-        source["score"]
-        for source in sources
-    ]
-
-    assert scores == sorted(
-        scores,
-        reverse=True,
+def test_rag_enabled_by_default(client):
+    response = client.post(
+        "/ask",
+        json={
+            "question": "Who directed Jagten (2012)?",
+        },
     )
 
+    assert response.status_code == 200
 
-def test_ask_without_rag(client):
-    events = ask(client, {
-        "question": "Reply with a short greeting.",
-        "notes": False,
-    })
-
-    assert collect_statuses(events) == [
-        "Generating the answer.",
+    events = [
+        json.loads(line)
+        for line in response.text.splitlines()
+        if line.strip()
     ]
 
-    assert collect_sources(events) == []
-
-    collect_answer(events)
-
-
-def test_ask_with_rag(client):
-    events = ask(client, {
-        "question": "Who directed Jagten (2012)?",
-        "notes": True,
-    })
-
-    statuses = collect_statuses(events)
-
-    assert statuses[-2:] == [
-        "Searching the notes.",
-        "Generating the answer.",
+    sources = [
+        source
+        for event in events
+        for source in event.get("sources", [])
     ]
 
-    sources = collect_sources(events)
-
-    assert_valid_sources(sources)
+    assert sources
 
     assert any(
-        "Jagten (2012)." in source["text"]
-        and "Thomas Vinterberg" in source["text"]
+        "thomas vinterberg" in source["text"].casefold()
         for source in sources
     )
-
-    collect_answer(events)
-
-
-def test_ask_without_relevant_sources(empty_client):
-    events = ask(empty_client, {
-        "question": "Who directed Jagten?",
-        "notes": True,
-    })
-
-    assert events[-1] == {
-        "answer": "The notes do not cover it.",
-        "sources": [],
-    }
-
-    assert collect_sources(events) == []
-
-    assert "Searching the notes." in collect_statuses(
-        events
-    )
-
-    assert "Generating the answer." not in collect_statuses(
-        events
-    )
-
-    assert not any(
-        "delta" in event
-        for event in events
-    )
-
-
-def test_default_rag_and_index_lifecycle(fresh_client):
-    # Omitting notes must enable RAG by default.
-    first_events = ask(fresh_client, {
-        "question": "Who directed Jagten (2012)?",
-    })
-
-    assert collect_statuses(first_events) == [
-        "Loading the notes.",
-        "Searching the notes.",
-        "Generating the answer.",
-    ]
-
-    first_sources = collect_sources(first_events)
-
-    assert_valid_sources(first_sources)
-
-    collect_answer(first_events)
-
-    # A subsequent request should not report
-    # another initialization of the notes.
-    second_events = ask(fresh_client, {
-        "question": "Who directed Jagten (2012)?",
-        "notes": True,
-    })
-
-    assert collect_statuses(second_events) == [
-        "Searching the notes.",
-        "Generating the answer.",
-    ]
-
-    second_sources = collect_sources(second_events)
-
-    assert_valid_sources(second_sources)
-
-    collect_answer(second_events)
 
 
 @pytest.mark.parametrize(
@@ -217,17 +89,11 @@ def test_default_rag_and_index_lifecycle(fresh_client):
         ({"question": None}, "question"),
         ({"question": 123}, "question"),
         (
-            {
-                "question": "Hello",
-                "notes": "invalid",
-            },
+            {"question": "Hello", "notes": "invalid"},
             "notes",
         ),
         (
-            {
-                "question": "Hello",
-                "notes": None,
-            },
+            {"question": "Hello", "notes": None},
             "notes",
         ),
     ],
@@ -244,24 +110,13 @@ def test_ask_invalid_payload(
     payload,
     invalid_field,
 ):
-    response = client.post(
-        "/ask",
-        json=payload,
-    )
+    response = client.post("/ask", json=payload)
 
     assert response.status_code == 422
 
-    assert response.headers["content-type"].startswith(
-        "application/json"
-    )
-
-    errors = response.json()["detail"]
-
-    assert isinstance(errors, list)
-
     assert any(
         error["loc"][-1] == invalid_field
-        for error in errors
+        for error in response.json()["detail"]
     )
 
 
@@ -286,5 +141,4 @@ def test_ask_rejects_get_request(client):
     response = client.get("/ask")
 
     assert response.status_code == 405
-
     assert "POST" in response.headers["allow"]

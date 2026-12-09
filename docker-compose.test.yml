@@ -1,0 +1,7 @@
+services:
+  api:
+    volumes:
+      - ./tests/fixtures/ten_films.csv:/app/test-data/ten_films.csv:ro
+    environment:
+      FILMS_CSV: /app/test-data/ten_films.csv
+      CHUNKS_DB: /tmp/test_chunks.sqlite
