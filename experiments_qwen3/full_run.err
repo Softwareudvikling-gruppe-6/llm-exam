@@ -1,6 +1,0 @@
-failed to fetch metadata: fork/exec C:\Program Files\Docker\cli-plugins\docker-buildx.exe: The paging file is too small for this operation to complete.
-
-DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
-            Install the buildx component to build images with BuildKit:
-            https://docs.docker.com/go/buildx/
-
