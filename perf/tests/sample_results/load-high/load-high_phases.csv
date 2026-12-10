@@ -1,0 +1,4 @@
+phase,users,start,end,requests,failures,fail_rate_pct,get_p95_ms,ask_full_p95_ms,ttft_p95_ms,meets_criteria
+ramp-up,14,1796720000.0,1796720060.0,30,0,0.0,20,15000,2900.0,True
+stable,14,1796720060.0,1796720660.0,330,6,1.82,45,19000,3800.5,False
+ramp-down,14,1796720660.0,1796720720.0,28,0,0.0,,9000,2100.0,True

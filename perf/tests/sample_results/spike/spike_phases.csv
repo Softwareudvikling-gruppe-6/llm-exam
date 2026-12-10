@@ -1,0 +1,4 @@
+phase,users,start,end,requests,failures,fail_rate_pct,get_p95_ms,ask_full_p95_ms,ttft_p95_ms,meets_criteria
+before,4,1796730000.0,1796730180.0,30,0,0.0,31,14000,2100.0,True
+spike,16,1796730180.0,1796730240.0,28,2,7.14,31,25000,9800.0,False
+recovery,4,1796730240.0,1796730540.0,38,0,0.0,,16000,2600.0,True
