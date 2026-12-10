@@ -1,0 +1,47 @@
+# Same app as docker-compose.yml, but the LLM runs at OpenRouter instead of the
+# local llama service, so no NVIDIA GPU is needed. Embeddings still run locally.
+# The performance tests in perf/ run against this stack at http://localhost:8000.
+#
+# Needs a .env file next to this file with LLM_MODEL and LLM_API_KEY (see .env.example).
+# .env is in .gitignore: never commit the key.
+#
+#   LLM_TEMP=0 docker compose -f docker-compose.openrouter.yml up --build
+#
+# OpenRouter is an external service with rate limits, and every request costs
+# money or uses the daily quota. Under heavy load, as in the stress and spike
+# tests, OpenRouter's or the provider's limit can be reached before this app's,
+# so the results also show that external limit (see perf/CLAUDE.md).
+services:
+  embed:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    volumes:
+      - ./models:/root/.cache/huggingface
+    environment:
+      LLAMA_ARG_HF_REPO: nomic-ai/nomic-embed-text-v1.5-GGUF
+      LLAMA_ARG_HF_FILE: nomic-embed-text-v1.5.Q4_K_M.gguf
+      LLAMA_ARG_EMBEDDINGS: 1
+      LLAMA_ARG_CTX_SIZE: 2048
+      LLAMA_ARG_BATCH: 2048
+      LLAMA_ARG_UBATCH: 2048
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - store:/app/store
+    environment:
+      LLAMA_BASE_URL: https://openrouter.ai/api/v1
+      EMBED_BASE_URL: http://embed:8080/v1
+      CHUNKS_DB: /app/store/chunks.sqlite
+      # From .env. Compose stops with the message if one is missing.
+      LLM_MODEL: ${LLM_MODEL:?Set LLM_MODEL in .env}
+      LLM_API_KEY: ${LLM_API_KEY:?Set LLM_API_KEY in .env}
+      # LLM_TEMP is the same variable docker-compose.yml uses (LLM_TEMP=0 for the tests).
+      LLM_TEMPERATURE: ${LLM_TEMP:-0.7}
+      # Empty means no limit is sent.
+      LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-}
+    depends_on:
+      - embed
+
+volumes:
+  store:

@@ -1,3 +1,7 @@
 models/
 chunks.sqlite
 store/
+.env
+.venv/
+perf/rehearsal/
+__pycache__/
