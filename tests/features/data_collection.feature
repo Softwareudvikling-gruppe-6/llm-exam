@@ -1,57 +1,85 @@
-Feature: Danish film dataset collection
-  Offline pipeline in dataset_collection/collect.py that builds data/danish_movies.csv from public sources.
+Feature: Collecting and preparing film data
+  Film rows come from external APIs (Wikidata, Danish Wikipedia, IMDb dataset files), then fact chunks for RAG.
+  API responses are mocked in CI and stated in each scenario.
 
-  Scenario: Default run uses today's date and reuses cached downloads
-    When I run "python collect.py" with no date flag
-    Then downloads are stored under "raw/<today's date>/"
-    And a later run on the same date reuses files already in that folder
+  Scenario: Wikidata and IMDb responses parse into one film row
+    Given the Wikidata entity API returns:
+      """
+      labels: da "Festen"
+      P577: 1998-05-20
+      P2047: 105 minute
+      P57: director entity labelled "Thomas Vinterberg"
+      P58: writer entity labelled "Mogens Rukov"
+      P136: genre entity labelled "drama"
+      P345: tt0120399
+      """
+    And the IMDb subset contains title.ratings tt0120399 with averageRating 8.0 and numVotes 200
+    And the IMDb subset contains title.principals for tt0120399 with "Mads Mikkelsen as Christian"
+    When a film row is assembled from those responses
+    Then the film row is exactly:
+      | field    | value                         |
+      | title    | Festen                        |
+      | year     | 1998                          |
+      | runtime  | 105                           |
+      | director | Thomas Vinterberg             |
+      | writers  | Mogens Rukov                  |
+      | genres   | drama                         |
+      | actors   | Mads Mikkelsen as Christian   |
+      | rating   | 8.0                           |
+      | votes    | 200                           |
 
-  Scenario: Rebuild from a fixed date without new network when cache is complete
-    When I run "python collect.py --date 2026-12-04"
-    Then the pipeline reads only from "raw/2026-12-04/"
-    And no new download is started when that folder is complete
+  Scenario: Danish Wikipedia intro parses into the plot field
+    Given the Danish Wikipedia extracts API returns plain intro text:
+      """
+      Festen er en dansk film fra 1998. En familie samles til en fødselsdag.
+      """
+    When the plot is parsed from that extract
+    Then the plot field is "Festen er en dansk film fra 1998. En familie samles til en fødselsdag."
 
-  Scenario: Refresh deletes today's cache and downloads again
-    When I run "python collect.py --refresh"
-    Then the folder "raw/<today's date>/" is removed before downloading
-    And every stage downloads its inputs again
+  Scenario: Wikipedia Handling section is preferred over the intro
+    Given the Danish Wikipedia extracts API returns text with a level-2 Handling section
+    And the Handling body is "En familie samles. Der sker et opgør."
+    When the plot is parsed from that extract
+    Then the plot field is "En familie samles. Der sker et opgør."
 
-  Scenario: Stage 1 indexes Danish films from Wikidata
-    When stage 1 completes
-    Then a SPARQL query selected Wikidata items that have Denmark as country of origin and are a film or subclass of film
-    And each candidate entity was downloaded from the Wikidata API
-    And "data/index_candidates.csv" lists every candidate with an exclusion reason or blank if kept
-    And "data/index.csv" lists only kept films with QID, title, year, IMDb ID, and Danish Wikipedia title
+  Scenario: Empty Wikipedia extract leaves plot blank
+    Given the Danish Wikipedia extracts API returns an empty extract for the article title
+    When a film row is assembled with that extract
+    Then the plot field is ""
 
-  Scenario: Index excludes non-feature and not-yet-released titles
-    When the index rule is applied to a candidate
-    Then it is excluded if any instance-of type is a short film, TV film, TV series or episode, music video, advertisement, film project, abandoned project, Wikimedia duplicated page, or video album
-    And it is excluded if IMDb title type is present and is not "movie" or "video"
-    And it is excluded if known runtime is below 40 minutes
-    And it is excluded if the earliest publication date is after the retrieval date
-    And it is kept when Denmark is among countries of origin even for co-productions
+  Scenario: Missing Wikidata entity excludes the candidate
+    Given the Wikidata entity API returns "missing" for Q999999
+    When the candidate Q999999 is evaluated for the dataset index
+    Then the exclusion reason is "entity missing or redirected"
+    And no film row is written for Q999999
 
-  Scenario: Stage 2 fills Wikidata details for kept films
-    When stage 2 completes
-    Then runtime comes from Wikidata P2047 when present
-    And genres come from Wikidata P136 with Danish labels when present
-    And directors come from Wikidata P57 and writers from Wikidata P58 when present
+  Scenario: A full film row becomes fact chunks with title and year on every chunk
+    Given a film row with title "Festen", year "1998", runtime "105", director "Thomas Vinterberg", writers "Mogens Rukov", actors "Mads Mikkelsen as Christian", genres "drama", plot "A family gathers for a birthday.", rating "8.0", votes "200"
+    When the app builds fact chunks for that row
+    Then there are 8 chunks
+    And chunk texts include "Festen (1998)."
+    And chunk texts include "Festen (1998). 105 min."
+    And chunk texts include "Festen (1998). directed by Thomas Vinterberg."
+    And chunk texts include "Festen (1998). written by Mogens Rukov."
+    And chunk texts include "Festen (1998). Mads Mikkelsen as Christian."
+    And chunk texts include "Festen (1998). Genres: drama."
+    And chunk texts include "Festen (1998). A family gathers for a birthday."
+    And chunk texts include "Festen (1998). IMDb rating 8.0 from 200 votes."
 
-  Scenario: Stage 3 fills plots from Danish Wikipedia
-    When stage 3 completes
-    Then plots were fetched from the Danish Wikipedia API with introductory extracts
-    And requests respected rate limiting including pauses and HTTP 429 Retry-After
-    And each plot in "data/danish_movies.csv" is at most 600 characters ending at a sentence boundary
+  Scenario: Each plot sentence becomes its own chunk
+    Given a film row with title "Jagten", year "2012", and plot "A teacher is accused. His life changes."
+    When the app builds fact chunks for that row
+    Then chunk texts include "Jagten (2012). A teacher is accused."
+    And chunk texts include "Jagten (2012). His life changes."
 
-  Scenario: Stage 4 joins official IMDb dataset files on Wikidata IMDb ID
-    When stage 4 completes
-    Then rating and votes come from IMDb title.ratings
-    And runtime may fall back to IMDb title.basics runtimeMinutes when Wikidata has no runtime
-    And actors come from IMDb title.principals billing order with character names when available
-    And IMDb web pages were not scraped
+  Scenario: Empty optional fields yield only the title and year chunk
+    Given a film row with title "Krybskytten", year "1907", and empty runtime, director, writers, actors, genres, plot, rating, and votes
+    When the app builds fact chunks for that row
+    Then chunk texts are exactly:
+      | text                 |
+      | Krybskytten (1907).  |
 
-  Scenario: Output CSV matches the app column schema
-    When collection finishes successfully
-    Then "data/danish_movies.csv" exists with columns "title,year,runtime,genres,director,writers,actors,rating,votes,plot"
-    And "data/danish_movies_full.csv" exists with the same rows plus identifiers and uncut plots
-    And "data/coverage_report.md" and "data/coverage_report.json" summarize counts and missing fields
+  Scenario: Malformed IMDb character JSON still yields an actor credit
+    Given the IMDb subset contains title.principals with characters value not valid JSON
+    When a film row is assembled from Wikidata and that IMDb row
+    Then the actors field is not empty
