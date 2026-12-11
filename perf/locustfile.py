@@ -22,6 +22,7 @@ with open(Path(__file__).with_name("questions.csv"), encoding="utf-8") as file:
     rows = list(csv.DictReader(file))
 COVERED = [row["question"] for row in rows if row["covered"] == "true"]
 UNCOVERED = [row["question"] for row in rows if row["covered"] == "false"]
+
 # Time to first text (TTFT) per successful answer, written to <csv-prefix>_ttft.csv when the test stops.
 ttft_rows = []
 
@@ -75,6 +76,7 @@ class FilmUser(HttpUser):
         Locust alone stops the clock at the first bytes, so we time the whole answer ourselves.
         """
         start_time = time.time()
+        start = time.perf_counter()
         first_delta_ms = None
         sources, deltas, answers, length = [], 0, [], 0
 
