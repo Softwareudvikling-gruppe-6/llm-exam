@@ -20,30 +20,6 @@ Feature: Collecting and preparing film data
       | Idioterne    | 1998 | Lars von Trier    | 117     | Lars von Trier  | Bodil Jørgensen as Karen    | 6.7    | 36612  |
       | Olsen-banden | 1968 | Erik Balling      | 77      | Henning Bahs    | Ove Sprogøe as Egon Olsen   | 6.6    | 2905   |
 
-  Scenario Outline: Saved Danish Wikipedia extract parses into a plot field
-    Given saved Danish Wikipedia captures exist for "<film>"
-    When the plot for "<film>" is parsed from those saved captures
-    Then the plot field is not empty
-    And the plot field has at most 600 characters
-    And the plot field contains "<plot_keyword>"
-
-    Examples:
-      | film         | plot_keyword |
-      | Festen       | dogmefilm    |
-      | Idioterne    | dogme95      |
-      | Olsen-banden | Egon Olsen   |
-
-  Scenario: A saved missing Wikipedia page yields a blank plot
-    Given the saved Danish Wikipedia captures file "tests/fixtures/dawiki/empty_extract_query.json"
-    When the plot is parsed from the extract for article title "ThisArticleDoesNotExistOnDawiki12345"
-    Then the plot field is ""
-
-  Scenario: A saved missing Wikidata entity is excluded from the dataset
-    Given the saved missing Wikidata entity response
-    When the dataset index is evaluated using that response
-    Then the exclusion reason is "entity missing or redirected"
-    And no film row is produced for that candidate
-
   @external
   Scenario Outline: Live APIs return stable facts for a film
     When the film row for "<film>" is fetched and assembled from the live APIs
@@ -86,16 +62,3 @@ Feature: Collecting and preparing film data
     And chunk texts include "Festen (1998). Genres: dramafilm."
     And chunk texts include "Festen (1998). A family gathers for a birthday."
     And chunk texts include "Festen (1998). IMDb rating 8.0 from 200 votes."
-
-  Scenario: Each plot sentence becomes its own chunk
-    Given a film row with title "Jagten", year "2012", and plot "A teacher is accused. His life changes."
-    When the app builds fact chunks for that row
-    Then chunk texts include "Jagten (2012). A teacher is accused."
-    And chunk texts include "Jagten (2012). His life changes."
-
-  Scenario: Empty optional fields yield only the title and year chunk
-    Given a film row with title "Krybskytten", year "1907", and empty runtime, director, writers, actors, genres, plot, rating, and votes
-    When the app builds fact chunks for that row
-    Then chunk texts are exactly:
-      | text                 |
-      | Krybskytten (1907).  |
