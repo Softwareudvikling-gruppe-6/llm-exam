@@ -1,3 +1,8 @@
 models/
 chunks.sqlite
 store/
+.env
+.venv/
+__pycache__/
+perf/results/
+*_ttft.csv
