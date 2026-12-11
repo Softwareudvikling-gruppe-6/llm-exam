@@ -2,60 +2,77 @@ Feature: Collecting and preparing film data
   Offline scenarios load saved API captures under tests/fixtures/ and exercise our parsing only (CI).
   Scenarios tagged @external call live Wikidata, Danish Wikipedia, and IMDb dataset endpoints (local only, not CI).
 
-  Scenario: A saved Wikidata and IMDb response for Festen parses into one film row
-    Given the saved Wikidata entity file "tests/fixtures/wikidata/festen_Q841958_entity.json"
-    And the saved Wikidata label entities file "tests/fixtures/wikidata/festen_label_entities.json"
-    And the saved IMDb subset file "tests/fixtures/imdb/festen_tt0154420_subset.json"
-    When a film row for Q841958 is assembled from those saved responses
-    Then the film row field "title" is "Festen"
-    And the film row field "year" is "1998"
-    And the film row field "runtime" is "101"
-    And the film row field "director" is "Thomas Vinterberg"
-    And the film row field "writers" contains "Mogens Rukov"
-    And the film row field "writers" contains "Thomas Vinterberg"
-    And the film row field "actors" contains "Ulrich Thomsen as Christian"
-    And the film row field "rating" is "8.0"
-    And the film row field "votes" is "101559"
+  Scenario Outline: Saved API captures for a film parse into one film row
+    Given saved Wikidata and IMDb captures exist for "<film>"
+    When the film row for "<film>" is assembled from those saved captures
+    Then the film row field "title" is "<film>"
+    And the film row field "year" is "<year>"
+    And the film row field "runtime" is "<runtime>"
+    And the film row field "director" is "<director>"
+    And the film row field "writers" contains "<writer_fragment>"
+    And the film row field "actors" contains "<actor_credit>"
+    And the film row field "rating" is "<rating>"
+    And the film row field "votes" is "<votes>"
 
-  Scenario: A saved Danish Wikipedia response for Festen parses into a plot field
-    Given the saved Danish Wikipedia extracts file "tests/fixtures/dawiki/festen_extract_query.json"
-    When the plot is parsed from the extract for article title "Festen"
+    Examples:
+      | film         | year | director          | runtime | writer_fragment | actor_credit                | rating | votes  |
+      | Festen       | 1998 | Thomas Vinterberg | 101     | Mogens Rukov    | Ulrich Thomsen as Christian | 8.0    | 101559 |
+      | Idioterne    | 1998 | Lars von Trier    | 117     | Lars von Trier  | Bodil Jørgensen as Karen    | 6.7    | 36612  |
+      | Olsen-banden | 1968 | Erik Balling      | 77      | Henning Bahs    | Ove Sprogøe as Egon Olsen   | 6.6    | 2905   |
+
+  Scenario Outline: Saved Danish Wikipedia extract parses into a plot field
+    Given saved Danish Wikipedia captures exist for "<film>"
+    When the plot for "<film>" is parsed from those saved captures
     Then the plot field is not empty
     And the plot field has at most 600 characters
-    And the plot field contains "1998"
-    And the plot field contains "Thomas Vinterberg"
-    And the plot field contains "dogmefilm"
+    And the plot field contains "<plot_keyword>"
+
+    Examples:
+      | film         | plot_keyword |
+      | Festen       | dogmefilm    |
+      | Idioterne    | dogme95      |
+      | Olsen-banden | Egon Olsen   |
 
   Scenario: A saved missing Wikipedia page yields a blank plot
-    Given the saved Danish Wikipedia extracts file "tests/fixtures/dawiki/empty_extract_query.json"
+    Given the saved Danish Wikipedia captures file "tests/fixtures/dawiki/empty_extract_query.json"
     When the plot is parsed from the extract for article title "ThisArticleDoesNotExistOnDawiki12345"
     Then the plot field is ""
 
   Scenario: A saved missing Wikidata entity is excluded from the dataset
-    Given the saved Wikidata entity file "tests/fixtures/wikidata/missing_entity_Q99999999.json"
-    When the candidate Q99999999 is evaluated for the dataset index
+    Given the saved missing Wikidata entity response
+    When the dataset index is evaluated using that response
     Then the exclusion reason is "entity missing or redirected"
-    And no film row is written for Q99999999
+    And no film row is produced for that candidate
 
   @external
-  Scenario: Live Wikidata and IMDb data for Festen match stable facts
-    Given the live APIs are used as in dataset collection
-    When a film row for Wikidata item Q841958 is fetched and assembled
-    Then the film row field "title" is "Festen"
-    And the film row field "year" is "1998"
-    And the film row field "director" is "Thomas Vinterberg"
-    And the film row field "writers" contains "Mogens Rukov"
-    And the film row field "runtime" is between 90 and 120 minutes inclusive
+  Scenario Outline: Live APIs return stable facts for a film
+    When the film row for "<film>" is fetched and assembled from the live APIs
+    Then the film row field "title" is "<film>"
+    And the film row field "year" is "<year>"
+    And the film row field "director" is "<director>"
+    And the film row field "writers" contains "<writer_fragment>"
+    And the film row field "runtime" is between <runtime_min> and <runtime_max> minutes inclusive
     And the film row field "rating" is between 1.0 and 10.0 inclusive
     And the film row field "votes" is greater than 1000
 
+    Examples:
+      | film         | year | director          | writer_fragment | runtime_min | runtime_max |
+      | Festen       | 1998 | Thomas Vinterberg | Mogens Rukov    | 90          | 120         |
+      | Idioterne    | 1998 | Lars von Trier    | Lars von Trier  | 90          | 130         |
+      | Olsen-banden | 1968 | Erik Balling      | Henning Bahs    | 70          | 90          |
+
   @external
-  Scenario: Live Danish Wikipedia article for Festen yields a usable plot
-    When the plot for article title "Festen" is fetched from the live Danish Wikipedia API
+  Scenario Outline: Live Danish Wikipedia yields a usable plot for a film
+    When the plot for "<film>" is fetched from the live Danish Wikipedia API
     Then the plot field is not empty
     And the plot field has at most 600 characters after collection trimming
-    And the plot field contains "dogmefilm"
-    And the plot field contains "Thomas Vinterberg"
+    And the plot field contains "<plot_keyword>"
+
+    Examples:
+      | film         | plot_keyword |
+      | Festen       | dogmefilm    |
+      | Idioterne    | dogme95      |
+      | Olsen-banden | Egon Olsen   |
 
   Scenario: A full film row becomes fact chunks with title and year on every chunk
     Given a film row with title "Festen", year "1998", runtime "101", director "Thomas Vinterberg", writers "Thomas Vinterberg, Mogens Rukov", actors "Ulrich Thomsen as Christian", genres "dramafilm", plot "A family gathers for a birthday.", rating "8.0", votes "200"

@@ -1,0 +1,913 @@
+{
+  "entities": {
+    "Q157443": {
+      "type": "item",
+      "id": "Q157443",
+      "labels": {
+        "de": {
+          "language": "de",
+          "value": "Filmkomödie"
+        },
+        "en": {
+          "language": "en",
+          "value": "comedy film"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "comédie"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "komedifilm"
+        },
+        "da": {
+          "language": "da",
+          "value": "komediefilm"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "komedie"
+        }
+      }
+    },
+    "Q326884": {
+      "type": "item",
+      "id": "Q326884",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Peter Steen"
+        }
+      }
+    },
+    "Q343362": {
+      "type": "item",
+      "id": "Q343362",
+      "labels": {
+        "da": {
+          "language": "da",
+          "value": "Henning Bahs"
+        },
+        "de": {
+          "language": "de",
+          "value": "Henning Bahs"
+        },
+        "en": {
+          "language": "en",
+          "value": "Henning Bahs"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Henning Bahs"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Henning Bahs"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Henning Bahs"
+        }
+      }
+    },
+    "Q433233": {
+      "type": "item",
+      "id": "Q433233",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Grethe Sønck"
+        }
+      }
+    },
+    "Q435366": {
+      "type": "item",
+      "id": "Q435366",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Lotte Tarp"
+        }
+      }
+    },
+    "Q441910": {
+      "type": "item",
+      "id": "Q441910",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Arthur Jensen"
+        }
+      }
+    },
+    "Q443401": {
+      "type": "item",
+      "id": "Q443401",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Kirsten Walther"
+        }
+      }
+    },
+    "Q496523": {
+      "type": "item",
+      "id": "Q496523",
+      "labels": {
+        "de": {
+          "language": "de",
+          "value": "Heist-Movie"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "film ou téléfilm de casse"
+        },
+        "en": {
+          "language": "en",
+          "value": "heist film"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "kuppfilm"
+        },
+        "da": {
+          "language": "da",
+          "value": "røverifilm"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "ransfilm"
+        }
+      }
+    },
+    "Q512847": {
+      "type": "item",
+      "id": "Q512847",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Benny Hansen"
+        }
+      }
+    },
+    "Q514615": {
+      "type": "item",
+      "id": "Q514615",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Poul Bundgaard"
+        }
+      }
+    },
+    "Q712347": {
+      "type": "item",
+      "id": "Q712347",
+      "labels": {
+        "de": {
+          "language": "de",
+          "value": "Jes Holtsø"
+        },
+        "en": {
+          "language": "en",
+          "value": "Jes Holtsø"
+        },
+        "da": {
+          "language": "da",
+          "value": "Jes Holtsø"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Jes Holtsø"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Jes Holtsø"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Jes Holtsø"
+        }
+      }
+    },
+    "Q712472": {
+      "type": "item",
+      "id": "Q712472",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Poul Reichhardt"
+        }
+      }
+    },
+    "Q788060": {
+      "type": "item",
+      "id": "Q788060",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Ove Sprogøe"
+        }
+      }
+    },
+    "Q926390": {
+      "type": "item",
+      "id": "Q926390",
+      "labels": {
+        "de": {
+          "language": "de",
+          "value": "Ejner Federspiel"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Ejner Federspiel"
+        },
+        "en": {
+          "language": "en",
+          "value": "Ejner Federspiel"
+        },
+        "da": {
+          "language": "da",
+          "value": "Ejner Federspiel"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Ejner Federspiel"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Ejner Federspiel"
+        }
+      }
+    },
+    "Q959790": {
+      "type": "item",
+      "id": "Q959790",
+      "labels": {
+        "sv": {
+          "language": "sv",
+          "value": "kriminalfilm"
+        },
+        "da": {
+          "language": "da",
+          "value": "kriminalfilm"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "film ou téléfilm criminel"
+        },
+        "de": {
+          "language": "de",
+          "value": "Kriminalfilm"
+        },
+        "en": {
+          "language": "en",
+          "value": "crime film"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "krim"
+        }
+      }
+    },
+    "Q984561": {
+      "type": "item",
+      "id": "Q984561",
+      "labels": {
+        "de": {
+          "language": "de",
+          "value": "Ole Monty"
+        },
+        "en": {
+          "language": "en",
+          "value": "Ole Monty"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Ole Monty"
+        },
+        "da": {
+          "language": "da",
+          "value": "Ole Monty"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Ole Monty"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Ole Monty"
+        }
+      }
+    },
+    "Q1098725": {
+      "type": "item",
+      "id": "Q1098725",
+      "labels": {
+        "de": {
+          "language": "de",
+          "value": "Claus Nissen"
+        },
+        "da": {
+          "language": "da",
+          "value": "Claus Nissen"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Claus Nissen"
+        },
+        "en": {
+          "language": "en",
+          "value": "Claus Nissen"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Claus Nissen"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Claus Nissen"
+        },
+        "mul": {
+          "language": "mul",
+          "value": "Claus Nissen"
+        }
+      }
+    },
+    "Q1254876": {
+      "type": "item",
+      "id": "Q1254876",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Erik Balling"
+        },
+        "en": {
+          "language": "en",
+          "value": "Erik Balling"
+        }
+      }
+    },
+    "Q1345002": {
+      "type": "item",
+      "id": "Q1345002",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Morten Grunwald"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Morten Grunwald"
+        },
+        "en": {
+          "language": "en",
+          "value": "Morten Grunwald"
+        }
+      }
+    },
+    "Q1359505": {
+      "type": "item",
+      "id": "Q1359505",
+      "labels": {
+        "de": {
+          "language": "de",
+          "value": "Ernst Meyer"
+        },
+        "da": {
+          "language": "da",
+          "value": "Ernst Meyer"
+        },
+        "en": {
+          "language": "en",
+          "value": "Ernst Meyer"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Ernst Meyer"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Ernst Meyer"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Ernst Meyer"
+        },
+        "mul": {
+          "language": "mul",
+          "value": "Ernst Meyer"
+        }
+      }
+    },
+    "Q1575829": {
+      "type": "item",
+      "id": "Q1575829",
+      "labels": {
+        "de": {
+          "language": "de",
+          "value": "Hanne Løye"
+        },
+        "da": {
+          "language": "da",
+          "value": "Hanne Løye"
+        },
+        "en": {
+          "language": "en",
+          "value": "Hanne Løye"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Hanne Løye"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Hanne Løye"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Hanne Løye"
+        },
+        "mul": {
+          "language": "mul",
+          "value": "Hanne Løye"
+        }
+      }
+    },
+    "Q1776674": {
+      "type": "item",
+      "id": "Q1776674",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Ulf Pilgaard"
+        }
+      }
+    },
+    "Q2059958": {
+      "type": "item",
+      "id": "Q2059958",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Paul Hagen"
+        },
+        "en": {
+          "language": "en",
+          "value": "Paul Hagen"
+        }
+      }
+    },
+    "Q2483406": {
+      "type": "item",
+      "id": "Q2483406",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Poul Thomsen"
+        }
+      }
+    },
+    "Q4919914": {
+      "type": "item",
+      "id": "Q4919914",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Bjørn Puggaard-Müller"
+        }
+      }
+    },
+    "Q4919931": {
+      "type": "item",
+      "id": "Q4919931",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Bjørn Spiro"
+        }
+      }
+    },
+    "Q5331515": {
+      "type": "item",
+      "id": "Q5331515",
+      "labels": {
+        "en": {
+          "language": "en",
+          "value": "Ebba Amfeldt"
+        },
+        "da": {
+          "language": "da",
+          "value": "Ebba Amfeldt"
+        },
+        "de": {
+          "language": "de",
+          "value": "Ebba Amfeldt"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Ebba Amfeldt"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Ebba Amfeldt"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Ebba Amfeldt"
+        }
+      }
+    },
+    "Q5348147": {
+      "type": "item",
+      "id": "Q5348147",
+      "labels": {
+        "en": {
+          "language": "en",
+          "value": "Ego Brønnum-Jacobsen"
+        },
+        "da": {
+          "language": "da",
+          "value": "Ego Brønnum-Jacobsen"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Ego Brønnum-Jacobsen"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Ego Brønnum-Jacobsen"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Ego Brønnum-Jacobsen"
+        },
+        "de": {
+          "language": "de",
+          "value": "Ego Brønnum-Jacobsen"
+        }
+      }
+    },
+    "Q5349655": {
+      "type": "item",
+      "id": "Q5349655",
+      "labels": {
+        "en": {
+          "language": "en",
+          "value": "Einar Juhl"
+        },
+        "da": {
+          "language": "da",
+          "value": "Einar Juhl"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Einar Juhl"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Einar Juhl"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Einar Juhl"
+        },
+        "de": {
+          "language": "de",
+          "value": "Einar Juhl"
+        }
+      }
+    },
+    "Q5591956": {
+      "type": "item",
+      "id": "Q5591956",
+      "labels": {
+        "sv": {
+          "language": "sv",
+          "value": "Bjarne Bø"
+        },
+        "en": {
+          "language": "en",
+          "value": "Bjarne Bø"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Bjarne Bø"
+        },
+        "de": {
+          "language": "de",
+          "value": "Bjarne Bø"
+        },
+        "da": {
+          "language": "da",
+          "value": "Bjarne Bø"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Bjarne Bø"
+        }
+      }
+    },
+    "Q5618948": {
+      "type": "item",
+      "id": "Q5618948",
+      "labels": {
+        "en": {
+          "language": "en",
+          "value": "Gunnar Bigum"
+        },
+        "da": {
+          "language": "da",
+          "value": "Gunnar Bigum"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Gunnar Bigum"
+        },
+        "de": {
+          "language": "de",
+          "value": "Gunnar Bigum"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Gunnar Bigum"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Gunnar Bigum"
+        }
+      }
+    },
+    "Q5619134": {
+      "type": "item",
+      "id": "Q5619134",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Gunnar Strømvad"
+        }
+      }
+    },
+    "Q5810678": {
+      "type": "item",
+      "id": "Q5810678",
+      "labels": {
+        "en": {
+          "language": "en",
+          "value": "Valsø Holm"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Valsø Holm"
+        },
+        "da": {
+          "language": "da",
+          "value": "Valsø Holm"
+        },
+        "de": {
+          "language": "de",
+          "value": "Valsø Holm"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Valsø Holm"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Valsø Holm"
+        }
+      }
+    },
+    "Q6423777": {
+      "type": "item",
+      "id": "Q6423777",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Knud Hilding"
+        }
+      }
+    },
+    "Q7559019": {
+      "type": "item",
+      "id": "Q7559019",
+      "labels": {
+        "en": {
+          "language": "en",
+          "value": "Solveig Sundborg"
+        },
+        "da": {
+          "language": "da",
+          "value": "Solveig Sundborg"
+        },
+        "de": {
+          "language": "de",
+          "value": "Solveig Sundborg"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Solveig Sundborg"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Solveig Sundborg"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Solveig Sundborg"
+        }
+      }
+    },
+    "Q11961101": {
+      "type": "item",
+      "id": "Q11961101",
+      "labels": {
+        "nb": {
+          "language": "nb",
+          "value": "Birger Løvaas"
+        },
+        "de": {
+          "language": "de",
+          "value": "Birger Løvaas"
+        },
+        "en": {
+          "language": "en",
+          "value": "Birger Løvaas"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Birger Løvaas"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Birger Løvaas"
+        },
+        "da": {
+          "language": "da",
+          "value": "Birger Løvaas"
+        },
+        "mul": {
+          "language": "mul",
+          "value": "Birger Løvaas"
+        }
+      }
+    },
+    "Q11983582": {
+      "type": "item",
+      "id": "Q11983582",
+      "labels": {
+        "nb": {
+          "language": "nb",
+          "value": "Leif Enger"
+        },
+        "en": {
+          "language": "en",
+          "value": "Leif Enger"
+        },
+        "de": {
+          "language": "de",
+          "value": "Leif Enger"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "norwegischer Schauspieler, Theaterleiter, Komponist und Sänger"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Leif Enger"
+        },
+        "da": {
+          "language": "da",
+          "value": "Leif Enger"
+        }
+      }
+    },
+    "Q12309389": {
+      "type": "item",
+      "id": "Q12309389",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Edward Fleming"
+        },
+        "en": {
+          "language": "en",
+          "value": "Edward Fleming"
+        }
+      }
+    },
+    "Q12331419": {
+      "type": "item",
+      "id": "Q12331419",
+      "labels": {
+        "da": {
+          "language": "da",
+          "value": "Perry Knudsen"
+        },
+        "en": {
+          "language": "en",
+          "value": "Perry Knudsen"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Perry Knudsen"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Perry Knudsen"
+        },
+        "mul": {
+          "language": "mul",
+          "value": "Perry Knudsen"
+        }
+      }
+    },
+    "Q12342858": {
+      "type": "item",
+      "id": "Q12342858",
+      "labels": {
+        "da": {
+          "language": "da",
+          "value": "Søren Rode"
+        },
+        "de": {
+          "language": "de",
+          "value": "Søren Rode"
+        },
+        "en": {
+          "language": "en",
+          "value": "Søren Rode"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Søren Rode"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Søren Rode"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Søren Rode"
+        },
+        "mul": {
+          "language": "mul",
+          "value": "Søren Rode"
+        }
+      }
+    },
+    "Q35984091": {
+      "type": "item",
+      "id": "Q35984091",
+      "labels": {
+        "da": {
+          "language": "da",
+          "value": "Lise Henningsen"
+        },
+        "en": {
+          "language": "en",
+          "value": "Lise Henningsen"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Lise Henningsen"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Lise Henningsen"
+        },
+        "de": {
+          "language": "de",
+          "value": "Lise Henningsen"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Lise Henningsen"
+        }
+      }
+    },
+    "Q38052390": {
+      "type": "item",
+      "id": "Q38052390",
+      "labels": {
+        "da": {
+          "language": "da",
+          "value": "Lone Gersel"
+        },
+        "en": {
+          "language": "en",
+          "value": "Lone Gersel"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Lone Gersel"
+        },
+        "mul": {
+          "language": "mul",
+          "value": "Lone Gersel"
+        }
+      }
+    }
+  },
+  "success": 1
+}

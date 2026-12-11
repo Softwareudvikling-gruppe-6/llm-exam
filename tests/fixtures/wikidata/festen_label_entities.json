@@ -1,1 +1,359 @@
-{"entities":{"Q314287":{"type":"item","id":"Q314287","labels":{"da":{"language":"da","value":"Thomas Vinterberg"},"de":{"language":"de","value":"Thomas Vinterberg"},"en":{"language":"en","value":"Thomas Vinterberg"},"fr":{"language":"fr","value":"Thomas Vinterberg"},"nb":{"language":"nb","value":"Thomas Vinterberg"},"sv":{"language":"sv","value":"Thomas Vinterberg"},"mul":{"language":"mul","value":"Thomas Vinterberg"}}},"Q12327489":{"type":"item","id":"Q12327489","labels":{"en":{"language":"en","value":"Mogens Rukov"},"da":{"language":"da","value":"Mogens Rukov"},"de":{"language":"de","value":"Mogens Rukov"},"fr":{"language":"fr","value":"Mogens Rukov"},"nb":{"language":"nb","value":"Mogens Rukov"},"sv":{"language":"sv","value":"Mogens Rukov"}}},"Q130232":{"type":"item","id":"Q130232","labels":{"fr":{"language":"fr","value":"drame"},"en":{"language":"en","value":"drama film"},"de":{"language":"de","value":"Filmdrama"},"sv":{"language":"sv","value":"dramafilm"},"nb":{"language":"nb","value":"drama"},"da":{"language":"da","value":"dramafilm"}}}},"success":1}
+{
+  "entities": {
+    "Q130232": {
+      "type": "item",
+      "id": "Q130232",
+      "labels": {
+        "fr": {
+          "language": "fr",
+          "value": "drame"
+        },
+        "en": {
+          "language": "en",
+          "value": "drama film"
+        },
+        "de": {
+          "language": "de",
+          "value": "Filmdrama"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "dramafilm"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "drama"
+        },
+        "da": {
+          "language": "da",
+          "value": "dramafilm"
+        }
+      }
+    },
+    "Q212535": {
+      "type": "item",
+      "id": "Q212535",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Henning Moritzen"
+        },
+        "en": {
+          "language": "en",
+          "value": "Henning Moritzen"
+        }
+      }
+    },
+    "Q256395": {
+      "type": "item",
+      "id": "Q256395",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Paprika Steen"
+        }
+      }
+    },
+    "Q314287": {
+      "type": "item",
+      "id": "Q314287",
+      "labels": {
+        "da": {
+          "language": "da",
+          "value": "Thomas Vinterberg"
+        },
+        "de": {
+          "language": "de",
+          "value": "Thomas Vinterberg"
+        },
+        "en": {
+          "language": "en",
+          "value": "Thomas Vinterberg"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Thomas Vinterberg"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Thomas Vinterberg"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Thomas Vinterberg"
+        },
+        "mul": {
+          "language": "mul",
+          "value": "Thomas Vinterberg"
+        }
+      }
+    },
+    "Q382210": {
+      "type": "item",
+      "id": "Q382210",
+      "labels": {
+        "fr": {
+          "language": "fr",
+          "value": "Ulrich Thomsen"
+        },
+        "en": {
+          "language": "en",
+          "value": "Ulrich Thomsen"
+        },
+        "de": {
+          "language": "de",
+          "value": "Ulrich Thomsen"
+        },
+        "da": {
+          "language": "da",
+          "value": "Ulrich Thomsen"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Ulrich Thomsen"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Ulrich Thomsen"
+        }
+      }
+    },
+    "Q443662": {
+      "type": "item",
+      "id": "Q443662",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Birthe Neumann"
+        }
+      }
+    },
+    "Q469983": {
+      "type": "item",
+      "id": "Q469983",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Trine Dyrholm"
+        },
+        "de": {
+          "language": "de",
+          "value": "Trine Dyrholm"
+        },
+        "en": {
+          "language": "en",
+          "value": "Trine Dyrholm"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Trine Dyrholm"
+        }
+      }
+    },
+    "Q728020": {
+      "type": "item",
+      "id": "Q728020",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Lars Brygmann"
+        }
+      }
+    },
+    "Q740244": {
+      "type": "item",
+      "id": "Q740244",
+      "labels": {
+        "de": {
+          "language": "de",
+          "value": "Thomas Bo Larsen"
+        },
+        "en": {
+          "language": "en",
+          "value": "Thomas Bo Larsen"
+        },
+        "da": {
+          "language": "da",
+          "value": "Thomas Bo Larsen"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Thomas Bo Larsen"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Thomas Bo Larsen"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Thomas Bo Larsen"
+        }
+      }
+    },
+    "Q879360": {
+      "type": "item",
+      "id": "Q879360",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Bjarne Henriksen"
+        }
+      }
+    },
+    "Q1662462": {
+      "type": "item",
+      "id": "Q1662462",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Lasse Lunderskov"
+        }
+      }
+    },
+    "Q2636156": {
+      "type": "item",
+      "id": "Q2636156",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Klaus Bondam"
+        }
+      }
+    },
+    "Q4978683": {
+      "type": "item",
+      "id": "Q4978683",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Birgitte Simonsen"
+        }
+      }
+    },
+    "Q12316066": {
+      "type": "item",
+      "id": "Q12316066",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Helle Dolleris"
+        }
+      }
+    },
+    "Q12324517": {
+      "type": "item",
+      "id": "Q12324517",
+      "labels": {
+        "da": {
+          "language": "da",
+          "value": "Linda Laursen"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Linda Laursen"
+        },
+        "en": {
+          "language": "en",
+          "value": "Linda Laursen"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Linda Laursen"
+        },
+        "de": {
+          "language": "de",
+          "value": "Linda Laursen"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Linda Laursen"
+        },
+        "mul": {
+          "language": "mul",
+          "value": "Linda Laursen"
+        }
+      }
+    },
+    "Q12327489": {
+      "type": "item",
+      "id": "Q12327489",
+      "labels": {
+        "en": {
+          "language": "en",
+          "value": "Mogens Rukov"
+        },
+        "da": {
+          "language": "da",
+          "value": "Mogens Rukov"
+        },
+        "de": {
+          "language": "de",
+          "value": "Mogens Rukov"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Mogens Rukov"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Mogens Rukov"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Mogens Rukov"
+        }
+      }
+    },
+    "Q12339172": {
+      "type": "item",
+      "id": "Q12339172",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Therese Glahn"
+        }
+      }
+    },
+    "Q37491942": {
+      "type": "item",
+      "id": "Q37491942",
+      "labels": {
+        "da": {
+          "language": "da",
+          "value": "Lene Laub Oksen"
+        },
+        "en": {
+          "language": "en",
+          "value": "Lene Laub Oksen"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Lene Laub Oksen"
+        }
+      }
+    },
+    "Q104534755": {
+      "type": "item",
+      "id": "Q104534755",
+      "labels": {
+        "da": {
+          "language": "da",
+          "value": "Sigrid D.P. Aalbæk Jensen"
+        },
+        "en": {
+          "language": "en",
+          "value": "Sigrid D.P. Aalbæk Jensen"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Sigrid D.P. Aalbæk Jensen"
+        },
+        "mul": {
+          "language": "mul",
+          "value": "Sigrid D.P. Aalbæk Jensen"
+        }
+      }
+    }
+  },
+  "success": 1
+}
