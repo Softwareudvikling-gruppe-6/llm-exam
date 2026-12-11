@@ -1,0 +1,153 @@
+{
+  "requested": [
+    "tt0154420"
+  ],
+  "ratings": {
+    "tt0154420": {
+      "rating": "8.0",
+      "votes": "101559"
+    }
+  },
+  "basics": {
+    "tt0154420": {
+      "titleType": "movie",
+      "primaryTitle": "The Celebration",
+      "originalTitle": "Festen",
+      "startYear": "1998",
+      "runtimeMinutes": "101",
+      "genres": "Drama"
+    }
+  },
+  "principals": {
+    "tt0154420": [
+      {
+        "ordering": 1,
+        "nconst": "nm0860947",
+        "category": "actor",
+        "characters": "[\"Christian\"]"
+      },
+      {
+        "ordering": 2,
+        "nconst": "nm0605786",
+        "category": "actor",
+        "characters": "[\"Faderen\"]"
+      },
+      {
+        "ordering": 3,
+        "nconst": "nm0488917",
+        "category": "actor",
+        "characters": "[\"Michael\"]"
+      },
+      {
+        "ordering": 4,
+        "nconst": "nm0824785",
+        "category": "actress",
+        "characters": "[\"Helene\"]"
+      },
+      {
+        "ordering": 5,
+        "nconst": "nm0627023",
+        "category": "actress",
+        "characters": "[\"Moderen\"]"
+      },
+      {
+        "ordering": 6,
+        "nconst": "nm0245988",
+        "category": "actress",
+        "characters": "[\"Pia\"]"
+      },
+      {
+        "ordering": 7,
+        "nconst": "nm0231152",
+        "category": "actress",
+        "characters": "[\"Mette\"]"
+      },
+      {
+        "ordering": 8,
+        "nconst": "nm0321692",
+        "category": "actress",
+        "characters": "[\"Michelle\"]"
+      },
+      {
+        "ordering": 9,
+        "nconst": "nm0094067",
+        "category": "actor",
+        "characters": "[\"Toastmasteren\"]"
+      },
+      {
+        "ordering": 10,
+        "nconst": "nm0377580",
+        "category": "actor",
+        "characters": "[\"Kokken\"]"
+      },
+      {
+        "ordering": 11,
+        "nconst": "nm0899121",
+        "category": "writer",
+        "characters": "\\N"
+      },
+      {
+        "ordering": 12,
+        "nconst": "nm0750000",
+        "category": "writer",
+        "characters": "\\N"
+      },
+      {
+        "ordering": 13,
+        "nconst": "nm0354774",
+        "category": "producer",
+        "characters": "\\N"
+      },
+      {
+        "ordering": 14,
+        "nconst": "nm0421575",
+        "category": "composer",
+        "characters": "\\N"
+      },
+      {
+        "ordering": 15,
+        "nconst": "nm0230045",
+        "category": "cinematographer",
+        "characters": "\\N"
+      },
+      {
+        "ordering": 16,
+        "nconst": "nm0652020",
+        "category": "editor",
+        "characters": "\\N"
+      },
+      {
+        "ordering": 17,
+        "nconst": "nm0373187",
+        "category": "casting_director",
+        "characters": "\\N"
+      },
+      {
+        "ordering": 18,
+        "nconst": "nm0781671",
+        "category": "casting_director",
+        "characters": "\\N"
+      }
+    ]
+  },
+  "names": {
+    "nm0860947": "Ulrich Thomsen",
+    "nm0605786": "Henning Moritzen",
+    "nm0488917": "Thomas Bo Larsen",
+    "nm0824785": "Paprika Steen",
+    "nm0627023": "Birthe Neumann",
+    "nm0245988": "Trine Dyrholm",
+    "nm0231152": "Helle Dolleris",
+    "nm0321692": "Therese Glahn",
+    "nm0094067": "Klaus Bondam",
+    "nm0377580": "Bjarne Henriksen",
+    "nm0899121": "Thomas Vinterberg",
+    "nm0750000": "Mogens Rukov",
+    "nm0354774": "Birgitte Hald",
+    "nm0421575": "Lars Bo Jensen",
+    "nm0230045": "Anthony Dod Mantle",
+    "nm0652020": "Valdís Óskarsdóttir",
+    "nm0373187": "Rie Hedegaard",
+    "nm0781671": "Lene Seested"
+  }
+}
