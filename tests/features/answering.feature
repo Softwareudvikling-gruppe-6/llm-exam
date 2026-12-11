@@ -32,12 +32,6 @@ Feature: Answering questions from film notes
     And the answer text does not contain "Lars von Trier"
 
   @todo
-  Scenario: Empty question is rejected before sending a request
-    When I submit the question page with an empty question
-    Then I see the message "Please enter a question."
-    And no question request is sent
-
-  @todo
   Scenario Outline: Question length must be between 1 and 500 characters
     When I submit the question page with a question of <length> characters
     Then <outcome>
