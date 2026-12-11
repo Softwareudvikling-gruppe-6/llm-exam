@@ -1,0 +1,641 @@
+{
+  "entities": {
+    "Q130232": {
+      "type": "item",
+      "id": "Q130232",
+      "labels": {
+        "fr": {
+          "language": "fr",
+          "value": "drame"
+        },
+        "en": {
+          "language": "en",
+          "value": "drama film"
+        },
+        "de": {
+          "language": "de",
+          "value": "Filmdrama"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "dramafilm"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "drama"
+        },
+        "da": {
+          "language": "da",
+          "value": "dramafilm"
+        }
+      }
+    },
+    "Q133730": {
+      "type": "item",
+      "id": "Q133730",
+      "labels": {
+        "da": {
+          "language": "da",
+          "value": "Lars von Trier"
+        },
+        "de": {
+          "language": "de",
+          "value": "Lars von Trier"
+        },
+        "en": {
+          "language": "en",
+          "value": "Lars von Trier"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Lars von Trier"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Lars von Trier"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Lars von Trier"
+        },
+        "mul": {
+          "language": "mul",
+          "value": "Lars von Trier"
+        }
+      }
+    },
+    "Q157443": {
+      "type": "item",
+      "id": "Q157443",
+      "labels": {
+        "de": {
+          "language": "de",
+          "value": "Filmkomödie"
+        },
+        "en": {
+          "language": "en",
+          "value": "comedy film"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "comédie"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "komedifilm"
+        },
+        "da": {
+          "language": "da",
+          "value": "komediefilm"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "komedie"
+        }
+      }
+    },
+    "Q256395": {
+      "type": "item",
+      "id": "Q256395",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Paprika Steen"
+        }
+      }
+    },
+    "Q383754": {
+      "type": "item",
+      "id": "Q383754",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Nikolaj Lie Kaas"
+        }
+      }
+    },
+    "Q452036": {
+      "type": "item",
+      "id": "Q452036",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Anne Louise Hassing"
+        }
+      }
+    },
+    "Q956042": {
+      "type": "item",
+      "id": "Q956042",
+      "labels": {
+        "de": {
+          "language": "de",
+          "value": "Knud Romer"
+        },
+        "da": {
+          "language": "da",
+          "value": "Knud Romer"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Knud Romer"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Knud Romer"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Knud Romer"
+        },
+        "en": {
+          "language": "en",
+          "value": "Knud Romer"
+        }
+      }
+    },
+    "Q969466": {
+      "type": "item",
+      "id": "Q969466",
+      "labels": {
+        "fr": {
+          "language": "fr",
+          "value": "Marina Bouras"
+        },
+        "da": {
+          "language": "da",
+          "value": "Marina Bouras"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Marina Bouras"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Marina Bouras"
+        },
+        "de": {
+          "language": "de",
+          "value": "Marina Bouras"
+        },
+        "en": {
+          "language": "en",
+          "value": "Marina Bouras"
+        }
+      }
+    },
+    "Q1341671": {
+      "type": "item",
+      "id": "Q1341671",
+      "labels": {
+        "de": {
+          "language": "de",
+          "value": "Jens Albinus"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Jens Albinus"
+        },
+        "en": {
+          "language": "en",
+          "value": "Jens Albinus"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Jens Albinus"
+        },
+        "da": {
+          "language": "da",
+          "value": "Jens Albinus"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Jens Albinus"
+        }
+      }
+    },
+    "Q1606310": {
+      "type": "item",
+      "id": "Q1606310",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Henrik Prip"
+        }
+      }
+    },
+    "Q1797728": {
+      "type": "item",
+      "id": "Q1797728",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Troels Lyby"
+        }
+      }
+    },
+    "Q2559831": {
+      "type": "item",
+      "id": "Q2559831",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Bodil Jørgensen"
+        }
+      }
+    },
+    "Q2735848": {
+      "type": "item",
+      "id": "Q2735848",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "John Martinus"
+        }
+      }
+    },
+    "Q3060259": {
+      "type": "item",
+      "id": "Q3060259",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Michael Moritzen"
+        }
+      }
+    },
+    "Q4298152": {
+      "type": "item",
+      "id": "Q4298152",
+      "labels": {
+        "da": {
+          "language": "da",
+          "value": "Trine Michelsen"
+        },
+        "en": {
+          "language": "en",
+          "value": "Trine Michelsen"
+        },
+        "de": {
+          "language": "de",
+          "value": "Trine Michelsen"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Trine Michelsen"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Trine Michelsen"
+        }
+      }
+    },
+    "Q4984345": {
+      "type": "item",
+      "id": "Q4984345",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Kirsten Vaupel"
+        }
+      }
+    },
+    "Q4990495": {
+      "type": "item",
+      "id": "Q4990495",
+      "labels": {
+        "sv": {
+          "language": "sv",
+          "value": "Julie Wieth"
+        },
+        "da": {
+          "language": "da",
+          "value": "Julie Wieth"
+        },
+        "en": {
+          "language": "en",
+          "value": "Julie Wieth"
+        },
+        "de": {
+          "language": "de",
+          "value": "Julie Wieth"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Julie Wieth"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Julie Wieth"
+        }
+      }
+    },
+    "Q5388900": {
+      "type": "item",
+      "id": "Q5388900",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Erik Wedersøe"
+        },
+        "en": {
+          "language": "en",
+          "value": "Erik Wedersøe"
+        }
+      }
+    },
+    "Q6330536": {
+      "type": "item",
+      "id": "Q6330536",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Claus Strandberg"
+        }
+      }
+    },
+    "Q6688858": {
+      "type": "item",
+      "id": "Q6688858",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Louise Mieritz"
+        },
+        "en": {
+          "language": "en",
+          "value": "Louise Mieritz"
+        }
+      }
+    },
+    "Q11958211": {
+      "type": "item",
+      "id": "Q11958211",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Anne-Grethe Bjarup Riis"
+        },
+        "en": {
+          "language": "en",
+          "value": "Anne-Grethe Bjarup Riis"
+        }
+      }
+    },
+    "Q12300882": {
+      "type": "item",
+      "id": "Q12300882",
+      "labels": {
+        "da": {
+          "language": "da",
+          "value": "Albert Wichmann"
+        },
+        "en": {
+          "language": "en",
+          "value": "Albert Wichmann"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Albert Wichmann"
+        },
+        "de": {
+          "language": "de",
+          "value": "Albert Wichmann"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Albert Wichmann"
+        },
+        "mul": {
+          "language": "mul",
+          "value": "Albert Wichmann"
+        }
+      }
+    },
+    "Q12301414": {
+      "type": "item",
+      "id": "Q12301414",
+      "labels": {
+        "da": {
+          "language": "da",
+          "value": "Anders Hove"
+        },
+        "en": {
+          "language": "en",
+          "value": "Anders Hove"
+        },
+        "de": {
+          "language": "de",
+          "value": "Anders Hove"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Anders Hove"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Anders Hove"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Anders Hove"
+        }
+      }
+    },
+    "Q12303506": {
+      "type": "item",
+      "id": "Q12303506",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Birgit Conradi"
+        }
+      }
+    },
+    "Q12310487": {
+      "type": "item",
+      "id": "Q12310487",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Erno Müller"
+        }
+      }
+    },
+    "Q12315361": {
+      "type": "item",
+      "id": "Q12315361",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Hans Henrik Clemensen"
+        }
+      }
+    },
+    "Q12319018": {
+      "type": "item",
+      "id": "Q12319018",
+      "labels": {
+        "da": {
+          "language": "da",
+          "value": "Jan Elle"
+        },
+        "en": {
+          "language": "en",
+          "value": "Jan Elle"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Jan Elle"
+        },
+        "de": {
+          "language": "de",
+          "value": "Jan Elle"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Jan Elle"
+        },
+        "mul": {
+          "language": "mul",
+          "value": "Jan Elle"
+        }
+      }
+    },
+    "Q12319347": {
+      "type": "item",
+      "id": "Q12319347",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Jens Jørn Spottag"
+        }
+      }
+    },
+    "Q12323795": {
+      "type": "item",
+      "id": "Q12323795",
+      "labels": {
+        "da": {
+          "language": "da",
+          "value": "Lars Bjarke"
+        },
+        "en": {
+          "language": "en",
+          "value": "Lars Bjarke"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Lars Bjarke"
+        },
+        "de": {
+          "language": "de",
+          "value": "Lars Bjarke"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Lars Bjarke"
+        },
+        "mul": {
+          "language": "mul",
+          "value": "Lars Bjarke"
+        }
+      }
+    },
+    "Q12324491": {
+      "type": "item",
+      "id": "Q12324491",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Lillian Tillegreen"
+        }
+      }
+    },
+    "Q12324862": {
+      "type": "item",
+      "id": "Q12324862",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Lone Lindorff"
+        }
+      }
+    },
+    "Q12324920": {
+      "type": "item",
+      "id": "Q12324920",
+      "labels": {
+        "mul": {
+          "language": "mul",
+          "value": "Lotte Munk"
+        }
+      }
+    },
+    "Q12333129": {
+      "type": "item",
+      "id": "Q12333129",
+      "labels": {
+        "da": {
+          "language": "da",
+          "value": "Regitze Estrup"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Regitze Estrup"
+        },
+        "en": {
+          "language": "en",
+          "value": "Regitze Estrup"
+        },
+        "de": {
+          "language": "de",
+          "value": "Regitze Estrup"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Regitze Estrup"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Regitze Estrup"
+        },
+        "mul": {
+          "language": "mul",
+          "value": "Regitze Estrup"
+        }
+      }
+    },
+    "Q90132603": {
+      "type": "item",
+      "id": "Q90132603",
+      "labels": {
+        "en": {
+          "language": "en",
+          "value": "Luis Mesonero"
+        },
+        "da": {
+          "language": "da",
+          "value": "Luis Mesonero"
+        },
+        "de": {
+          "language": "de",
+          "value": "Luis Mesonero"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Luis Mesonero"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Luis Mesonero"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Luis Mesonero"
+        }
+      }
+    }
+  },
+  "success": 1
+}
