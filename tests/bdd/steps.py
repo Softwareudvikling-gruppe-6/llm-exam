@@ -5,21 +5,24 @@ import pytest
 from pytest_bdd import given, parsers, then, when
 
 from app.main import film_chunks
+from dataset_collection.collect import APP_COLUMNS
 from tests.bdd.helpers import (
+    KNOWN_FILMS,
     answer_contains,
     answer_names,
+    collect_film,
+    csv_row,
     read_ask_response,
-    row_from_captures,
+    read_csv,
 )
 
 
 def write_csv(path: Path, rows: list[dict]):
-    columns = ["title", "year", "runtime", "genres", "director", "writers", "actors", "rating", "votes", "plot"]
     with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=columns)
+        writer = csv.DictWriter(handle, fieldnames=APP_COLUMNS)
         writer.writeheader()
         for row in rows:
-            writer.writerow({column: row.get(column, "") for column in columns})
+            writer.writerow({column: row.get(column, "") for column in APP_COLUMNS})
 
 
 def set_dataset_rows(api_client, rows):
@@ -63,59 +66,63 @@ def logged_in_user(bdd_context):
 
 @given(parsers.parse('the dataset does not contain "{title}"'))
 def dataset_without(title, api_client, bdd_context):
-    from tests.bdd.helpers import SLUGS
-
-    set_dataset_rows(api_client, [row_from_captures(name) for name in SLUGS if name != title])
+    rows = [collect_film(name) for name in KNOWN_FILMS if name != title]
+    assert all(row["title"] != title for row in rows)
+    set_dataset_rows(api_client, rows)
     bdd_context["csv_loaded"] = True
 
 
 @given("the dataset contains these films:")
 def dataset_table(datatable, api_client, bdd_context):
-    set_dataset_rows(api_client, [row_from_captures(row["title"]) for row in table_rows(datatable)])
+    rows = []
+    for expected in table_rows(datatable):
+        row = collect_film(expected["title"])
+        assert row["year"] == str(expected["year"]), expected["title"]
+        assert row["director"] == expected["director"], expected["title"]
+        rows.append(row)
+    set_dataset_rows(api_client, rows)
     bdd_context["csv_loaded"] = True
 
 
 @given(parsers.parse('the dataset has more than ten facts about "{title}"'))
-def many_facts_about(title, api_client, bdd_context):
-    base = row_from_captures(title)
-    base["plot"] = " ".join(f"Extra fact {index}." for index in range(1, 15))
-    set_dataset_rows(api_client, [base])
-    bdd_context["csv_loaded"] = True
+def many_facts_about(title, api_client):
+    _, _, films_path = api_client
+    row = csv_row(films_path, title)
+    assert len(film_chunks(row)) > 10, title
 
 
 @given(parsers.parse('the facts about "{film}" contain "{text}"'))
 def facts_about_contain(film, text, api_client):
-    from tests.bdd.helpers import SLUGS
-
-    row = row_from_captures(film)
-    row["plot"] = text
-    set_dataset_rows(api_client, [row_from_captures(name) if name != film else row for name in SLUGS])
+    rows = []
+    for name in KNOWN_FILMS:
+        row = collect_film(name)
+        if name == film:
+            row = {**row, "plot": text}
+        rows.append(row)
+    set_dataset_rows(api_client, rows)
 
 
 @given(parsers.parse('a film row for "{title}" from {year:d} with all fields filled in'))
 def film_row_filled(title, year, bdd_context):
-    bdd_context["film_row"] = {
-        "title": title,
-        "year": str(year),
-        "runtime": "101",
-        "director": "Thomas Vinterberg",
-        "writers": "Thomas Vinterberg, Mogens Rukov",
-        "actors": "Ulrich Thomsen as Christian",
-        "genres": "dramafilm",
-        "plot": "A family gathers for a birthday.",
-        "rating": "8.0",
-        "votes": "200",
-    }
+    row = collect_film(title)
+    assert row["title"] == title
+    assert row["year"] == str(year)
+    for column in APP_COLUMNS:
+        assert str(row[column]).strip(), column
+    bdd_context["film_row"] = row
 
 
 @given("500 guest users with accounts")
-def many_accounts(bdd_context):
-    bdd_context["accounts"] = [f"user_{index}" for index in range(500)]
+def many_accounts(**_):
+    not_built()
 
 
 @when(parsers.parse('the film "{film}" is collected'))
-def collect_film(film, bdd_context):
-    bdd_context["collected_row"] = row_from_captures(film)
+def collect_film_step(film, api_client):
+    _, _, films_path = api_client
+    rows = read_csv(films_path)
+    rows.append(collect_film(film))
+    set_dataset_rows(api_client, rows)
 
 
 @when("the app builds chunks")
@@ -158,36 +165,52 @@ def auth_or_perf_then_step(**_):
 
 
 @then(parsers.parse('the dataset contains "{title}" from {year:d}, directed by "{director}"'))
-def dataset_contains(title, year, director, bdd_context):
-    row = bdd_context["collected_row"]
-    assert row["title"] == title
+def dataset_contains(title, year, director, api_client):
+    row = csv_row(api_client[2], title)
     assert row["year"] == str(year)
     assert row["director"] == director
 
 
 @then(parsers.parse("its runtime is {runtime:d} minutes"))
-def runtime_is(runtime, bdd_context):
-    assert bdd_context["collected_row"]["runtime"] == str(runtime)
+def runtime_is(runtime, api_client):
+    assert read_csv(api_client[2])[-1]["runtime"] == str(runtime)
 
 
 @then(parsers.parse('its cast includes "{actor}"'))
-def cast_includes(actor, bdd_context):
-    assert actor in bdd_context["collected_row"]["actors"]
+def cast_includes(actor, api_client):
+    row = read_csv(api_client[2])[-1]
+    assert actor in row["actors"]
 
 
 @then("its plot is not empty")
-def plot_nonempty(bdd_context):
-    assert bdd_context["collected_row"]["plot"]
+def plot_nonempty(api_client):
+    assert read_csv(api_client[2])[-1]["plot"]
 
 
 @then(parsers.parse('its plot mentions "{keyword}"'))
-def plot_keyword(keyword, bdd_context):
-    assert keyword.casefold() in bdd_context["collected_row"]["plot"].casefold()
+def plot_keyword(keyword, api_client):
+    plot = read_csv(api_client[2])[-1]["plot"]
+    assert keyword.casefold() in plot.casefold()
 
 
-@then(parsers.parse("there are {count:d} chunks"))
-def chunk_count(count, bdd_context):
-    assert len(bdd_context["chunks"]) == count
+@then("every filled-in field of the row appears in a chunk")
+def every_field_in_chunk(bdd_context):
+    row = bdd_context["film_row"]
+    chunks = bdd_context["chunks"]
+    body = "\n".join(chunks)
+    for column in APP_COLUMNS:
+        value = str(row[column]).strip()
+        assert value, column
+        if column == "actors":
+            for part in value.split("; "):
+                assert any(part in chunk for chunk in chunks), part
+        elif column == "plot":
+            for sentence in value.split(". "):
+                bit = sentence.strip().strip(".")
+                if bit:
+                    assert any(bit in chunk for chunk in chunks), bit
+        else:
+            assert value in body, column
 
 
 @then(parsers.parse('every chunk starts with "{prefix}"'))

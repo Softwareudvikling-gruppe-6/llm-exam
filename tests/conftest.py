@@ -16,7 +16,7 @@ def bdd_context():
         "last_status": None,
         "last_answer": "",
         "last_sources": [],
-        "collected_row": None,
+        "film_row": None,
         "chunks": [],
     }
 
@@ -29,30 +29,20 @@ def api_client(tmp_path, monkeypatch, bdd_context, request):
     import app.main as main
 
     use_llm = "llm" in request.node.keywords
-    if use_llm:
-        from tests.bdd.helpers import row_from_captures
-        from tests.bdd.steps import write_csv
 
-        write_csv(films, [row_from_captures(title) for title in ("Festen", "Idioterne", "Olsen-banden")])
+    def empty_stream(_prompt):
+        bdd_context["llm_called"] = True
+        return
+        yield  # pragma: no cover
+
+    if use_llm:
         def tracked_stream(prompt: str):
             bdd_context["llm_called"] = True
             yield from main._base_llm_stream(prompt)
 
         monkeypatch.setattr(main, "_llm_stream", tracked_stream)
     else:
-        class FakeEmb:
-            def embed_query(self, text: str):
-                from tests.bdd.helpers import fake_embedding
-
-                return fake_embedding(text if text.startswith("search_") else f"search_document: {text}")
-
-        class FakeLLM:
-            def stream(self, prompt: str):
-                bdd_context["llm_called"] = True
-                yield type("Chunk", (), {"content": "Thomas Vinterberg directed the film."})()
-
-        monkeypatch.setattr(main, "embeddings", FakeEmb())
-        monkeypatch.setattr(main, "llm", FakeLLM())
+        monkeypatch.setattr(main, "_llm_stream", empty_stream)
     monkeypatch.setattr(main, "films_csv", films)
     main.db = main.open_db(os.environ["CHUNKS_DB"])
     main.index = None
