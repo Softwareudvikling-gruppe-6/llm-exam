@@ -6,7 +6,7 @@ from pytest_bdd import given, parsers, then, when
 
 from app.main import film_chunks
 from dataset_collection.collect import APP_COLUMNS
-from tests.bdd.fixture_collect import KNOWN_FILMS, film_row
+from tests.bdd.fixture_collect import KNOWN_FILMS, collect_film, film_row
 from tests.bdd.helpers import (
     answer_contains,
     answer_names,
@@ -120,7 +120,7 @@ def many_accounts(**_):
 def collect_film_step(film, api_client, bdd_context):
     _, _, films_path = api_client
     rows = read_csv(films_path)
-    rows.append(film_row(film))
+    rows.append(collect_film(film))
     bdd_context["last_collected_title"] = film
     set_dataset_rows(api_client, rows)
 
