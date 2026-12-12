@@ -38,9 +38,12 @@ index = None
 loading = threading.Lock()
 
 
-def _llm_stream(prompt: str):
+def _base_llm_stream(prompt: str):
     extra = {"seed": _llm_seed} if _llm_seed is not None else {}
     yield from llm.stream(prompt, **extra)
+
+
+_llm_stream = _base_llm_stream
 
 
 class Question(BaseModel):
