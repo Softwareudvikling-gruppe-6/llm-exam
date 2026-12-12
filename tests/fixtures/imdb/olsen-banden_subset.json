@@ -1,0 +1,151 @@
+{
+  "requested": [
+    "tt0063386"
+  ],
+  "ratings": {
+    "tt0063386": {
+      "rating": "6.6",
+      "votes": "2905"
+    }
+  },
+  "basics": {
+    "tt0063386": {
+      "titleType": "movie",
+      "primaryTitle": "The Olsen Gang",
+      "originalTitle": "Olsen-banden",
+      "startYear": "1968",
+      "runtimeMinutes": "80",
+      "genres": "Comedy,Crime,Family"
+    }
+  },
+  "principals": {
+    "tt0063386": [
+      {
+        "ordering": 1,
+        "nconst": "nm0819825",
+        "category": "actor",
+        "characters": "[\"Egon Olsen\"]"
+      },
+      {
+        "ordering": 2,
+        "nconst": "nm0344655",
+        "category": "actor",
+        "characters": "[\"Benny Frandsen\"]"
+      },
+      {
+        "ordering": 3,
+        "nconst": "nm0120381",
+        "category": "actor",
+        "characters": "[\"Kjeld Jensen\"]"
+      },
+      {
+        "ordering": 4,
+        "nconst": "nm0824787",
+        "category": "actor",
+        "characters": "[\"Kriminalassistent Mortensen\"]"
+      },
+      {
+        "ordering": 5,
+        "nconst": "nm0717086",
+        "category": "actor",
+        "characters": "[\"Chefen\"]"
+      },
+      {
+        "ordering": 6,
+        "nconst": "nm0910432",
+        "category": "actress",
+        "characters": "[\"Yvonne Jensen\"]"
+      },
+      {
+        "ordering": 7,
+        "nconst": "nm0850578",
+        "category": "actress",
+        "characters": "[\"Ulla\"]"
+      },
+      {
+        "ordering": 8,
+        "nconst": "nm0845641",
+        "category": "actress",
+        "characters": "[\"Connie\"]"
+      },
+      {
+        "ordering": 9,
+        "nconst": "nm0530650",
+        "category": "actress",
+        "characters": "[\"Prostitueret (1)\"]"
+      },
+      {
+        "ordering": 10,
+        "nconst": "nm0377468",
+        "category": "actress",
+        "characters": "[\"Prostitueret (2)\"]"
+      },
+      {
+        "ordering": 11,
+        "nconst": "nm0050853",
+        "category": "director",
+        "characters": "\\N"
+      },
+      {
+        "ordering": 12,
+        "nconst": "nm0050853",
+        "category": "writer",
+        "characters": "\\N"
+      },
+      {
+        "ordering": 13,
+        "nconst": "nm0046987",
+        "category": "writer",
+        "characters": "\\N"
+      },
+      {
+        "ordering": 14,
+        "nconst": "nm0006065",
+        "category": "composer",
+        "characters": "\\N"
+      },
+      {
+        "ordering": 15,
+        "nconst": "nm0421837",
+        "category": "cinematographer",
+        "characters": "\\N"
+      },
+      {
+        "ordering": 16,
+        "nconst": "nm0519628",
+        "category": "cinematographer",
+        "characters": "\\N"
+      },
+      {
+        "ordering": 17,
+        "nconst": "nm0630944",
+        "category": "editor",
+        "characters": "\\N"
+      },
+      {
+        "ordering": 18,
+        "nconst": "nm0046987",
+        "category": "production_designer",
+        "characters": "\\N"
+      }
+    ]
+  },
+  "names": {
+    "nm0006065": "Bent Fabricius-Bjerre",
+    "nm0046987": "Henning Bahs",
+    "nm0050853": "Erik Balling",
+    "nm0120381": "Poul Bundgaard",
+    "nm0344655": "Morten Grunwald",
+    "nm0377468": "Lise Henningsen",
+    "nm0421837": "Jeppe Jeppesen",
+    "nm0519628": "Claus Loof",
+    "nm0530650": "Hanne Løye",
+    "nm0630944": "Ole Steen Nielsen",
+    "nm0717086": "Poul Reichhardt",
+    "nm0819825": "Ove Sprogøe",
+    "nm0824787": "Peter Steen",
+    "nm0845641": "Grethe Sønck",
+    "nm0850578": "Lotte Tarp",
+    "nm0910432": "Kirsten Walther"
+  }
+}

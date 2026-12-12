@@ -476,28 +476,7 @@ def cut_at_sentence(text, limit=PLOT_MAX_CHARS):
     return head.rsplit(" ", 1)[0] + " …"
 
 
-# ---------------------------------------------------------------- main
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--date", default=dt.date.today().isoformat(), help="retrieval date folder under raw/")
-    ap.add_argument("--refresh", action="store_true", help="delete raw/<date>/ first and download again")
-    ap.add_argument("--out", default=str(ROOT / "data"))
-    args = ap.parse_args()
-    t0 = time.time()
-    raw = ROOT / "raw" / args.date
-    if args.refresh and raw.exists():
-        import shutil
-        shutil.rmtree(raw)
-    raw.mkdir(parents=True, exist_ok=True)
-    out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=True)
-    retrieval_date = dt.date.fromisoformat(args.date)
-
-    # 1. index
-    qids = stage_index(raw)
-    log("  downloading candidate entities")
-    films = fetch_entities(raw, qids, "film_entities", "labels|claims|sitelinks", LABEL_LANGS)
-
+def candidates_from_entities(qids, films):
     candidates = []
     for q in qids:
         e = films.get(q, {})
@@ -524,12 +503,10 @@ def main():
             "wd_runtime": runtime_minutes(e),
             "excluded": "",
         })
+    return candidates
 
-    # IMDb subset is needed for the index rule (title type, runtime fallback)
-    log("Stage 4a: IMDb dataset files")
-    tconsts = [c["imdb_id"] for c in candidates if c.get("imdb_id")]
-    imdb = imdb_subset(raw, tconsts)
 
+def apply_index_rules(candidates, imdb, retrieval_date):
     today = (retrieval_date.year, retrieval_date.month, retrieval_date.day)
     for c in candidates:
         if c["excluded"]:
@@ -550,6 +527,102 @@ def main():
             c["excluded"] = f"runtime {c['runtime']} min < {MIN_RUNTIME}"
         elif c["first_date"] and tuple(map(int, c["first_date"].split("-"))) > today:
             c["excluded"] = "not released by retrieval date"
+
+
+def movie_row(e, c, imdb, label_ents, extracts):
+    def lab(q):
+        return label_of(label_ents.get(q, {}))
+
+    tc = c["imdb_id"]
+    princ = sorted(imdb["principals"].get(tc, []), key=lambda p: p["ordering"])
+    names = imdb["names"]
+
+    def imdb_people(cats):
+        out_ = []
+        for p in princ:
+            if p["category"] in cats:
+                n = names.get(p["nconst"])
+                if n and n not in out_:
+                    out_.append(n)
+        return out_
+
+    directors = [lab(q) for q in item_ids(e, "P57") if lab(q)]
+    dsrc = "wikidata" if directors else ""
+    if not directors:
+        directors = imdb_people({"director"})
+        dsrc = "imdb" if directors else ""
+    writers = [lab(q) for q in item_ids(e, "P58") if lab(q)]
+    wsrc = "wikidata" if writers else ""
+    if not writers:
+        writers = imdb_people({"writer"})
+        wsrc = "imdb" if writers else ""
+    genres = [lab(q) for q in item_ids(e, "P136") if lab(q)]
+    actors = []
+    for p in princ:
+        if p["category"] in ("actor", "actress", "self"):
+            n = names.get(p["nconst"])
+            if not n:
+                continue
+            roles = []
+            if p["characters"] not in ("\\N", ""):
+                try:
+                    roles = json.loads(p["characters"])
+                except json.JSONDecodeError:
+                    roles = [p["characters"]]
+            actors.append(f"{n} as {' / '.join(roles)}" if roles else n)
+    asrc = "imdb" if actors else ""
+    if not actors:
+        for s in claims(e, "P161"):
+            v = snak_value(s["mainsnak"])
+            if not v or not lab(v["id"]):
+                continue
+            roles = [lab(snak_value(qs)["id"]) for qs in s.get("qualifiers", {}).get("P453", [])
+                     if snak_value(qs)] + [snak_value(qs) for qs in s.get("qualifiers", {}).get("P4633", [])
+                                            if snak_value(qs)]
+            roles = [r for r in dict.fromkeys(roles) if r]
+            actors.append(f"{lab(v['id'])} as {' / '.join(roles)}" if roles else lab(v["id"]))
+        asrc = "wikidata" if actors else ""
+    rating = imdb["ratings"].get(tc, {}) if tc else {}
+    plot_full, psrc = plot_from_extract(extracts.get(c["dawiki_title"], "")) if c["dawiki_title"] else ("", "")
+    return {
+        "title": c["title"], "year": c["year"], "runtime": c["runtime"], "genres": ", ".join(genres),
+        "director": ", ".join(directors), "writers": ", ".join(writers), "actors": "; ".join(actors),
+        "rating": rating.get("rating", ""), "votes": rating.get("votes", ""), "plot": cut_at_sentence(plot_full),
+        "qid": c["qid"], "original_title": c["original_title"], "first_date": c["first_date"],
+        "imdb_id": tc, "dawiki_title": c["dawiki_title"], "countries": c["countries"],
+        "runtime_source": c["runtime_source"], "director_source": dsrc, "writers_source": wsrc,
+        "actors_source": asrc, "plot_source": psrc, "plot_full": plot_full,
+    }
+
+
+# ---------------------------------------------------------------- main
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--date", default=dt.date.today().isoformat(), help="retrieval date folder under raw/")
+    ap.add_argument("--refresh", action="store_true", help="delete raw/<date>/ first and download again")
+    ap.add_argument("--out", default=str(ROOT / "data"))
+    args = ap.parse_args()
+    t0 = time.time()
+    raw = ROOT / "raw" / args.date
+    if args.refresh and raw.exists():
+        import shutil
+        shutil.rmtree(raw)
+    raw.mkdir(parents=True, exist_ok=True)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    retrieval_date = dt.date.fromisoformat(args.date)
+
+    # 1. index
+    qids = stage_index(raw)
+    log("  downloading candidate entities")
+    films = fetch_entities(raw, qids, "film_entities", "labels|claims|sitelinks", LABEL_LANGS)
+    candidates = candidates_from_entities(qids, films)
+
+    # IMDb subset is needed for the index rule (title type, runtime fallback)
+    log("Stage 4a: IMDb dataset files")
+    tconsts = [c["imdb_id"] for c in candidates if c.get("imdb_id")]
+    imdb = imdb_subset(raw, tconsts)
+    apply_index_rules(candidates, imdb, retrieval_date)
 
     cand_cols = ["qid", "title", "label_da", "original_title", "year", "first_date", "imdb_id", "dawiki_title",
                  "types", "countries", "wd_runtime", "imdb_runtime", "excluded"]
@@ -585,8 +658,6 @@ def main():
                         need.append(qv["id"])
     label_ents = fetch_entities(raw, sorted(set(need), key=lambda q: int(q[1:])), "label_entities", "labels",
                                 LABEL_LANGS)
-    def lab(q):
-        return label_of(label_ents.get(q, {}))
 
     # 3. plots
     log("Stage 3: Danish Wikipedia plots")
@@ -594,67 +665,7 @@ def main():
 
     # assemble
     log("Assembling danish_movies.csv")
-    rows_full = []
-    for c in kept:
-        e = films[c["qid"]]
-        tc = c["imdb_id"]
-        princ = sorted(imdb["principals"].get(tc, []), key=lambda p: p["ordering"])
-        names = imdb["names"]
-        def imdb_people(cats):
-            out_ = []
-            for p in princ:
-                if p["category"] in cats:
-                    n = names.get(p["nconst"])
-                    if n and n not in out_:
-                        out_.append(n)
-            return out_
-        directors = [lab(q) for q in item_ids(e, "P57") if lab(q)]
-        dsrc = "wikidata" if directors else ""
-        if not directors:
-            directors = imdb_people({"director"})
-            dsrc = "imdb" if directors else ""
-        writers = [lab(q) for q in item_ids(e, "P58") if lab(q)]
-        wsrc = "wikidata" if writers else ""
-        if not writers:
-            writers = imdb_people({"writer"})
-            wsrc = "imdb" if writers else ""
-        genres = [lab(q) for q in item_ids(e, "P136") if lab(q)]
-        actors = []
-        for p in princ:
-            if p["category"] in ("actor", "actress", "self"):
-                n = names.get(p["nconst"])
-                if not n:
-                    continue
-                roles = []
-                if p["characters"] not in ("\\N", ""):
-                    try:
-                        roles = json.loads(p["characters"])
-                    except json.JSONDecodeError:
-                        roles = [p["characters"]]
-                actors.append(f"{n} as {' / '.join(roles)}" if roles else n)
-        asrc = "imdb" if actors else ""
-        if not actors:
-            for s in claims(e, "P161"):
-                v = snak_value(s["mainsnak"])
-                if not v or not lab(v["id"]):
-                    continue
-                roles = [lab(snak_value(qs)["id"]) for qs in s.get("qualifiers", {}).get("P453", [])
-                         if snak_value(qs)] + [snak_value(qs) for qs in s.get("qualifiers", {}).get("P4633", [])
-                                                if snak_value(qs)]
-                roles = [r for r in dict.fromkeys(roles) if r]
-                actors.append(f"{lab(v['id'])} as {' / '.join(roles)}" if roles else lab(v["id"]))
-            asrc = "wikidata" if actors else ""
-        r = imdb["ratings"].get(tc, {}) if tc else {}
-        plot_full, psrc = plot_from_extract(extracts.get(c["dawiki_title"], "")) if c["dawiki_title"] else ("", "")
-        rows_full.append({
-            "title": c["title"], "year": c["year"], "runtime": c["runtime"], "genres": ", ".join(genres),
-            "director": ", ".join(directors), "writers": ", ".join(writers), "actors": "; ".join(actors),
-            "rating": r.get("rating", ""), "votes": r.get("votes", ""), "plot": cut_at_sentence(plot_full),
-            "qid": c["qid"], "original_title": c["original_title"], "first_date": c["first_date"],
-            "imdb_id": tc, "dawiki_title": c["dawiki_title"], "countries": c["countries"],
-            "runtime_source": c["runtime_source"], "director_source": dsrc, "writers_source": wsrc,
-            "actors_source": asrc, "plot_source": psrc, "plot_full": plot_full,
-        })
+    rows_full = [movie_row(films[c["qid"]], c, imdb, label_ents, extracts) for c in kept]
 
     with open(out / "danish_movies.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, APP_COLUMNS, extrasaction="ignore")
