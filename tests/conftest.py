@@ -40,7 +40,7 @@ def api_client(tmp_path, monkeypatch, bdd_context, request):
         class TrackedLLM:
             def stream(self, prompt: str):
                 bdd_context["llm_called"] = True
-                yield from real.stream(prompt)
+                yield from main._llm_stream(prompt)
 
         monkeypatch.setattr(main, "llm", TrackedLLM())
     else:
