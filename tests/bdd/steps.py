@@ -6,11 +6,10 @@ from pytest_bdd import given, parsers, then, when
 
 from app.main import film_chunks
 from dataset_collection.collect import APP_COLUMNS
+from tests.bdd.fixture_collect import KNOWN_FILMS, collect_film
 from tests.bdd.helpers import (
-    KNOWN_FILMS,
     answer_contains,
     answer_names,
-    collect_film,
     csv_row,
     read_ask_response,
     read_csv,
@@ -66,7 +65,7 @@ def logged_in_user(bdd_context):
 
 @given(parsers.parse('the dataset does not contain "{title}"'))
 def dataset_without(title, api_client, bdd_context):
-    rows = [collect_film(name) for name in KNOWN_FILMS if name != title]
+    rows = [collect_film(name, bdd_context["collect_raw"]) for name in KNOWN_FILMS if name != title]
     assert all(row["title"] != title for row in rows)
     set_dataset_rows(api_client, rows)
     bdd_context["csv_loaded"] = True
@@ -76,8 +75,8 @@ def dataset_without(title, api_client, bdd_context):
 def dataset_table(datatable, api_client, bdd_context):
     rows = []
     for expected in table_rows(datatable):
-        row = collect_film(expected["title"])
-        assert row["year"] == str(expected["year"]), expected["title"]
+        row = collect_film(expected["title"], bdd_context["collect_raw"])
+        assert str(row["year"]) == str(expected["year"]), expected["title"]
         assert row["director"] == expected["director"], expected["title"]
         rows.append(row)
     set_dataset_rows(api_client, rows)
@@ -92,10 +91,10 @@ def many_facts_about(title, api_client):
 
 
 @given(parsers.parse('the facts about "{film}" contain "{text}"'))
-def facts_about_contain(film, text, api_client):
+def facts_about_contain(film, text, api_client, bdd_context):
     rows = []
     for name in KNOWN_FILMS:
-        row = collect_film(name)
+        row = collect_film(name, bdd_context["collect_raw"])
         if name == film:
             row = {**row, "plot": text}
         rows.append(row)
@@ -104,9 +103,9 @@ def facts_about_contain(film, text, api_client):
 
 @given(parsers.parse('a film row for "{title}" from {year:d} with all fields filled in'))
 def film_row_filled(title, year, bdd_context):
-    row = collect_film(title)
+    row = collect_film(title, bdd_context["collect_raw"])
     assert row["title"] == title
-    assert row["year"] == str(year)
+    assert str(row["year"]) == str(year)
     for column in APP_COLUMNS:
         assert str(row[column]).strip(), column
     bdd_context["film_row"] = row
@@ -118,10 +117,10 @@ def many_accounts(**_):
 
 
 @when(parsers.parse('the film "{film}" is collected'))
-def collect_film_step(film, api_client):
+def collect_film_step(film, api_client, bdd_context):
     _, _, films_path = api_client
     rows = read_csv(films_path)
-    rows.append(collect_film(film))
+    rows.append(collect_film(film, bdd_context["collect_raw"]))
     set_dataset_rows(api_client, rows)
 
 
@@ -167,7 +166,7 @@ def auth_or_perf_then_step(**_):
 @then(parsers.parse('the dataset contains "{title}" from {year:d}, directed by "{director}"'))
 def dataset_contains(title, year, director, api_client):
     row = csv_row(api_client[2], title)
-    assert row["year"] == str(year)
+    assert str(row["year"]) == str(year)
     assert row["director"] == director
 
 
