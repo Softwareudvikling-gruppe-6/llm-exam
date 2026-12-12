@@ -1,1 +1,0 @@
-{"url": "https://query.wikidata.org/sparql", "params": {"query": "\nSELECT DISTINCT ?film WHERE {\n  ?film wdt:P495 wd:Q35 .                 # country of origin includes Denmark\n  ?film wdt:P31/wdt:P279* wd:Q11424 .     # instance of film, or of any subclass of film\n}\n", "format": "json"}, "kind": "json"}

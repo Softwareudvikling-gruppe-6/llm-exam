@@ -1,0 +1,118 @@
+{
+  "requested": [
+    "tt0154421"
+  ],
+  "ratings": {
+    "tt0154421": {
+      "rating": "6.7",
+      "votes": "36612"
+    }
+  },
+  "basics": {
+    "tt0154421": {
+      "titleType": "movie",
+      "primaryTitle": "The Idiots",
+      "originalTitle": "Idioterne",
+      "startYear": "1998",
+      "runtimeMinutes": "117",
+      "genres": "Comedy,Drama"
+    }
+  },
+  "principals": {
+    "tt0154421": [
+      {
+        "ordering": 1,
+        "nconst": "nm0433697",
+        "category": "actress",
+        "characters": "[\"Karen\"]"
+      },
+      {
+        "ordering": 2,
+        "nconst": "nm0016850",
+        "category": "actor",
+        "characters": "[\"Stoffer\"]"
+      },
+      {
+        "ordering": 3,
+        "nconst": "nm0368482",
+        "category": "actress",
+        "characters": "[\"Susanne\"]"
+      },
+      {
+        "ordering": 4,
+        "nconst": "nm0527937",
+        "category": "actor",
+        "characters": "[\"Henrik\"]"
+      },
+      {
+        "ordering": 5,
+        "nconst": "nm0509263",
+        "category": "actor",
+        "characters": "[\"Jeppe\"]"
+      },
+      {
+        "ordering": 6,
+        "nconst": "nm0585788",
+        "category": "actress",
+        "characters": "[\"Josephine\"]"
+      },
+      {
+        "ordering": 7,
+        "nconst": "nm0697978",
+        "category": "actor",
+        "characters": "[\"Ped\"]"
+      },
+      {
+        "ordering": 8,
+        "nconst": "nm0581948",
+        "category": "actor",
+        "characters": "[\"Miguel\"]"
+      },
+      {
+        "ordering": 9,
+        "nconst": "nm0739255",
+        "category": "actor",
+        "characters": "[\"Axel\"]"
+      },
+      {
+        "ordering": 10,
+        "nconst": "nm0585108",
+        "category": "actress",
+        "characters": "[\"Nana\"]"
+      },
+      {
+        "ordering": 11,
+        "nconst": "nm0934668",
+        "category": "producer",
+        "characters": "\\N"
+      },
+      {
+        "ordering": 12,
+        "nconst": "nm0826663",
+        "category": "editor",
+        "characters": "\\N"
+      },
+      {
+        "ordering": 13,
+        "nconst": "nm0373187",
+        "category": "casting_director",
+        "characters": "\\N"
+      }
+    ]
+  },
+  "names": {
+    "nm0016850": "Jens Albinus",
+    "nm0368482": "Anne Louise Hassing",
+    "nm0373187": "Rie Hedegaard",
+    "nm0433697": "Bodil Jørgensen",
+    "nm0509263": "Nikolaj Lie Kaas",
+    "nm0527937": "Troels Lyby",
+    "nm0581948": "Luis Mesonero",
+    "nm0585108": "Trine Michelsen",
+    "nm0585788": "Louise Mieritz",
+    "nm0697978": "Henrik Prip",
+    "nm0739255": "Knud Romer Jørgensen",
+    "nm0826663": "Molly Malene Stensgaard",
+    "nm0934668": "Vibeke Windeløv"
+  }
+}
