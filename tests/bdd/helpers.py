@@ -3,7 +3,7 @@ import json
 import re
 from pathlib import Path
 
-from dataset_collection.collect import APP_COLUMNS, collect_row_from_fixtures
+from dataset_collection.collect import collect_row_from_fixtures
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
 KNOWN_FILMS = ("Festen", "Idioterne", "Olsen-banden")
