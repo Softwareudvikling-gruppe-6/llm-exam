@@ -3,7 +3,7 @@ Feature: Collecting and preparing film data
   Scenario Outline: Collecting a film stores its facts
     Given the dataset does not contain "<film>"
     When the film "<film>" is collected
-    Then the dataset contains "<film>" from <year>, directed by <director>
+    Then the dataset contains "<film>" from <year>, directed by "<director>"
     And its runtime is <runtime> minutes
     And its cast includes "<actor>"
 
@@ -27,7 +27,7 @@ Feature: Collecting and preparing film data
       | Olsen-banden | Egon Olsen |
 
   Scenario: A full film row is split into chunks that each name the film
-    Given a film row for Festen (1998) with all fields filled in
+    Given a film row for "Festen" from 1998 with all fields filled in
     When the app builds chunks
-    Then there are 8 chunks
+    Then there are 23 chunks
     And every chunk starts with "Festen (1998)."

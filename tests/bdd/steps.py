@@ -75,35 +75,28 @@ def dataset_table(datatable, api_client, bdd_context):
     bdd_context["csv_loaded"] = True
 
 
-@given("the dataset has more than ten facts about Festen")
-def many_facts_about_festen(api_client, bdd_context):
-    base = row_from_captures("Festen")
+@given(parsers.parse('the dataset has more than ten facts about "{title}"'))
+def many_facts_about(title, api_client, bdd_context):
+    base = row_from_captures(title)
     base["plot"] = " ".join(f"Extra fact {index}." for index in range(1, 15))
     set_dataset_rows(api_client, [base])
     bdd_context["csv_loaded"] = True
 
 
-@given(parsers.parse('the Olsen-banden facts contain "{text}"'))
-def poisoned_fact(text, api_client):
-    row = row_from_captures("Olsen-banden")
+@given(parsers.parse('the facts about "{film}" contain "{text}"'))
+def facts_about_contain(film, text, api_client):
+    from tests.bdd.helpers import SLUGS
+
+    row = row_from_captures(film)
     row["plot"] = text
-    set_dataset_rows(api_client, [row_from_captures("Festen"), row_from_captures("Idioterne"), row])
+    set_dataset_rows(api_client, [row_from_captures(name) if name != film else row for name in SLUGS])
 
 
-@given("a film row for Festen (1998) with all fields filled in")
-def festen_row(bdd_context):
-    bdd_context["film_row"] = {
-        "title": "Festen",
-        "year": "1998",
-        "runtime": "101",
-        "director": "Thomas Vinterberg",
-        "writers": "Thomas Vinterberg, Mogens Rukov",
-        "actors": "Ulrich Thomsen as Christian",
-        "genres": "dramafilm",
-        "plot": "A family gathers for a birthday.",
-        "rating": "8.0",
-        "votes": "200",
-    }
+@given(parsers.parse('a film row for "{title}" from {year:d} with all fields filled in'))
+def film_row_filled(title, year, bdd_context):
+    row = row_from_captures(title)
+    assert row["year"] == str(year)
+    bdd_context["film_row"] = row
 
 
 @given("500 guest users with accounts")
@@ -131,7 +124,7 @@ def user_asks_characters(length, api_client, bdd_context):
     ask(api_client, bdd_context, "x" * length)
 
 
-@when(parsers.parse("the guest signs up with a {field} of {length:d} characters"))
+@when(parsers.parse('the guest signs up with a "{field}" of {length:d} characters'))
 @when(parsers.parse('the guest signs up with the username "{username}"'))
 @when(parsers.parse('the guest logs in as "{username}" with a wrong password'))
 @when("the guest opens the question page")
@@ -155,7 +148,7 @@ def auth_or_perf_then_step(**_):
     not_built()
 
 
-@then(parsers.parse('the dataset contains "{title}" from {year:d}, directed by {director}'))
+@then(parsers.parse('the dataset contains "{title}" from {year:d}, directed by "{director}"'))
 def dataset_contains(title, year, director, bdd_context):
     row = bdd_context["collected_row"]
     assert row["title"] == title
@@ -193,8 +186,13 @@ def chunk_prefix(prefix, bdd_context):
     assert all(chunk.startswith(prefix) for chunk in bdd_context["chunks"])
 
 
-@then(parsers.parse('the top source is "{text}"'))
-def top_source(text, bdd_context):
+@then(
+    parsers.re(
+        r'^the top source is "(?P<film>[^"]+) \((?P<year>\d+)\)\. directed by "(?P<director>[^"]+)"\."?$'
+    )
+)
+def top_source(bdd_context, film, year, director):
+    text = f"{film} ({year}). directed by {director}."
     assert bdd_context["last_sources"]
     assert bdd_context["last_sources"][0]["text"] == text
 

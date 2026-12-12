@@ -10,7 +10,7 @@ Feature: Find the right film facts and handle missing coverage
 
   Scenario Outline: A question about a film returns that film's sources
     When the user asks "Who directed <film>?"
-    Then the top source is "<film> (<year>). directed by <director>."
+    Then the top source is "<film> (<year>). directed by "<director>"."
     And no source belongs to "<other_film>"
 
     Examples:
@@ -20,7 +20,7 @@ Feature: Find the right film facts and handle missing coverage
       | Olsen-banden | 1968 | Erik Balling      | Idioterne    |
 
   Scenario: No more than ten sources are listed, most relevant first
-    Given the dataset has more than ten facts about Festen
+    Given the dataset has more than ten facts about "Festen"
     When the user asks "Who directed Festen?"
     Then at most 10 sources are listed
     And the sources are ordered from most to least relevant
