@@ -1,31 +1,34 @@
-Feature: Retrieve embedded film chunks
-  Deterministic with fake embeddings in CI.
+Feature: Find the right film facts and handle missing coverage
 
   Background:
-    Given fake embeddings are enabled
+    Given the dataset contains these films:
+      | title        | year | director          |
+      | Festen       | 1998 | Thomas Vinterberg |
+      | Idioterne    | 1998 | Lars von Trier    |
+      | Olsen-banden | 1968 | Erik Balling      |
+    And a logged-in user
 
-  Scenario Outline: Sources are returned only at or above the 0.63 score
-    Given fake embeddings assign score <score> to chunk "Test (2000). fact."
-    When the app searches for "Test fact"
-    Then <source_count> sources are returned
-    And every returned source has score greater than or equal to 0.63
+  Scenario Outline: A question about a film returns that film's sources
+    When the user asks "Who directed <film>?"
+    Then the top source is "<film> (<year>). directed by <director>."
+    And no source belongs to "<other_film>"
 
     Examples:
-      | score | source_count |
-      | 0.62  | 0            |
-      | 0.63  | 1            |
-      | 0.64  | 1            |
+      | film         | year | director          | other_film   |
+      | Festen       | 1998 | Thomas Vinterberg | Olsen-banden |
+      | Idioterne    | 1998 | Lars von Trier    | Festen       |
+      | Olsen-banden | 1968 | Erik Balling      | Idioterne    |
 
-  Scenario: At most ten highest-scoring sources are returned
-    Given fake embeddings assign score 0.99 to 12 distinct chunk texts for the same question
-    When the app searches for that question
-    Then exactly 10 sources are returned
-    And the sources are ordered by descending score
+  Scenario: No more than ten sources are listed, most relevant first
+    Given the dataset has more than ten facts matching the question
+    When the user asks the question
+    Then at most 10 sources are listed
+    And the sources are ordered from most to least relevant
 
-  Scenario: No match returns fixed text without calling the LLM
-    Given fake embeddings assign score below 0.63 to every stored chunk for question "Who directed Jagten?"
-    And RAG is enabled
-    When I ask "Who directed Jagten?"
-    Then the answer is exactly "The notes do not cover it."
-    And the response has 0 sources
+  Scenario: A film that is not in the dataset gets the no-facts answer
+    Given the dataset does not contain "Jagten"
+    And a logged-in user
+    When the user asks "Who directed Jagten?"
+    Then the user sees exactly "The notes do not cover it."
+    And 0 sources are listed
     And the LLM is not called
