@@ -35,13 +35,13 @@ def api_client(tmp_path, monkeypatch, bdd_context, request):
         from tests.bdd.steps import write_csv
 
         write_csv(films, [row_from_captures(title) for title in ("Festen", "Idioterne", "Olsen-banden")])
+        real_stream = main._llm_stream
 
-        class TrackedLLM:
-            def stream(self, prompt: str):
-                bdd_context["llm_called"] = True
-                yield from main._llm_stream(prompt)
+        def tracked_stream(prompt: str):
+            bdd_context["llm_called"] = True
+            yield from real_stream(prompt)
 
-        monkeypatch.setattr(main, "llm", TrackedLLM())
+        monkeypatch.setattr(main, "_llm_stream", tracked_stream)
     else:
         class FakeEmb:
             def embed_query(self, text: str):
