@@ -10,7 +10,7 @@ Feature: Find the right film facts and handle missing coverage
 
   Scenario Outline: A question about a film returns that film's sources
     When the user asks "Who directed <film>?"
-    Then the top source is "<film> (<year>). directed by "<director>"."
+    Then the top source is "<film> (<year>). directed by <director>."
     And no source belongs to "<other_film>"
 
     Examples:

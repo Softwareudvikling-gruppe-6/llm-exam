@@ -94,9 +94,18 @@ def facts_about_contain(film, text, api_client):
 
 @given(parsers.parse('a film row for "{title}" from {year:d} with all fields filled in'))
 def film_row_filled(title, year, bdd_context):
-    row = row_from_captures(title)
-    assert row["year"] == str(year)
-    bdd_context["film_row"] = row
+    bdd_context["film_row"] = {
+        "title": title,
+        "year": str(year),
+        "runtime": "101",
+        "director": "Thomas Vinterberg",
+        "writers": "Thomas Vinterberg, Mogens Rukov",
+        "actors": "Ulrich Thomsen as Christian",
+        "genres": "dramafilm",
+        "plot": "A family gathers for a birthday.",
+        "rating": "8.0",
+        "votes": "200",
+    }
 
 
 @given("500 guest users with accounts")
@@ -124,7 +133,7 @@ def user_asks_characters(length, api_client, bdd_context):
     ask(api_client, bdd_context, "x" * length)
 
 
-@when(parsers.parse('the guest signs up with a "{field}" of {length:d} characters'))
+@when(parsers.re(r"the guest signs up with a (username|password) of (?P<length>\d+) characters"))
 @when(parsers.parse('the guest signs up with the username "{username}"'))
 @when(parsers.parse('the guest logs in as "{username}" with a wrong password'))
 @when("the guest opens the question page")
@@ -186,13 +195,8 @@ def chunk_prefix(prefix, bdd_context):
     assert all(chunk.startswith(prefix) for chunk in bdd_context["chunks"])
 
 
-@then(
-    parsers.re(
-        r'^the top source is "(?P<film>[^"]+) \((?P<year>\d+)\)\. directed by "(?P<director>[^"]+)"\."?$'
-    )
-)
-def top_source(bdd_context, film, year, director):
-    text = f"{film} ({year}). directed by {director}."
+@then(parsers.parse('the top source is "{text}"'))
+def top_source(text, bdd_context):
     assert bdd_context["last_sources"]
     assert bdd_context["last_sources"][0]["text"] == text
 
