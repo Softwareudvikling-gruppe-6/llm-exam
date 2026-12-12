@@ -3,7 +3,7 @@ Feature: Sign up, log in, and access control
   @todo
   Scenario Outline: A username of 3 to 32 characters creates an account
     Given a guest user
-    When the guest signs up with a "username" of <length> characters
+    When the guest signs up with a username of <length> characters
     Then an account is created
 
     Examples:
@@ -14,7 +14,7 @@ Feature: Sign up, log in, and access control
   @todo
   Scenario Outline: A username that is too short or too long is rejected
     Given a guest user
-    When the guest signs up with a "username" of <length> characters
+    When the guest signs up with a username of <length> characters
     Then the message "Username must contain 3-32 characters." is shown
     And no account is created
 
@@ -33,7 +33,7 @@ Feature: Sign up, log in, and access control
   @todo
   Scenario Outline: A password of 15 to 128 characters creates an account
     Given a guest user
-    When the guest signs up with a "password" of <length> characters
+    When the guest signs up with a password of <length> characters
     Then an account is created
 
     Examples:
@@ -44,7 +44,7 @@ Feature: Sign up, log in, and access control
   @todo
   Scenario Outline: A password that is too short or too long is rejected
     Given a guest user
-    When the guest signs up with a "password" of <length> characters
+    When the guest signs up with a password of <length> characters
     Then the message "Password must contain 15-128 characters." is shown
     And no account is created
 
