@@ -20,15 +20,14 @@ Feature: Find the right film facts and handle missing coverage
       | Olsen-banden | 1968 | Erik Balling      | Idioterne    |
 
   Scenario: No more than ten sources are listed, most relevant first
-    Given the dataset has more than ten facts matching the question
-    When the user asks the question
+    Given the dataset has more than ten facts about Festen
+    When the user asks "Who directed Festen?"
     Then at most 10 sources are listed
     And the sources are ordered from most to least relevant
 
   Scenario: A film that is not in the dataset gets the no-facts answer
     Given the dataset does not contain "Jagten"
-    And a logged-in user
     When the user asks "Who directed Jagten?"
-    Then the user sees exactly "The notes do not cover it."
+    Then the answer is "The notes do not cover it."
     And 0 sources are listed
     And the LLM is not called

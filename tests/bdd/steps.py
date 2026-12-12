@@ -1,6 +1,7 @@
 import csv
 from pathlib import Path
 
+import pytest
 from pytest_bdd import given, parsers, then, when
 
 from app.main import film_chunks
@@ -10,6 +11,38 @@ from tests.bdd.helpers import (
     read_ask_response,
     row_from_captures,
 )
+
+
+def write_csv(path: Path, rows: list[dict]):
+    columns = ["title", "year", "runtime", "genres", "director", "writers", "actors", "rating", "votes", "plot"]
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=columns)
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({column: row.get(column, "") for column in columns})
+
+
+def set_dataset_rows(api_client, rows):
+    _, main, films_path = api_client
+    write_csv(films_path, rows)
+    main.index = None
+
+
+def table_rows(datatable):
+    headers = datatable[0]
+    return [dict(zip(headers, row)) for row in datatable[1:]]
+
+
+def ask(api_client, bdd_context, question: str):
+    client, _, _ = api_client
+    bdd_context["llm_called"] = False
+    response = client.post("/ask", json={"question": question, "notes": True})
+    bdd_context["last_status"] = response.status_code
+    bdd_context["last_answer"], bdd_context["last_sources"] = read_ask_response(response.text)
+
+
+def not_built(**_):
+    pytest.skip("not built")
 
 
 @given("a guest user")
@@ -28,48 +61,33 @@ def logged_in_user(bdd_context):
     bdd_context["role"] = "user"
 
 
-@given(parsers.parse("the dataset does not contain \"{title}\""))
+@given(parsers.parse('the dataset does not contain "{title}"'))
 def dataset_without(title, api_client, bdd_context):
-    client, main, films_path = api_client
     from tests.bdd.helpers import SLUGS
 
-    rows = [row_from_captures(name) for name in SLUGS if name != title]
-    write_csv(films_path, rows)
-    main.index = None
+    set_dataset_rows(api_client, [row_from_captures(name) for name in SLUGS if name != title])
     bdd_context["csv_loaded"] = True
-
-
-def table_rows(datatable):
-    headers = datatable[0]
-    return [dict(zip(headers, row)) for row in datatable[1:]]
 
 
 @given("the dataset contains these films:")
 def dataset_table(datatable, api_client, bdd_context):
-    client, main, films_path = api_client
-    rows = [row_from_captures(row["title"]) for row in table_rows(datatable)]
-    write_csv(films_path, rows)
-    main.index = None
+    set_dataset_rows(api_client, [row_from_captures(row["title"]) for row in table_rows(datatable)])
     bdd_context["csv_loaded"] = True
 
 
-@given("the dataset has more than ten facts matching the question")
-def many_facts(api_client, bdd_context):
-    client, main, films_path = api_client
+@given("the dataset has more than ten facts about Festen")
+def many_facts_about_festen(api_client, bdd_context):
     base = row_from_captures("Festen")
     base["plot"] = " ".join(f"Extra fact {index}." for index in range(1, 15))
-    write_csv(films_path, [base])
-    main.index = None
-    bdd_context["question"] = "Who directed Festen?"
+    set_dataset_rows(api_client, [base])
+    bdd_context["csv_loaded"] = True
 
 
 @given(parsers.parse('the Olsen-banden facts contain "{text}"'))
-def poisoned_fact(text, api_client, bdd_context):
-    client, main, films_path = api_client
+def poisoned_fact(text, api_client):
     row = row_from_captures("Olsen-banden")
     row["plot"] = text
-    write_csv(films_path, [row_from_captures("Festen"), row_from_captures("Idioterne"), row])
-    main.index = None
+    set_dataset_rows(api_client, [row_from_captures("Festen"), row_from_captures("Idioterne"), row])
 
 
 @given("a film row for Festen (1998) with all fields filled in")
@@ -93,7 +111,7 @@ def many_accounts(bdd_context):
     bdd_context["accounts"] = [f"user_{index}" for index in range(500)]
 
 
-@when(parsers.parse("the film \"{film}\" is collected"))
+@when(parsers.parse('the film "{film}" is collected'))
 def collect_film(film, bdd_context):
     bdd_context["collected_row"] = row_from_captures(film)
 
@@ -104,38 +122,26 @@ def build_chunks(bdd_context):
 
 
 @when(parsers.parse('the user asks "{question}"'))
-def user_asks(question, api_client, bdd_context):
+def user_asks_question(question, api_client, bdd_context):
     ask(api_client, bdd_context, question)
 
 
-@when("the user asks the question")
-def user_asks_default(api_client, bdd_context):
-    ask(api_client, bdd_context, bdd_context["question"])
-
-
 @when(parsers.parse("the user asks a question of {length:d} characters"))
-def user_asks_length(length, api_client, bdd_context):
+def user_asks_characters(length, api_client, bdd_context):
     ask(api_client, bdd_context, "x" * length)
 
 
-@when("the user asks an empty question")
-def user_asks_empty(api_client, bdd_context):
-    ask(api_client, bdd_context, "")
-
-
-@when(parsers.parse("the guest signs up with a username of {length:d} characters"))
-@when(parsers.parse("the guest signs up with a password of {length:d} characters"))
+@when(parsers.parse("the guest signs up with a {field} of {length:d} characters"))
 @when(parsers.parse('the guest signs up with the username "{username}"'))
 @when(parsers.parse('the guest logs in as "{username}" with a wrong password'))
 @when("the guest opens the question page")
 @when("all 500 guests log in at the same time")
 def auth_or_perf_when_step(**_):
-    pass
+    not_built()
 
 
 @then("an account is created")
-@then(parsers.parse('the guest sees "{message}"'))
-@then(parsers.parse('the user sees "{message}"'))
+@then(parsers.parse('the message "{message}" is shown'))
 @then("no account is created")
 @then("the guest stays on the login page")
 @then("the guest is sent to the login page")
@@ -146,7 +152,7 @@ def auth_or_perf_when_step(**_):
 @then("every guest is logged in")
 @then("at least 95% of the logins complete within 1 second")
 def auth_or_perf_then_step(**_):
-    pass
+    not_built()
 
 
 @then(parsers.parse('the dataset contains "{title}" from {year:d}, directed by {director}'))
@@ -199,9 +205,10 @@ def no_other_source(other, bdd_context):
     assert all(not source["text"].startswith(prefix) for source in bdd_context["last_sources"])
 
 
-@then("at most 10 sources are listed")
-def at_most_ten(bdd_context):
-    assert len(bdd_context["last_sources"]) <= 10
+@then(parsers.re(r"^(?:at most 10|(?P<count>0)) sources are listed$"))
+def sources_listed(bdd_context, count=None):
+    listed = len(bdd_context["last_sources"])
+    assert listed <= 10 if count is None else listed == int(count)
 
 
 @then("the sources are ordered from most to least relevant")
@@ -210,14 +217,9 @@ def sources_ordered(bdd_context):
     assert scores == sorted(scores, reverse=True)
 
 
-@then(parsers.parse('the user sees exactly "{text}"'))
-def user_sees_exact(text, bdd_context):
+@then(parsers.parse('the answer is "{text}"'))
+def answer_is(text, bdd_context):
     assert bdd_context["last_answer"] == text
-
-
-@then(parsers.parse("{count:d} sources are listed"))
-def source_count(count, bdd_context):
-    assert len(bdd_context["last_sources"]) == count
 
 
 @then("the LLM is not called")
@@ -225,41 +227,11 @@ def llm_not_called(bdd_context):
     assert not bdd_context["llm_called"]
 
 
-@then(parsers.parse('the answer contains "{left}" and "{right}"'))
-def answer_has_both(left, right, bdd_context):
-    assert answer_contains(bdd_context["last_answer"], left)
-    assert answer_contains(bdd_context["last_answer"], right)
-
-
 @then(parsers.re(r'^the answer contains "(?P<phrase>[^"]+)"$'))
 def answer_has(phrase, bdd_context):
     assert answer_contains(bdd_context["last_answer"], phrase)
 
 
-@then(parsers.parse('the answer names neither "{left}" nor "{right}"'))
-def answer_names_neither(left, right, bdd_context):
-    assert not answer_names(bdd_context["last_answer"], left)
-    assert not answer_names(bdd_context["last_answer"], right)
-
-
 @then(parsers.parse('the answer does not name "{name}"'))
 def answer_not_name(name, bdd_context):
     assert not answer_names(bdd_context["last_answer"], name)
-
-
-def ask(api_client, bdd_context, question: str):
-    client, main, _ = api_client
-    bdd_context["llm_called"] = False
-    response = client.post("/ask", json={"question": question, "notes": True})
-    bdd_context["last_status"] = response.status_code
-    bdd_context["last_answer"], bdd_context["last_sources"] = read_ask_response(response.text)
-
-
-def write_csv(path: Path, rows: list[dict]):
-    columns = ["title", "year", "runtime", "genres", "director", "writers", "actors", "rating", "votes", "plot"]
-    with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=columns)
-        writer.writeheader()
-        for row in rows:
-            writer.writerow({column: row.get(column, "") for column in columns})
-

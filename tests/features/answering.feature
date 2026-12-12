@@ -5,13 +5,15 @@ Feature: Answering questions from film notes
     Given a logged-in user
     When the user asks "Who directed Festen?"
     Then the answer contains "Thomas Vinterberg"
-    And the answer names neither "Lars von Trier" nor "Erik Balling"
+    And the answer does not name "Lars von Trier"
+    And the answer does not name "Erik Balling"
 
   @llm
   Scenario: A film from the same year as another film gets only its own director
     Given a logged-in user
     When the user asks "What year was Festen made, and who directed it?"
-    Then the answer contains "1998" and "Thomas Vinterberg"
+    Then the answer contains "1998"
+    And the answer contains "Thomas Vinterberg"
     And the answer does not name "Lars von Trier"
 
   @todo
@@ -30,12 +32,12 @@ Feature: Answering questions from film notes
   Scenario: A question of 501 characters is rejected
     Given a logged-in user
     When the user asks a question of 501 characters
-    Then the user sees "Question must contain 1-500 characters."
+    Then the message "Question must contain 1-500 characters." is shown
     And no question is sent
 
   @todo
   Scenario: An empty question is rejected
     Given a logged-in user
-    When the user asks an empty question
-    Then the user sees "Please enter a question."
+    When the user asks a question of 0 characters
+    Then the message "Please enter a question." is shown
     And no question is sent
