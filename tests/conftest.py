@@ -23,25 +23,40 @@ def bdd_context():
 
 
 @pytest.fixture()
-def api_client(tmp_path, monkeypatch, bdd_context):
+def api_client(tmp_path, monkeypatch, bdd_context, request):
     monkeypatch.setenv("CHUNKS_DB", str(tmp_path / "chunks.sqlite"))
     films = tmp_path / "films.csv"
     monkeypatch.setenv("FILMS_CSV", str(films))
     import app.main as main
 
-    class FakeEmb:
-        def embed_query(self, text: str):
-            from tests.bdd.helpers import fake_embedding
+    use_llm = "llm" in request.node.keywords
+    if use_llm:
+        from tests.bdd.helpers import row_from_captures
+        from tests.bdd.steps import write_csv
 
-            return fake_embedding(text if text.startswith("search_") else f"search_document: {text}")
+        write_csv(films, [row_from_captures(title) for title in ("Festen", "Idioterne", "Olsen-banden")])
+        real = main.llm
 
-    class FakeLLM:
-        def stream(self, prompt: str):
-            bdd_context["llm_called"] = True
-            yield type("Chunk", (), {"content": "Thomas Vinterberg directed the film."})()
+        class TrackedLLM:
+            def stream(self, prompt: str):
+                bdd_context["llm_called"] = True
+                yield from real.stream(prompt)
 
-    monkeypatch.setattr(main, "embeddings", FakeEmb())
-    monkeypatch.setattr(main, "llm", FakeLLM())
+        monkeypatch.setattr(main, "llm", TrackedLLM())
+    else:
+        class FakeEmb:
+            def embed_query(self, text: str):
+                from tests.bdd.helpers import fake_embedding
+
+                return fake_embedding(text if text.startswith("search_") else f"search_document: {text}")
+
+        class FakeLLM:
+            def stream(self, prompt: str):
+                bdd_context["llm_called"] = True
+                yield type("Chunk", (), {"content": "Thomas Vinterberg directed the film."})()
+
+        monkeypatch.setattr(main, "embeddings", FakeEmb())
+        monkeypatch.setattr(main, "llm", FakeLLM())
     monkeypatch.setattr(main, "films_csv", films)
     main.db = main.open_db(os.environ["CHUNKS_DB"])
     main.index = None
