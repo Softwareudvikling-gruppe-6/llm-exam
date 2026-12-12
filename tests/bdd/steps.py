@@ -225,15 +225,15 @@ def llm_not_called(bdd_context):
     assert not bdd_context["llm_called"]
 
 
-@then(parsers.parse('the answer contains "{phrase}"'))
-def answer_has(phrase, bdd_context):
-    assert answer_contains(bdd_context["last_answer"], phrase)
-
-
 @then(parsers.parse('the answer contains "{left}" and "{right}"'))
 def answer_has_both(left, right, bdd_context):
     assert answer_contains(bdd_context["last_answer"], left)
     assert answer_contains(bdd_context["last_answer"], right)
+
+
+@then(parsers.parse('the answer contains "{phrase}"'))
+def answer_has(phrase, bdd_context):
+    assert answer_contains(bdd_context["last_answer"], phrase)
 
 
 @then(parsers.parse('the answer names neither "{left}" nor "{right}"'))
