@@ -29,5 +29,5 @@ Feature: Collecting and preparing film data
   Scenario: A full film row is split into chunks that each name the film
     Given a film row for "Festen" from 1998 with all fields filled in
     When the app builds chunks
-    Then there are 8 chunks
+    Then every filled-in field of the row appears in a chunk
     And every chunk starts with "Festen (1998)."
