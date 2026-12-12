@@ -121,6 +121,7 @@ def collect_film_step(film, api_client, bdd_context):
     _, _, films_path = api_client
     rows = read_csv(films_path)
     rows.append(collect_film(film, bdd_context["collect_raw"]))
+    bdd_context["last_collected_title"] = film
     set_dataset_rows(api_client, rows)
 
 
@@ -171,24 +172,25 @@ def dataset_contains(title, year, director, api_client):
 
 
 @then(parsers.parse("its runtime is {runtime:d} minutes"))
-def runtime_is(runtime, api_client):
-    assert read_csv(api_client[2])[-1]["runtime"] == str(runtime)
+def runtime_is(runtime, api_client, bdd_context):
+    row = csv_row(api_client[2], bdd_context["last_collected_title"])
+    assert row["runtime"] == str(runtime)
 
 
 @then(parsers.parse('its cast includes "{actor}"'))
-def cast_includes(actor, api_client):
-    row = read_csv(api_client[2])[-1]
+def cast_includes(actor, api_client, bdd_context):
+    row = csv_row(api_client[2], bdd_context["last_collected_title"])
     assert actor in row["actors"]
 
 
 @then("its plot is not empty")
-def plot_nonempty(api_client):
-    assert read_csv(api_client[2])[-1]["plot"]
+def plot_nonempty(api_client, bdd_context):
+    assert csv_row(api_client[2], bdd_context["last_collected_title"])["plot"]
 
 
 @then(parsers.parse('its plot mentions "{keyword}"'))
-def plot_keyword(keyword, api_client):
-    plot = read_csv(api_client[2])[-1]["plot"]
+def plot_keyword(keyword, api_client, bdd_context):
+    plot = csv_row(api_client[2], bdd_context["last_collected_title"])["plot"]
     assert keyword.casefold() in plot.casefold()
 
 
