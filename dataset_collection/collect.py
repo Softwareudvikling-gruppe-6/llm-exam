@@ -539,44 +539,91 @@ def assemble_app_row(e, c, imdb, lab, extracts):
     }
 
 
-def collect_row_from_fixtures(title, fixtures_root):
-    slugs = {"Festen": "festen", "Idioterne": "idioterne", "Olsen-banden": "olsen-banden"}
-    root = Path(fixtures_root)
-    slug = slugs[title]
-    ent = json.loads((root / "wikidata" / f"{slug}_entity.json").read_text(encoding="utf-8"))
-    qid = next(key for key in ent["entities"] if key != "-")
-    film = ent["entities"][qid]
-    label_ents = json.loads(
-        (root / "wikidata" / f"{slug}_label_entities.json").read_text(encoding="utf-8")
-    )["entities"]
-    imdb = json.loads((root / "imdb" / f"{slug}_subset.json").read_text(encoding="utf-8"))
-    wiki = json.loads((root / "dawiki" / f"{slug}_extract_query.json").read_text(encoding="utf-8"))
-    page = next(iter(wiki["query"]["pages"].values()))
-    dawiki_title = film.get("sitelinks", {}).get("dawiki", {}).get("title", page.get("title", ""))
-    extracts = {dawiki_title: page.get("extract", "")}
-    tc = imdb["requested"][0]
-    basic = imdb["basics"][tc]
-    date = earliest_date(film)
-    runtime = runtime_minutes(film)
-    if runtime is None:
-        runtime = int(basic["runtimeMinutes"]) if str(basic["runtimeMinutes"]).isdigit() else ""
-    candidate = {
-        "qid": qid,
-        "title": label_of(film, ["da"]) or title,
-        "year": str(date[0]) if date else str(basic.get("startYear", "")),
-        "runtime": str(runtime),
-        "imdb_id": tc,
-        "dawiki_title": dawiki_title,
-        "original_title": label_of(film, ["mul"]) or "",
-        "first_date": "",
-        "countries": "",
-        "runtime_source": "wikidata" if runtime_minutes(film) is not None else "imdb",
+def candidate_from_entity(q, e):
+    if "missing" in e or not e.get("claims"):
+        return {"qid": q, "excluded": "entity missing or redirected"}
+    types = item_ids(e, "P31")
+    imdb_ids = [v for v in (snak_value(s["mainsnak"]) for s in claims(e, "P345"))
+                if isinstance(v, str) and v.startswith("tt")]
+    orig = [snak_value(s["mainsnak"]) for s in claims(e, "P1476")]
+    orig = [o["text"] for o in orig if o]
+    date = earliest_date(e)
+    return {
+        "qid": q,
+        "label_da": label_of(e, ["da"]),
+        "title": label_of(e, ["da"]) or (orig[0] if orig else "") or label_of(e, ["mul", "en"] + LABEL_LANGS),
+        "original_title": orig[0] if orig else "",
+        "year": date[0] if date else "",
+        "first_date": "%04d-%02d-%02d" % date if date else "",
+        "imdb_id": imdb_ids[0] if imdb_ids else "",
+        "dawiki_title": e.get("sitelinks", {}).get("dawiki", {}).get("title", ""),
+        "types": "|".join(types),
+        "countries": "|".join(item_ids(e, "P495")),
+        "wd_runtime": runtime_minutes(e),
+        "excluded": "",
     }
+
+
+def apply_index_rules(candidates, imdb, retrieval_date):
+    today = (retrieval_date.year, retrieval_date.month, retrieval_date.day)
+    for c in candidates:
+        if c.get("excluded"):
+            continue
+        bad = [EXCLUDED_TYPES[t] for t in c["types"].split("|") if t in EXCLUDED_TYPES]
+        b = imdb["basics"].get(c["imdb_id"]) if c["imdb_id"] else None
+        imdb_rt = b["runtimeMinutes"] if b and b["runtimeMinutes"].isdigit() else ""
+        c["imdb_runtime"] = imdb_rt
+        c["runtime"] = c["wd_runtime"] if c["wd_runtime"] is not None else (int(imdb_rt) if imdb_rt else "")
+        c["runtime_source"] = "wikidata" if c["wd_runtime"] is not None else ("imdb" if imdb_rt else "")
+        if DENMARK not in c["countries"].split("|"):
+            c["excluded"] = "Denmark not a country of origin"
+        elif bad:
+            c["excluded"] = "Wikidata type: " + ", ".join(bad)
+        elif b and b["titleType"] not in IMDB_KEPT_TYPES:
+            c["excluded"] = "IMDb title type: " + b["titleType"]
+        elif c["runtime"] != "" and c["runtime"] < MIN_RUNTIME:
+            c["excluded"] = f"runtime {c['runtime']} min < {MIN_RUNTIME}"
+        elif c["first_date"] and tuple(map(int, c["first_date"].split("-"))) > today:
+            c["excluded"] = "not released by retrieval date"
+
+
+def label_ids_for_details(e, imdb_id, imdb):
+    need = item_ids(e, "P136") + item_ids(e, "P57") + item_ids(e, "P58")
+    has_imdb_cast = any(p["category"] in ("actor", "actress", "self")
+                        for p in imdb["principals"].get(imdb_id, []))
+    if not has_imdb_cast:
+        for s in claims(e, "P161"):
+            v = snak_value(s["mainsnak"])
+            if v:
+                need.append(v["id"])
+            for qs in s.get("qualifiers", {}).get("P453", []):
+                qv = snak_value(qs)
+                if qv:
+                    need.append(qv["id"])
+    return sorted(set(need), key=lambda q: int(q[1:]))
+
+
+def collect_film_row(qid, raw, retrieval_date=None):
+    """Fetch one film through the same cached stages as main() and return an APP_COLUMNS row."""
+    retrieval_date = retrieval_date or dt.date.today()
+    films = fetch_entities(raw, [qid], "film_entities", "labels|claims|sitelinks", LABEL_LANGS)
+    e = films.get(qid, {})
+    candidate = candidate_from_entity(qid, e)
+    if candidate.get("excluded"):
+        raise RuntimeError(candidate["excluded"])
+    imdb = imdb_subset(raw, [candidate["imdb_id"]] if candidate.get("imdb_id") else [])
+    apply_index_rules([candidate], imdb, retrieval_date)
+    if candidate.get("excluded"):
+        raise RuntimeError(candidate["excluded"])
+    need = label_ids_for_details(e, candidate.get("imdb_id"), imdb)
+    label_ents = fetch_entities(raw, need, "label_entities", "labels", LABEL_LANGS) if need else {}
 
     def lab(q):
         return label_of(label_ents.get(q, {}))
 
-    return {k: assemble_app_row(film, candidate, imdb, lab, extracts)[k] for k in APP_COLUMNS}
+    extracts = fetch_dawiki(raw, [candidate["dawiki_title"]] if candidate.get("dawiki_title") else [])
+    row = assemble_app_row(e, candidate, imdb, lab, extracts)
+    return {k: row[k] for k in APP_COLUMNS}
 
 
 # ---------------------------------------------------------------- main
@@ -601,58 +648,14 @@ def main():
     log("  downloading candidate entities")
     films = fetch_entities(raw, qids, "film_entities", "labels|claims|sitelinks", LABEL_LANGS)
 
-    candidates = []
-    for q in qids:
-        e = films.get(q, {})
-        if "missing" in e or not e.get("claims"):
-            candidates.append({"qid": q, "excluded": "entity missing or redirected"})
-            continue
-        types = item_ids(e, "P31")
-        imdb_ids = [v for v in (snak_value(s["mainsnak"]) for s in claims(e, "P345"))
-                    if isinstance(v, str) and v.startswith("tt")]
-        orig = [snak_value(s["mainsnak"]) for s in claims(e, "P1476")]
-        orig = [o["text"] for o in orig if o]
-        date = earliest_date(e)
-        candidates.append({
-            "qid": q,
-            "label_da": label_of(e, ["da"]),
-            "title": label_of(e, ["da"]) or (orig[0] if orig else "") or label_of(e, ["mul", "en"] + LABEL_LANGS),
-            "original_title": orig[0] if orig else "",
-            "year": date[0] if date else "",
-            "first_date": "%04d-%02d-%02d" % date if date else "",
-            "imdb_id": imdb_ids[0] if imdb_ids else "",
-            "dawiki_title": e.get("sitelinks", {}).get("dawiki", {}).get("title", ""),
-            "types": "|".join(types),
-            "countries": "|".join(item_ids(e, "P495")),
-            "wd_runtime": runtime_minutes(e),
-            "excluded": "",
-        })
+    candidates = [candidate_from_entity(q, films.get(q, {})) for q in qids]
 
     # IMDb subset is needed for the index rule (title type, runtime fallback)
     log("Stage 4a: IMDb dataset files")
     tconsts = [c["imdb_id"] for c in candidates if c.get("imdb_id")]
     imdb = imdb_subset(raw, tconsts)
 
-    today = (retrieval_date.year, retrieval_date.month, retrieval_date.day)
-    for c in candidates:
-        if c["excluded"]:
-            continue
-        bad = [EXCLUDED_TYPES[t] for t in c["types"].split("|") if t in EXCLUDED_TYPES]
-        b = imdb["basics"].get(c["imdb_id"]) if c["imdb_id"] else None
-        imdb_rt = b["runtimeMinutes"] if b and b["runtimeMinutes"].isdigit() else ""
-        c["imdb_runtime"] = imdb_rt
-        c["runtime"] = c["wd_runtime"] if c["wd_runtime"] is not None else (int(imdb_rt) if imdb_rt else "")
-        c["runtime_source"] = "wikidata" if c["wd_runtime"] is not None else ("imdb" if imdb_rt else "")
-        if DENMARK not in c["countries"].split("|"):
-            c["excluded"] = "Denmark not a country of origin"
-        elif bad:
-            c["excluded"] = "Wikidata type: " + ", ".join(bad)
-        elif b and b["titleType"] not in IMDB_KEPT_TYPES:
-            c["excluded"] = "IMDb title type: " + b["titleType"]
-        elif c["runtime"] != "" and c["runtime"] < MIN_RUNTIME:
-            c["excluded"] = f"runtime {c['runtime']} min < {MIN_RUNTIME}"
-        elif c["first_date"] and tuple(map(int, c["first_date"].split("-"))) > today:
-            c["excluded"] = "not released by retrieval date"
+    apply_index_rules(candidates, imdb, retrieval_date)
 
     cand_cols = ["qid", "title", "label_da", "original_title", "year", "first_date", "imdb_id", "dawiki_title",
                  "types", "countries", "wd_runtime", "imdb_runtime", "excluded"]
@@ -673,19 +676,7 @@ def main():
     log("Stage 2: Wikidata details (labels)")
     need = []
     for c in kept:
-        e = films[c["qid"]]
-        need += item_ids(e, "P136") + item_ids(e, "P57") + item_ids(e, "P58")
-        has_imdb_cast = any(p["category"] in ("actor", "actress", "self")
-                            for p in imdb["principals"].get(c["imdb_id"], []))
-        if not has_imdb_cast:
-            for s in claims(e, "P161"):
-                v = snak_value(s["mainsnak"])
-                if v:
-                    need.append(v["id"])
-                for qs in s.get("qualifiers", {}).get("P453", []):
-                    qv = snak_value(qs)
-                    if qv:
-                        need.append(qv["id"])
+        need += label_ids_for_details(films[c["qid"]], c["imdb_id"], imdb)
     label_ents = fetch_entities(raw, sorted(set(need), key=lambda q: int(q[1:])), "label_entities", "labels",
                                 LABEL_LANGS)
     def lab(q):

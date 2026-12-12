@@ -10,7 +10,7 @@ pytest_plugins = ["tests.bdd.steps"]
 
 
 @pytest.fixture()
-def bdd_context():
+def bdd_context(tmp_path):
     return {
         "llm_called": False,
         "last_status": None,
@@ -18,6 +18,7 @@ def bdd_context():
         "last_sources": [],
         "film_row": None,
         "chunks": [],
+        "collect_raw": tmp_path / "collect_raw",
     }
 
 
