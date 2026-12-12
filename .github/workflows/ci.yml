@@ -11,7 +11,12 @@ jobs:
           docker compose build api
           docker compose run --rm --no-deps -v "$PWD:/work" -w /work -e PYTHONPATH=/work api \
             sh -c 'pip install pytest pytest-bdd httpx ruff pytest-cov && ruff check app tests && pytest tests/test_store.py tests/test_bdd.py -m "not llm and not todo and not performance" --cov=app --cov-report=xml'
-      - if: ${{ secrets.SONAR_TOKEN != '' }}
+      - id: sonar
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          if [ -n "$SONAR_TOKEN" ]; then echo "enabled=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.sonar.outputs.enabled == 'true'
         uses: SonarSource/sonarqube-scan-action@v6
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
