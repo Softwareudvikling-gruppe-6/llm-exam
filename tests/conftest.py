@@ -12,7 +12,6 @@ pytest_plugins = ["tests.bdd.steps"]
 @pytest.fixture()
 def bdd_context():
     return {
-        "question": "Who directed Festen?",
         "llm_called": False,
         "last_status": None,
         "last_answer": "",

@@ -15,7 +15,7 @@ Feature: Sign up, log in, and access control
   Scenario Outline: A username that is too short or too long is rejected
     Given a guest user
     When the guest signs up with a username of <length> characters
-    Then the guest sees "Username must contain 3-32 characters."
+    Then the message "Username must contain 3-32 characters." is shown
     And no account is created
 
     Examples:
@@ -27,7 +27,7 @@ Feature: Sign up, log in, and access control
   Scenario: A username with a space is rejected
     Given a guest user
     When the guest signs up with the username "film fan"
-    Then the guest sees "Username may only contain letters, digits and _."
+    Then the message "Username may only contain letters, digits and _." is shown
     And no account is created
 
   @todo
@@ -45,7 +45,7 @@ Feature: Sign up, log in, and access control
   Scenario Outline: A password that is too short or too long is rejected
     Given a guest user
     When the guest signs up with a password of <length> characters
-    Then the guest sees "Password must contain 15-128 characters."
+    Then the message "Password must contain 15-128 characters." is shown
     And no account is created
 
     Examples:
@@ -57,7 +57,7 @@ Feature: Sign up, log in, and access control
   Scenario: A wrong password does not log the guest in
     Given a guest user with the account "filmfan"
     When the guest logs in as "filmfan" with a wrong password
-    Then the guest sees "Invalid username or password."
+    Then the message "Invalid username or password." is shown
     And the guest stays on the login page
 
   @todo
