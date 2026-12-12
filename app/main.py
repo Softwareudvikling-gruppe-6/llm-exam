@@ -4,12 +4,15 @@ import threading
 from os import environ
 from pathlib import Path
 
-from fastapi import FastAPI, Request
-from fastapi.responses import StreamingResponse
+from fastapi import Depends, FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.responses import JSONResponse, RedirectResponse, StreamingResponse
 from fastapi.templating import Jinja2Templates
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from pydantic import BaseModel
 
+from app.auth import AuthStore, current_user, require_same_origin, require_user, router as auth_router
 from app.store import Index, open_db, replace_all_raw
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,7 +25,10 @@ embeddings = OpenAIEmbeddings(
     base_url=environ["EMBED_BASE_URL"],
     check_embedding_ctx_length=False,
 )
-db = open_db(environ.get("CHUNKS_DB", ROOT / "chunks.sqlite"))
+database_path = environ.get("CHUNKS_DB", ROOT / "chunks.sqlite")
+db = open_db(database_path)
+app.state.auth_store = AuthStore(database_path)
+app.include_router(auth_router)
 templates = Jinja2Templates(directory="templates")
 index = None
 loading = threading.Lock()
@@ -33,9 +39,19 @@ class Question(BaseModel):
     notes: bool = True
 
 
+@app.exception_handler(RequestValidationError)
+async def validation_error(request: Request, exception: RequestValidationError):
+    if request.url.path in ("/signup", "/login"):
+        return JSONResponse(status_code=422, content={"detail": "Invalid credentials request."})
+    return await request_validation_exception_handler(request, exception)
+
+
 @app.get("/")
 def page(request: Request):
-    return templates.TemplateResponse(request, "index.html")
+    username = current_user(request)
+    if username is None:
+        return RedirectResponse("/login", status_code=303, headers={"Cache-Control": "no-store"})
+    return templates.TemplateResponse(request, "index.html", {"username": username}, headers={"Cache-Control": "no-store"})
 
 
 def film_chunks(row):
@@ -79,7 +95,7 @@ def search(question, database):
     return index.nearest(embeddings.embed_query("search_query: " + question), min_score=0.63)
 
 
-@app.post("/ask")
+@app.post("/ask", dependencies=[Depends(require_same_origin), Depends(require_user)])
 def ask(body: Question):
     def events():
         global index
