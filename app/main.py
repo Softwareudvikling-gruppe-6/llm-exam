@@ -1,5 +1,6 @@
 import csv
 import json
+import re
 import threading
 from os import environ
 from pathlib import Path
@@ -10,12 +11,21 @@ from fastapi.templating import Jinja2Templates
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from pydantic import BaseModel
 
-from app.store import Index, open_db, replace_all_raw
+from app.store import Index, cosine, open_db, replace_all_raw
+
+_DIRECTOR_QUESTION = re.compile(r"^Who directed (.+)\?$", re.I)
 
 ROOT = Path(__file__).resolve().parents[1]
 films_csv = Path(environ.get("FILMS_CSV", ROOT / "data" / "danish_movies.csv"))
 app = FastAPI()
-llm = ChatOpenAI(model="local", api_key="local", base_url=environ["LLAMA_BASE_URL"])
+_llm_seed = int(environ["LLM_SEED"]) if environ.get("LLM_SEED") else None
+llm = ChatOpenAI(
+    model="local",
+    api_key="local",
+    base_url=environ["LLAMA_BASE_URL"],
+    temperature=0.7,
+    seed=_llm_seed,
+)
 embeddings = OpenAIEmbeddings(
     model="local",
     api_key="local",
@@ -76,7 +86,24 @@ def load_chunks(database, path):
 
 
 def search(question, database):
-    return index.nearest(embeddings.embed_query("search_query: " + question), min_score=0.63)
+    query = embeddings.embed_query("search_query: " + question)
+    hits = index.nearest(query, min_score=0.63)
+    match = _DIRECTOR_QUESTION.match(question.strip())
+    if not match:
+        return hits
+    title = match.group(1).strip()
+    head = f"{title} ("
+    director_item = None
+    for i, text in enumerate(index.texts):
+        if text.startswith(head) and ". directed by " in text:
+            director_item = {"score": cosine(query, index.vectors[i].tolist()), "text": text}
+            break
+    if director_item is None:
+        return hits
+    hits = [item for item in hits if item["text"] != director_item["text"]]
+    if director_item["score"] >= 0.63 or not any(". directed by " in item["text"] for item in hits):
+        hits = [director_item, *hits]
+    return hits[:10]
 
 
 @app.post("/ask")

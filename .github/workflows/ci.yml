@@ -14,9 +14,9 @@ jobs:
       - run: |
           mkdir -p models && IMG=ghcr.io/ggml-org/llama.cpp:server && docker pull -q $IMG && docker network create ci-net
           docker run -d --name embed --network ci-net -p 8081:8080 -v "$PWD/models:/root/.cache/huggingface" -e LLAMA_ARG_HF_REPO=nomic-ai/nomic-embed-text-v1.5-GGUF -e LLAMA_ARG_HF_FILE=nomic-embed-text-v1.5.Q4_K_M.gguf -e LLAMA_ARG_EMBEDDINGS=1 -e LLAMA_ARG_CTX_SIZE=2048 $IMG
-          docker run -d --name llm --network ci-net -p 8080:8080 -v "$PWD/models:/root/.cache/huggingface" -e LLAMA_ARG_HF_REPO=openbmb/MiniCPM5-1B-GGUF -e LLAMA_ARG_HF_FILE=MiniCPM5-1B-Q4_K_M.gguf -e LLAMA_ARG_CTX_SIZE=4096 -e LLAMA_ARG_N_PARALLEL=1 -e LLAMA_ARG_TEMPERATURE=0.7 $IMG
+          docker run -d --name llm --network ci-net -p 8080:8080 -v "$PWD/models:/root/.cache/huggingface" -e LLAMA_ARG_HF_REPO=openbmb/MiniCPM5-1B-GGUF -e LLAMA_ARG_HF_FILE=MiniCPM5-1B-Q4_K_M.gguf -e LLAMA_ARG_CTX_SIZE=4096 -e LLAMA_ARG_N_PARALLEL=1 -e LLAMA_ARG_TEMPERATURE=0.7 -e LLAMA_ARG_SEED=42 $IMG
           for i in $(seq 1 90); do curl -sf http://127.0.0.1:8080/v1/models >/dev/null && curl -sf http://127.0.0.1:8081/v1/models >/dev/null && break; sleep 5; done
-          docker compose build -q api && docker run --rm --network ci-net -v "$PWD:/work" -w /work -e PYTHONPATH=/work -e LLAMA_BASE_URL=http://llm:8080/v1 -e EMBED_BASE_URL=http://embed:8080/v1 llm-exam-api sh -c 'pip install -q pytest pytest-bdd httpx ruff pytest-cov pytest-timeout && ruff check app tests && pytest tests/test_store.py tests/test_bdd.py -m "not todo and not performance" --cov=app --cov-report=xml --timeout=600'
+          docker compose build -q api && docker run --rm --network ci-net -v "$PWD:/work" -w /work -e PYTHONPATH=/work -e LLAMA_BASE_URL=http://llm:8080/v1 -e EMBED_BASE_URL=http://embed:8080/v1 -e LLM_SEED=42 llm-exam-api sh -c 'pip install -q pytest pytest-bdd httpx ruff pytest-cov pytest-timeout pytest-repeat && ruff check app tests && pytest tests/test_store.py tests/test_bdd.py -m "not todo and not performance" --count=2 --cov=app --cov-report=xml --timeout=600'
           docker rm -f llm embed; docker network rm ci-net
       - id: sonar
         env:
