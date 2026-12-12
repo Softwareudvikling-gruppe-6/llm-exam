@@ -1,3 +1,4 @@
 models/
 chunks.sqlite
 store/
+__pycache__/
