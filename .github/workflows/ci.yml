@@ -1,0 +1,15 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          docker compose build api
+          docker compose run --rm --no-deps -v "$PWD:/work" -w /work -e PYTHONPATH=/work api \
+            sh -c 'pip install pytest pytest-bdd httpx ruff && ruff check app tests && pytest tests/test_store.py tests/test_bdd.py -m "not llm and not todo and not performance" --cov=app --cov-report=xml'
+      - uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
