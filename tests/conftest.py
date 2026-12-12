@@ -18,7 +18,6 @@ def bdd_context(tmp_path):
         "last_sources": [],
         "film_row": None,
         "chunks": [],
-        "collect_raw": tmp_path / "collect_raw",
         "last_collected_title": None,
     }
 

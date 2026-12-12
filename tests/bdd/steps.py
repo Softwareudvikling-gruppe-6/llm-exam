@@ -6,7 +6,7 @@ from pytest_bdd import given, parsers, then, when
 
 from app.main import film_chunks
 from dataset_collection.collect import APP_COLUMNS
-from tests.bdd.fixture_collect import KNOWN_FILMS, collect_film
+from tests.bdd.fixture_collect import KNOWN_FILMS, film_row
 from tests.bdd.helpers import (
     answer_contains,
     answer_names,
@@ -65,7 +65,7 @@ def logged_in_user(bdd_context):
 
 @given(parsers.parse('the dataset does not contain "{title}"'))
 def dataset_without(title, api_client, bdd_context):
-    rows = [collect_film(name, bdd_context["collect_raw"]) for name in KNOWN_FILMS if name != title]
+    rows = [film_row(name) for name in KNOWN_FILMS if name != title]
     assert all(row["title"] != title for row in rows)
     set_dataset_rows(api_client, rows)
     bdd_context["csv_loaded"] = True
@@ -75,7 +75,7 @@ def dataset_without(title, api_client, bdd_context):
 def dataset_table(datatable, api_client, bdd_context):
     rows = []
     for expected in table_rows(datatable):
-        row = collect_film(expected["title"], bdd_context["collect_raw"])
+        row = film_row(expected["title"])
         assert str(row["year"]) == str(expected["year"]), expected["title"]
         assert row["director"] == expected["director"], expected["title"]
         rows.append(row)
@@ -94,7 +94,7 @@ def many_facts_about(title, api_client):
 def facts_about_contain(film, text, api_client, bdd_context):
     rows = []
     for name in KNOWN_FILMS:
-        row = collect_film(name, bdd_context["collect_raw"])
+        row = film_row(name)
         if name == film:
             row = {**row, "plot": text}
         rows.append(row)
@@ -103,7 +103,7 @@ def facts_about_contain(film, text, api_client, bdd_context):
 
 @given(parsers.parse('a film row for "{title}" from {year:d} with all fields filled in'))
 def film_row_filled(title, year, bdd_context):
-    row = collect_film(title, bdd_context["collect_raw"])
+    row = film_row(title)
     assert row["title"] == title
     assert str(row["year"]) == str(year)
     for column in APP_COLUMNS:
@@ -120,7 +120,7 @@ def many_accounts(**_):
 def collect_film_step(film, api_client, bdd_context):
     _, _, films_path = api_client
     rows = read_csv(films_path)
-    rows.append(collect_film(film, bdd_context["collect_raw"]))
+    rows.append(film_row(film))
     bdd_context["last_collected_title"] = film
     set_dataset_rows(api_client, rows)
 
