@@ -231,7 +231,7 @@ def answer_has_both(left, right, bdd_context):
     assert answer_contains(bdd_context["last_answer"], right)
 
 
-@then(parsers.parse('the answer contains "{phrase}"'))
+@then(parsers.re(r'^the answer contains "(?P<phrase>[^"]+)"$'))
 def answer_has(phrase, bdd_context):
     assert answer_contains(bdd_context["last_answer"], phrase)
 
