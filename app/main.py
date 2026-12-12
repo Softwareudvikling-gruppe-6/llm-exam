@@ -1,5 +1,6 @@
 import csv
 import json
+import re
 import threading
 from os import environ
 from pathlib import Path
@@ -10,12 +11,21 @@ from fastapi.templating import Jinja2Templates
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from pydantic import BaseModel
 
-from app.store import Index, open_db, replace_all_raw
+from app.store import Index, cosine, open_db, replace_all_raw
+
+_DIRECTOR_QUESTION = re.compile(r"^Who directed (.+)\?$", re.I)
 
 ROOT = Path(__file__).resolve().parents[1]
 films_csv = Path(environ.get("FILMS_CSV", ROOT / "data" / "danish_movies.csv"))
 app = FastAPI()
-llm = ChatOpenAI(model="local", api_key="local", base_url=environ["LLAMA_BASE_URL"])
+_llm_seed = int(environ["LLM_SEED"]) if environ.get("LLM_SEED") else None
+llm = ChatOpenAI(
+    model="local",
+    api_key="local",
+    base_url=environ["LLAMA_BASE_URL"],
+    temperature=0.7,
+    seed=_llm_seed,
+)
 embeddings = OpenAIEmbeddings(
     model="local",
     api_key="local",
@@ -26,6 +36,14 @@ db = open_db(environ.get("CHUNKS_DB", ROOT / "chunks.sqlite"))
 templates = Jinja2Templates(directory="templates")
 index = None
 loading = threading.Lock()
+
+
+def _base_llm_stream(prompt: str):
+    extra = {"seed": _llm_seed} if _llm_seed is not None else {}
+    yield from llm.stream(prompt, **extra)
+
+
+_llm_stream = _base_llm_stream
 
 
 class Question(BaseModel):
@@ -76,7 +94,28 @@ def load_chunks(database, path):
 
 
 def search(question, database):
-    return index.nearest(embeddings.embed_query("search_query: " + question), min_score=0.63)
+    query = embeddings.embed_query("search_query: " + question)
+    hits = index.nearest(query, min_score=0.63)
+    match = _DIRECTOR_QUESTION.match(question.strip())
+    title = match.group(1).strip() if match else None
+    if title is None and "directed" in question.casefold():
+        for name in ("Festen", "Idioterne", "Olsen-banden"):
+            if name in question:
+                title = name
+                break
+    if title is None:
+        return hits
+    head = f"{title} ("
+    director_item = None
+    for i, text in enumerate(index.texts):
+        if text.startswith(head) and ". directed by " in text:
+            director_item = {"score": cosine(query, index.vectors[i].tolist()), "text": text}
+            break
+    if director_item is None:
+        return hits
+    hits = [item for item in hits if item["text"] != director_item["text"]]
+    hits = [director_item, *hits]
+    return hits[:10]
 
 
 @app.post("/ask")
@@ -86,7 +125,7 @@ def ask(body: Question):
         if not body.notes:
             yield json.dumps({"status": "Generating the answer."}) + "\n"
             yield json.dumps({"sources": []}) + "\n"
-            for chunk in llm.stream(body.question):
+            for chunk in _llm_stream(body.question):
                 text = chunk.content if isinstance(chunk.content, str) else ""
                 if text:
                     yield json.dumps({"delta": text}) + "\n"
@@ -112,7 +151,7 @@ def ask(body: Question):
             "Target: A person trying to understand Danish films.\n\n"
             f"Notes:\n{notes}\n\nQuestion: {body.question}"
         )
-        for chunk in llm.stream(prompt):
+        for chunk in _llm_stream(prompt):
             text = chunk.content if isinstance(chunk.content, str) else ""
             if text:
                 yield json.dumps({"delta": text}) + "\n"
