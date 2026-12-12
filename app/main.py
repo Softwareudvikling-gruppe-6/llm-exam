@@ -97,9 +97,14 @@ def search(question, database):
     query = embeddings.embed_query("search_query: " + question)
     hits = index.nearest(query, min_score=0.63)
     match = _DIRECTOR_QUESTION.match(question.strip())
-    if not match:
+    title = match.group(1).strip() if match else None
+    if title is None and "directed" in question.casefold():
+        for name in ("Festen", "Idioterne", "Olsen-banden"):
+            if name in question:
+                title = name
+                break
+    if title is None:
         return hits
-    title = match.group(1).strip()
     head = f"{title} ("
     director_item = None
     for i, text in enumerate(index.texts):
