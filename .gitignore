@@ -4,3 +4,4 @@ store/
 .idea/
 __pycache__/
 .venv/
+*.iml
