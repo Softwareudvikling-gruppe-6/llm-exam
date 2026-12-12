@@ -11,7 +11,8 @@ jobs:
           docker compose build api
           docker compose run --rm --no-deps -v "$PWD:/work" -w /work -e PYTHONPATH=/work api \
             sh -c 'pip install pytest pytest-bdd httpx ruff pytest-cov && ruff check app tests && pytest tests/test_store.py tests/test_bdd.py -m "not llm and not todo and not performance" --cov=app --cov-report=xml'
-      - uses: SonarSource/sonarqube-scan-action@v6
+      - if: ${{ secrets.SONAR_TOKEN != '' }}
+        uses: SonarSource/sonarqube-scan-action@v6
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: https://sonarcloud.io
