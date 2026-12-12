@@ -1,6 +1,7 @@
-import gzip
-import io
+import csv
 import json
+import shutil
+import sys
 from pathlib import Path
 from unittest.mock import patch
 
@@ -9,79 +10,67 @@ from dataset_collection import collect as col
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
 CAPTURES = json.loads((FIXTURES / "capture_films.json").read_text(encoding="utf-8"))
 KNOWN_FILMS = tuple(CAPTURES)
+_COLLECT_DATE = {"festen": "2099-01-01", "idioterne": "2099-01-02", "olsen-banden": "2099-01-03"}
 
 
-def _wiki_api_payload(fixture: dict) -> dict:
-    pages = [{"title": p["title"], "extract": p.get("extract", "")} for p in fixture["query"]["pages"].values()]
-    q = fixture["query"]
-    return {"query": {"pages": pages, "normalized": q.get("normalized", []), "redirects": []}}
-
-
-def _gzip_tsv(rows: list[str]) -> bytes:
-    buf = io.BytesIO()
-    with gzip.GzipFile(fileobj=buf, mode="wb") as handle:
-        handle.write(("\n".join(rows) + "\n").encode())
-    return buf.getvalue()
-
-
-def _imdb_http_bodies(subset: dict) -> dict[str, bytes]:
-    ratings = ["tconst\taverageRating\tnumVotes"] + [
-        f"{t}\t{r['rating']}\t{r['votes']}" for t, r in subset["ratings"].items()
-    ]
-    basics = ["tconst\ttitleType\tprimaryTitle\toriginalTitle\tisAdult\tstartYear\tendYear\truntimeMinutes\tgenres"]
-    for t, r in subset["basics"].items():
-        basics.append(
-            f"{t}\t{r['titleType']}\t{r['primaryTitle']}\t{r['originalTitle']}\t0\t{r['startYear']}\t\\N\t"
-            f"{r['runtimeMinutes']}\t{r['genres']}"
-        )
-    principals = ["tconst\tordering\tnconst\tcategory\tjob\tcharacters"]
-    for t, rows in subset["principals"].items():
-        for p in rows:
-            chars = p["characters"] if p["characters"] not in ("", "\\N") else "\\N"
-            principals.append(f"{t}\t{p['ordering']}\t{p['nconst']}\t{p['category']}\t{p.get('job', '\\N')}\t{chars}")
-    names = ["nconst\tprimaryName\tbirthYear\tdeathYear\tprimaryProfession\tknownForTitles"] + [
-        f"{n}\t{name}\t\\N\t\\N\t\\N\t\\N" for n, name in subset["names"].items()
-    ]
-    return {f: _gzip_tsv(body) for f, body in (
-        ("title.ratings.tsv.gz", ratings),
-        ("title.basics.tsv.gz", basics),
-        ("title.principals.tsv.gz", principals),
-        ("name.basics.tsv.gz", names),
-    )}
-
-
-class _StreamResponse:
-    def __init__(self, data: bytes):
-        self._data = data
-
-    def iter_content(self, _chunk_size):
-        yield self._data
-
-
-def collect_film(title: str, raw_root: Path) -> dict:
+def collect_film(title: str, coll_root: Path) -> dict:
+    """Run collect.main() for one captured film (fixtures are partial; see BDD report)."""
     entry = CAPTURES[title]
-    raw = raw_root / entry["slug"]
+    qid, slug = entry["qid"], entry["slug"]
+    date = _COLLECT_DATE[slug]
+    raw = coll_root / "raw" / date
+    out = coll_root / "out" / slug
+    out.mkdir(parents=True, exist_ok=True)
     raw.mkdir(parents=True, exist_ok=True)
-    slug, qid = entry["slug"], entry["qid"]
-    entity = json.loads((FIXTURES / "wikidata" / f"{slug}_entity.json").read_text(encoding="utf-8"))
-    labels = json.loads((FIXTURES / "wikidata" / f"{slug}_label_entities.json").read_text(encoding="utf-8"))
-    imdb = json.loads((FIXTURES / "imdb" / f"{slug}_subset.json").read_text(encoding="utf-8"))
-    wiki_api = _wiki_api_payload(json.loads((FIXTURES / "dawiki" / f"{slug}_extract_query.json").read_text()))
-    imdb_http = _imdb_http_bodies(imdb)
+    derived = raw / "derived"
+    derived.mkdir(parents=True, exist_ok=True)
+    # Fixtures ship imdb_subset output, not raw datasets.imdbws.com HTTP bodies.
+    shutil.copyfile(FIXTURES / "imdb" / f"{slug}_subset.json", derived / "imdb_subset.json")
+
+    entity_doc = json.loads((FIXTURES / "wikidata" / f"{slug}_entity.json").read_text(encoding="utf-8"))
+    dawiki_title = entity_doc["entities"][qid]["sitelinks"]["dawiki"]["title"]
+    label_doc = json.loads((FIXTURES / "wikidata" / f"{slug}_label_entities.json").read_text(encoding="utf-8"))
+    wiki_doc = json.loads((FIXTURES / "dawiki" / f"{slug}_extract_query.json").read_text(encoding="utf-8"))
+    wiki_pages = wiki_doc.get("query", {}).get("pages", {})
+    extract = ""
+    for page in wiki_pages.values():
+        if page.get("title") == dawiki_title:
+            extract = page.get("extract", "")
+            break
+    if not extract and wiki_pages:
+        extract = next(iter(wiki_pages.values())).get("extract", "")
+    dawiki_dir = raw / "dawiki"
+    dawiki_dir.mkdir(parents=True, exist_ok=True)
+    dawiki_dir.joinpath("batch_00000_1.json").write_text(
+        json.dumps(
+            {"titles": [dawiki_title], "pages": {dawiki_title: extract}, "normalized": [], "redirects": [], "extract": "intro"},
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
 
     def api_get(url, params):
         if params.get("action") == "wbgetentities":
-            pool = {**entity.get("entities", {}), **labels.get("entities", {})}
-            return {"entities": {i: pool[i] for i in params["ids"].split("|") if i in pool}}
-        if params.get("action") == "query" and "extracts" in params.get("prop", ""):
-            return wiki_api
+            pool = {**entity_doc.get("entities", {}), **label_doc.get("entities", {})}
+            return {"entities": {item_id: pool[item_id] for item_id in params["ids"].split("|") if item_id in pool}}
+        if params.get("action") == "query":
+            raise AssertionError("dawiki fixtures are not fv2 HTTP replay; batch cache is preloaded")
         raise AssertionError(f"unexpected collect.api_get URL={url!r} params={params!r}")
 
     def fake_get(url, params=None, stream=False, tries=8, deadline=90):
-        if url.startswith(col.IMDB_BASE) and stream:
-            name = url.removeprefix(col.IMDB_BASE)
-            return _StreamResponse(imdb_http[name])
-        raise AssertionError(f"unexpected collect.get URL={url!r}")
+        raise AssertionError(f"unexpected collect.get URL={url!r} (fixture replay only)")
 
-    with patch.object(col, "api_get", api_get), patch.object(col, "get", fake_get):
-        return col.collect_film_row(qid, raw)
+    def single_qid_index(_raw):
+        return [qid]
+
+    argv = ["collect", "--date", date, "--out", str(out)]
+    with patch.object(col, "ROOT", coll_root), patch.object(col, "stage_index", single_qid_index), patch.object(
+        col, "api_get", api_get
+    ), patch.object(col, "get", fake_get), patch.object(sys, "argv", argv):
+        col.main()
+
+    csv_path = out / "danish_movies.csv"
+    rows = list(csv.DictReader(csv_path.open(encoding="utf-8")))
+    if len(rows) != 1:
+        raise AssertionError(f"expected one row in {csv_path}, got {len(rows)}")
+    return rows[0]
