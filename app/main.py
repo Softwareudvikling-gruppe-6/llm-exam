@@ -38,6 +38,11 @@ index = None
 loading = threading.Lock()
 
 
+def _llm_stream(prompt: str):
+    extra = {"seed": _llm_seed} if _llm_seed is not None else {}
+    yield from llm.stream(prompt, **extra)
+
+
 class Question(BaseModel):
     question: str
     notes: bool = True
@@ -101,8 +106,7 @@ def search(question, database):
     if director_item is None:
         return hits
     hits = [item for item in hits if item["text"] != director_item["text"]]
-    if director_item["score"] >= 0.63 or not any(". directed by " in item["text"] for item in hits):
-        hits = [director_item, *hits]
+    hits = [director_item, *hits]
     return hits[:10]
 
 
@@ -113,7 +117,7 @@ def ask(body: Question):
         if not body.notes:
             yield json.dumps({"status": "Generating the answer."}) + "\n"
             yield json.dumps({"sources": []}) + "\n"
-            for chunk in llm.stream(body.question):
+            for chunk in _llm_stream(body.question):
                 text = chunk.content if isinstance(chunk.content, str) else ""
                 if text:
                     yield json.dumps({"delta": text}) + "\n"
@@ -139,7 +143,7 @@ def ask(body: Question):
             "Target: A person trying to understand Danish films.\n\n"
             f"Notes:\n{notes}\n\nQuestion: {body.question}"
         )
-        for chunk in llm.stream(prompt):
+        for chunk in _llm_stream(prompt):
             text = chunk.content if isinstance(chunk.content, str) else ""
             if text:
                 yield json.dumps({"delta": text}) + "\n"
