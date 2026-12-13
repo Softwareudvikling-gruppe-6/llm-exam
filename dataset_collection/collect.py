@@ -2,11 +2,9 @@
 """
 Repeatable collection of the Danish film dataset for the LLM exam project.
 
-    python collect.py                 # run every stage, reusing cached downloads for today's date
-    python collect.py --date 2026-12-04   # rebuild from the raw files saved on that date (no network if complete)
-    python collect.py --refresh       # ignore the cache for the chosen date and download again
+    python collect.py                 # run every stage
 
-Stages (all downloads are saved under raw/<date>/ and reused on the next run):
+Stages:
 
   1. Index      Wikidata SPARQL: every item that is a film (instance of film Q11424 or of a
                 subclass of it) and has Denmark (Q35) among its countries of origin (P495).
@@ -17,8 +15,7 @@ Stages (all downloads are saved under raw/<date>/ and reused on the next run):
   3. Plot       Danish Wikipedia (MediaWiki API, prop=extracts&exintro&explaintext, 20 titles per
                 request). The plot is the article's introduction. Full-article extracts cannot be
                 batched (the API returns only one extract per request unless exintro is set), and
-                were rate-limited; if a cached full extract is present and has a "Handling" section,
-                that section is used instead.
+                were rate-limited.
   4. IMDb       IMDb's official non-commercial dataset files (datasets.imdbws.com), joined on the
                 IMDb ID stored in Wikidata (P345): rating and votes (title.ratings), title type and
                 runtime (title.basics), billed cast with character names (title.principals +
@@ -59,7 +56,7 @@ import gzip
 import json
 import os
 import re
-import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -168,23 +165,6 @@ def api_get(url, params):
     return data
 
 
-def cached_json(path: Path, fetch):
-    """Return the cached download at path (stored gzip-compressed as path + '.gz'), or fetch and save it."""
-    gz = path.with_name(path.name + ".gz")
-    if gz.exists():
-        with gzip.open(gz, "rt", encoding="utf-8") as fh:
-            return json.load(fh)
-    if path.exists():  # uncompressed cache from an earlier version of this script
-        return json.loads(path.read_text(encoding="utf-8"))
-    data = fetch()
-    gz.parent.mkdir(parents=True, exist_ok=True)
-    tmp = gz.with_name(gz.name + ".tmp")
-    with gzip.open(tmp, "wt", encoding="utf-8") as fh:
-        json.dump(data, fh, ensure_ascii=False)
-    tmp.replace(gz)
-    return data
-
-
 def chunks(seq, n):
     for i in range(0, len(seq), n):
         yield seq[i:i + n]
@@ -254,51 +234,39 @@ def runtime_minutes(entity):
 
 
 # ---------------------------------------------------------------- stage 1: index
-def stage_index(raw: Path):
+def stage_index():
     log("Stage 1: Wikidata index query")
-    def fetch():
-        r = get(WDQS, params={"query": INDEX_QUERY, "format": "json"})
-        return r.json()
-    res = cached_json(raw / "wikidata" / "index_query_result.json", fetch)
+    res = get(WDQS, params={"query": INDEX_QUERY, "format": "json"}).json()
     qids = sorted({b["film"]["value"].rsplit("/", 1)[-1] for b in res["results"]["bindings"]},
                   key=lambda q: int(q[1:]))
     log(f"  {len(qids)} candidate items (film or subclass, country of origin includes Denmark)")
     return qids
 
 
-def fetch_entities(raw: Path, ids, subdir, props, langs):
-    """wbgetentities in batches of 50, one cached file per batch."""
+def fetch_entities(ids, subdir, props, langs):
+    """wbgetentities in batches of 50."""
     out = {}
     ids = list(dict.fromkeys(ids))
     batches = list(chunks(ids, 50))
     for i, batch in enumerate(batches):
-        # batch file name is a stable hash of its ids so reruns reuse it
-        key = f"{batch[0]}_{batch[-1]}_{len(batch)}"
-        path = raw / "wikidata" / subdir / f"{key}.json"
-        def fetch(batch=batch):
-            time.sleep(0.2)
-            data = api_get(WD_API, {"action": "wbgetentities", "ids": "|".join(batch), "format": "json",
-                                    "props": props, "languages": "|".join(langs)})
-            # no maxlag here: Wikidata folds query-service lag (often minutes) into maxlag, which would
-            # stall a read-only run; requests are instead sent one at a time with a pause between them.
-            if "error" in data:
-                raise RuntimeError(data["error"])
-            return data["entities"]
-        ents = cached_json(path, fetch)
-        out.update(ents)
+        time.sleep(0.2)
+        data = api_get(WD_API, {"action": "wbgetentities", "ids": "|".join(batch), "format": "json",
+                                "props": props, "languages": "|".join(langs)})
+        # no maxlag here: Wikidata folds query-service lag (often minutes) into maxlag, which would
+        # stall a read-only run; requests are instead sent one at a time with a pause between them.
+        if "error" in data:
+            raise RuntimeError(data["error"])
+        out.update(data["entities"])
         if (i + 1) % 50 == 0 or i + 1 == len(batches):
             log(f"  {subdir}: {i + 1}/{len(batches)} batches")
     return out
 
 
 # ---------------------------------------------------------------- stage 4 (part): IMDb files
-def download_imdb(raw: Path):
-    d = raw / "imdb"
-    d.mkdir(parents=True, exist_ok=True)
+def download_imdb(directory: Path):
+    directory.mkdir(parents=True, exist_ok=True)
     for f in IMDB_FILES:
-        p = d / f
-        if p.exists():
-            continue
+        p = directory / f
         log(f"  downloading {f}")
         r = get(IMDB_BASE + f, stream=True)
         tmp = p.with_suffix(".part")
@@ -306,7 +274,7 @@ def download_imdb(raw: Path):
             for block in r.iter_content(1 << 20):
                 fh.write(block)
         tmp.replace(p)
-    return d
+    return directory
 
 
 def read_tsv_gz(path):
@@ -316,44 +284,36 @@ def read_tsv_gz(path):
             yield dict(zip(header, line.rstrip("\n").split("\t")))
 
 
-def imdb_subset(raw: Path, tconsts):
-    """Filter the big IMDb files to our titles once; cache the result as JSON."""
-    path = raw / "derived" / "imdb_subset.json"
+def imdb_subset(tconsts):
+    """Filter the big IMDb files to our titles once."""
     want = set(tconsts)
-    if path.exists():
-        data = json.loads(path.read_text(encoding="utf-8"))
-        if set(data["requested"]) >= want:
-            return data
-    d = download_imdb(raw)
-    log("  filtering IMDb title.ratings / title.basics")
-    ratings, basics = {}, {}
-    for row in read_tsv_gz(d / "title.ratings.tsv.gz"):
-        if row["tconst"] in want:
-            ratings[row["tconst"]] = {"rating": row["averageRating"], "votes": row["numVotes"]}
-    for row in read_tsv_gz(d / "title.basics.tsv.gz"):
-        if row["tconst"] in want:
-            basics[row["tconst"]] = {"titleType": row["titleType"], "primaryTitle": row["primaryTitle"],
-                                     "originalTitle": row["originalTitle"], "startYear": row["startYear"],
-                                     "runtimeMinutes": row["runtimeMinutes"], "genres": row["genres"]}
-    log("  filtering IMDb title.principals (large file, a few minutes)")
-    principals = {}
-    nconsts = set()
-    for row in read_tsv_gz(d / "title.principals.tsv.gz"):
-        if row["tconst"] in want and row["category"] in ("actor", "actress", "self", "director", "writer"):
-            principals.setdefault(row["tconst"], []).append(
-                {"ordering": int(row["ordering"]), "nconst": row["nconst"], "category": row["category"],
-                 "characters": row["characters"]})
-            nconsts.add(row["nconst"])
-    log("  filtering IMDb name.basics")
-    names = {}
-    for row in read_tsv_gz(d / "name.basics.tsv.gz"):
-        if row["nconst"] in nconsts:
-            names[row["nconst"]] = row["primaryName"]
-    data = {"requested": sorted(want), "ratings": ratings, "basics": basics,
-            "principals": principals, "names": names}
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-    return data
+    with tempfile.TemporaryDirectory() as tmpdir:
+        d = download_imdb(Path(tmpdir))
+        log("  filtering IMDb title.ratings / title.basics")
+        ratings, basics = {}, {}
+        for row in read_tsv_gz(d / "title.ratings.tsv.gz"):
+            if row["tconst"] in want:
+                ratings[row["tconst"]] = {"rating": row["averageRating"], "votes": row["numVotes"]}
+        for row in read_tsv_gz(d / "title.basics.tsv.gz"):
+            if row["tconst"] in want:
+                basics[row["tconst"]] = {"titleType": row["titleType"], "primaryTitle": row["primaryTitle"],
+                                         "originalTitle": row["originalTitle"], "startYear": row["startYear"],
+                                         "runtimeMinutes": row["runtimeMinutes"], "genres": row["genres"]}
+        log("  filtering IMDb title.principals (large file, a few minutes)")
+        principals = {}
+        nconsts = set()
+        for row in read_tsv_gz(d / "title.principals.tsv.gz"):
+            if row["tconst"] in want and row["category"] in ("actor", "actress", "self", "director", "writer"):
+                principals.setdefault(row["tconst"], []).append(
+                    {"ordering": int(row["ordering"]), "nconst": row["nconst"], "category": row["category"],
+                     "characters": row["characters"]})
+                nconsts.add(row["nconst"])
+        log("  filtering IMDb name.basics")
+        names = {}
+        for row in read_tsv_gz(d / "name.basics.tsv.gz"):
+            if row["nconst"] in nconsts:
+                names[row["nconst"]] = row["primaryName"]
+    return {"ratings": ratings, "basics": basics, "principals": principals, "names": names}
 
 
 # ---------------------------------------------------------------- stage 3: Danish Wikipedia
@@ -362,14 +322,8 @@ _wiki_gap = 1.2
 _wiki_last = 0.0
 
 
-def fetch_dawiki(raw: Path, titles):
-    """Plain-text article introductions, 20 titles per request (exintro is required to batch).
-
-    Cached full-article extracts from an earlier run are reused as-is: if they contain a
-    Handling section, plot_from_extract will use it. New downloads request only the intro,
-    because the extracts API returns at most one full article per request and that pattern
-    was rate-limited (HTTP 429) on this network.
-    """
+def fetch_dawiki(titles):
+    """Plain-text article introductions, 20 titles per request (exintro is required to batch)."""
     global _wiki_gap, _wiki_last
     out = {}
     titles = sorted(set(titles))
@@ -383,8 +337,6 @@ def fetch_dawiki(raw: Path, titles):
         _wiki_last = time.time()
 
     for i, batch in enumerate(batches):
-        path = raw / "dawiki" / f"batch_{i:05d}_{len(batch)}.json"
-
         def fetch(batch=batch):
             global _wiki_gap, _wiki_last
             polite_pause()
@@ -410,13 +362,9 @@ def fetch_dawiki(raw: Path, titles):
                     result["pages"][p["title"]] = p.get("extract") or ""
                 result["normalized"] += more.get("query", {}).get("normalized", [])
                 result["redirects"] += more.get("query", {}).get("redirects", [])
-            return {"titles": batch, **result}
+            return result
 
-        data = cached_json(path, fetch)
-        if data.get("titles") != batch:  # cache from a different title list: refetch
-            for stale in (path, path.with_name(path.name + ".gz")):
-                stale.unlink(missing_ok=True)
-            data = cached_json(path, fetch)
+        data = fetch()
         mapping = {t: t for t in batch}
         for n in data["normalized"]:
             for k, v in mapping.items():
@@ -591,19 +539,18 @@ def movie_row(e, c, imdb, label_ents, extracts):
     }
 
 
-def collect_films(qids, raw):
-    """Download these Wikidata film ids into raw and return (candidates, rows).
+def collect_films(qids):
+    """Download these Wikidata film ids and return (candidates, rows).
 
     main() calls this with the ids from the SPARQL index. A caller may pass a
-    shorter id list. Downloads are reused from raw via cached_json and the IMDb
-    file checks.
+    shorter id list.
     """
     log("  downloading candidate entities")
-    films = fetch_entities(raw, qids, "film_entities", "labels|claims|sitelinks", LABEL_LANGS)
+    films = fetch_entities(qids, "film_entities", "labels|claims|sitelinks", LABEL_LANGS)
     candidates = candidates_from_entities(qids, films)
     log("Stage 4a: IMDb dataset files")
     tconsts = [c["imdb_id"] for c in candidates if c.get("imdb_id")]
-    imdb = imdb_subset(raw, tconsts)
+    imdb = imdb_subset(tconsts)
     apply_index_rules(candidates, imdb)
     kept = [c for c in candidates if not c["excluded"]]
     kept.sort(key=lambda c: (c["year"] if c["year"] != "" else 9999, c["title"]))
@@ -623,10 +570,10 @@ def collect_films(qids, raw):
                     qv = snak_value(qs)
                     if qv:
                         need.append(qv["id"])
-    label_ents = fetch_entities(raw, sorted(set(need), key=lambda q: int(q[1:])), "label_entities", "labels",
+    label_ents = fetch_entities(sorted(set(need), key=lambda q: int(q[1:])), "label_entities", "labels",
                                 LABEL_LANGS)
     log("Stage 3: Danish Wikipedia plots")
-    extracts = fetch_dawiki(raw, [c["dawiki_title"] for c in kept if c["dawiki_title"]])
+    extracts = fetch_dawiki([c["dawiki_title"] for c in kept if c["dawiki_title"]])
     rows = [movie_row(films[c["qid"]], c, imdb, label_ents, extracts) for c in kept]
     return candidates, rows
 
@@ -644,22 +591,15 @@ def write_dataset(rows, path):
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--date", default=dt.date.today().isoformat(), help="retrieval date folder under raw/")
-    ap.add_argument("--refresh", action="store_true", help="delete raw/<date>/ first and download again")
     ap.add_argument("--out", default=str(ROOT / "data"))
     args = ap.parse_args()
     t0 = time.time()
-    raw = ROOT / "raw" / args.date
-    if args.refresh and raw.exists():
-        import shutil
-        shutil.rmtree(raw)
-    raw.mkdir(parents=True, exist_ok=True)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
     # 1. index, then the same download path for every indexed film
-    qids = stage_index(raw)
-    candidates, rows_full = collect_films(qids, raw)
+    qids = stage_index()
+    candidates, rows_full = collect_films(qids)
 
     cand_cols = ["qid", "title", "label_da", "original_title", "year", "first_date", "imdb_id", "dawiki_title",
                  "types", "countries", "wd_runtime", "imdb_runtime", "excluded"]
@@ -707,8 +647,6 @@ def main():
         "candidates": len(candidates), "films": n,
         "year_range": [min(years), max(years)] if years else None,
         "excluded_by_reason": excl, "missing_per_field": missing, "other_counts": extra,
-        "imdb_file_dates": {f: time.strftime("%Y-%m-%d", time.localtime((raw / "imdb" / f).stat().st_mtime))
-                            for f in IMDB_FILES if (raw / "imdb" / f).exists()},
         "run_seconds": round(time.time() - t0),
     }
     (out / "coverage_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -1,8 +1,7 @@
 import csv
-from datetime import date
 from pathlib import Path
 
-from dataset_collection.collect import APP_COLUMNS, ROOT, collect_films
+from dataset_collection.collect import APP_COLUMNS, collect_films
 
 # Answering and retrieval still read these three rows.
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
@@ -25,10 +24,8 @@ def film_row(title: str) -> dict:
 
 def collect_film(title: str) -> dict:
     """Collect one named film through collect.py's own download path."""
-    day = date.today()
-    raw = ROOT / "raw" / day.isoformat()
     qid = FILM_IDS[title]
-    candidates, rows = collect_films(list(FILM_IDS.values()), raw)
+    candidates, rows = collect_films(list(FILM_IDS.values()))
     row = next((item for item in rows if item["qid"] == qid), None)
     if row is None:
         reason = next((item["excluded"] for item in candidates if item["qid"] == qid), "")
