@@ -1,0 +1,14 @@
+FROM python:3.14-slim
+
+WORKDIR /app
+
+COPY requirements-auth-tests.lock.txt .
+
+RUN pip install --no-cache-dir --only-binary :all: \
+    --require-hashes -r requirements-auth-tests.lock.txt
+
+RUN python -m playwright install --with-deps chromium
+
+COPY tests ./tests
+
+ENTRYPOINT ["python", "-m", "pytest"]
