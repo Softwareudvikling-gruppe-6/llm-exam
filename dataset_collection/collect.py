@@ -595,51 +595,22 @@ def movie_row(e, c, imdb, label_ents, extracts):
     }
 
 
-# ---------------------------------------------------------------- main
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--date", default=dt.date.today().isoformat(), help="retrieval date folder under raw/")
-    ap.add_argument("--refresh", action="store_true", help="delete raw/<date>/ first and download again")
-    ap.add_argument("--out", default=str(ROOT / "data"))
-    args = ap.parse_args()
-    t0 = time.time()
-    raw = ROOT / "raw" / args.date
-    if args.refresh and raw.exists():
-        import shutil
-        shutil.rmtree(raw)
-    raw.mkdir(parents=True, exist_ok=True)
-    out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=True)
-    retrieval_date = dt.date.fromisoformat(args.date)
+def collect_films(qids, raw, retrieval_date):
+    """Download these Wikidata film ids into raw and return (candidates, rows).
 
-    # 1. index
-    qids = stage_index(raw)
+    main() calls this with the ids from the SPARQL index. A caller may pass a
+    shorter id list. Downloads are reused from raw via cached_json and the IMDb
+    file checks.
+    """
     log("  downloading candidate entities")
     films = fetch_entities(raw, qids, "film_entities", "labels|claims|sitelinks", LABEL_LANGS)
     candidates = candidates_from_entities(qids, films)
-
-    # IMDb subset is needed for the index rule (title type, runtime fallback)
     log("Stage 4a: IMDb dataset files")
     tconsts = [c["imdb_id"] for c in candidates if c.get("imdb_id")]
     imdb = imdb_subset(raw, tconsts)
     apply_index_rules(candidates, imdb, retrieval_date)
-
-    cand_cols = ["qid", "title", "label_da", "original_title", "year", "first_date", "imdb_id", "dawiki_title",
-                 "types", "countries", "wd_runtime", "imdb_runtime", "excluded"]
-    with open(out / "index_candidates.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, cand_cols, extrasaction="ignore")
-        w.writeheader()
-        w.writerows(candidates)
     kept = [c for c in candidates if not c["excluded"]]
     kept.sort(key=lambda c: (c["year"] if c["year"] != "" else 9999, c["title"]))
-    with open(out / "index.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, ["qid", "title", "original_title", "year", "imdb_id", "dawiki_title"],
-                           extrasaction="ignore")
-        w.writeheader()
-        w.writerows(kept)
-    log(f"  index: {len(kept)} films kept of {len(candidates)} candidates")
-
-    # 2. details: labels for genres, directors, writers, and Wikidata cast (fallback only)
     log("Stage 2: Wikidata details (labels)")
     need = []
     for c in kept:
@@ -658,14 +629,48 @@ def main():
                         need.append(qv["id"])
     label_ents = fetch_entities(raw, sorted(set(need), key=lambda q: int(q[1:])), "label_entities", "labels",
                                 LABEL_LANGS)
-
-    # 3. plots
     log("Stage 3: Danish Wikipedia plots")
     extracts = fetch_dawiki(raw, [c["dawiki_title"] for c in kept if c["dawiki_title"]])
+    rows = [movie_row(films[c["qid"]], c, imdb, label_ents, extracts) for c in kept]
+    return candidates, rows
 
-    # assemble
+
+# ---------------------------------------------------------------- main
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--date", default=dt.date.today().isoformat(), help="retrieval date folder under raw/")
+    ap.add_argument("--refresh", action="store_true", help="delete raw/<date>/ first and download again")
+    ap.add_argument("--out", default=str(ROOT / "data"))
+    args = ap.parse_args()
+    t0 = time.time()
+    raw = ROOT / "raw" / args.date
+    if args.refresh and raw.exists():
+        import shutil
+        shutil.rmtree(raw)
+    raw.mkdir(parents=True, exist_ok=True)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    retrieval_date = dt.date.fromisoformat(args.date)
+
+    # 1. index, then the same download path for every indexed film
+    qids = stage_index(raw)
+    candidates, rows_full = collect_films(qids, raw, retrieval_date)
+
+    cand_cols = ["qid", "title", "label_da", "original_title", "year", "first_date", "imdb_id", "dawiki_title",
+                 "types", "countries", "wd_runtime", "imdb_runtime", "excluded"]
+    with open(out / "index_candidates.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, cand_cols, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(candidates)
+    kept = [c for c in candidates if not c["excluded"]]
+    kept.sort(key=lambda c: (c["year"] if c["year"] != "" else 9999, c["title"]))
+    with open(out / "index.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, ["qid", "title", "original_title", "year", "imdb_id", "dawiki_title"],
+                           extrasaction="ignore")
+        w.writeheader()
+        w.writerows(kept)
+    log(f"  index: {len(kept)} films kept of {len(candidates)} candidates")
     log("Assembling danish_movies.csv")
-    rows_full = [movie_row(films[c["qid"]], c, imdb, label_ents, extracts) for c in kept]
 
     with open(out / "danish_movies.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, APP_COLUMNS, extrasaction="ignore")
