@@ -2,7 +2,7 @@ import csv
 from datetime import date
 from pathlib import Path
 
-from dataset_collection.collect import APP_COLUMNS, ROOT, collect_films, stage_index
+from dataset_collection.collect import APP_COLUMNS, ROOT, collect_films
 
 # Answering and retrieval still read these three rows.
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
@@ -28,8 +28,6 @@ def collect_film(title: str) -> dict:
     day = date.today()
     raw = ROOT / "raw" / day.isoformat()
     qid = FILM_IDS[title]
-    if qid not in stage_index(raw):
-        raise AssertionError(f"{qid} is not in the Wikidata index")
     candidates, rows = collect_films(list(FILM_IDS.values()), raw, day)
     row = next((item for item in rows if item["qid"] == qid), None)
     if row is None:
