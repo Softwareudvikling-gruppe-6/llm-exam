@@ -42,8 +42,13 @@ def api_client(tmp_path, monkeypatch, bdd_context):
     monkeypatch.setattr(main, "films_csv", films)
     main.db = main.open_db(os.environ["CHUNKS_DB"])
     main.index = None
-    with TestClient(main.app) as client:
-        yield client, main, films
+    auth_store = main.AuthStore(os.environ["CHUNKS_DB"])
+    monkeypatch.setattr(main.app.state, "auth_store", auth_store)
+    try:
+        with TestClient(main.app) as client:
+            yield client, main, films
+    finally:
+        auth_store.close()
 
 
 def pytest_collection_modifyitems(items):

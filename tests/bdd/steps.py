@@ -41,13 +41,19 @@ def guest_user(bdd_context):
 
 
 @given(parsers.parse('a guest user with the account "{username}"'))
-def guest_with_account(username, bdd_context):
+def guest_with_account(username, api_client, bdd_context):
+    client, _, _ = api_client
+    assert client.post("/signup", json={"username": username, "password": "FilmFanPassword1"}).status_code == 201
     bdd_context["role"] = "guest"
     bdd_context["username"] = username
 
 
 @given("a logged-in user")
-def logged_in_user(bdd_context):
+def logged_in_user(api_client, bdd_context):
+    client, _, _ = api_client
+    credentials = {"username": "filmfan", "password": "FilmFanPassword1"}
+    assert client.post("/signup", json=credentials).status_code == 201
+    assert client.post("/login", json=credentials).status_code == 200
     bdd_context["role"] = "user"
 
 
@@ -125,21 +131,67 @@ def user_asks_characters(length, api_client, bdd_context):
     ask(api_client, bdd_context, "x" * length)
 
 
-@when(parsers.re(r"the guest signs up with a (username|password) of (?P<length>\d+) characters"))
+@when(parsers.re(r"the guest signs up with a (?P<field>username|password) of (?P<length>\d+) characters"))
+def signup_length(field, length, api_client, bdd_context):
+    credentials = {"username": "filmfan", "password": "FilmFanPassword1"}
+    credentials[field] = "a" * int(length)
+    bdd_context["auth_response"] = api_client[0].post("/signup", json=credentials)
+
+
 @when(parsers.parse('the guest signs up with the username "{username}"'))
+def signup_username(username, api_client, bdd_context):
+    bdd_context["auth_response"] = api_client[0].post("/signup", json={"username": username, "password": "FilmFanPassword1"})
+
+
 @when(parsers.parse('the guest logs in as "{username}" with a wrong password'))
+def login_wrong_password(username, api_client, bdd_context):
+    bdd_context["auth_response"] = api_client[0].post("/login", json={"username": username, "password": "WrongPassword123"})
+
+
 @when("the guest opens the question page")
+def guest_opens_question_page(api_client, bdd_context):
+    bdd_context["auth_response"] = api_client[0].get("/", follow_redirects=True)
+
+
+@then("an account is created")
+def account_created(api_client, bdd_context):
+    assert bdd_context["auth_response"].status_code == 201
+    assert api_client[1].app.state.auth_store.database.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 1
+
+
+@then(parsers.parse('the message "{message}" is shown'))
+def message_shown(message, bdd_context):
+    if "auth_response" not in bdd_context:
+        not_built()
+    assert bdd_context["auth_response"].json()["detail"] == message
+
+
+@then("no account is created")
+def no_account_created(api_client):
+    assert api_client[1].app.state.auth_store.database.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0
+
+
+@then("the guest stays on the login page")
+def guest_stays_on_login_page(api_client, bdd_context):
+    assert bdd_context["auth_response"].status_code == 401
+    assert api_client[0].get("/", follow_redirects=True).url.path == "/login"
+
+
+@then("the guest is sent to the login page")
+def guest_sent_to_login_page(bdd_context):
+    assert bdd_context["auth_response"].url.path == "/login"
+
+
+@then("no question field is shown")
+def no_question_field_shown(bdd_context):
+    assert 'id="question"' not in bdd_context["auth_response"].text
+
+
 @when("all 500 guests log in at the same time")
 def auth_or_perf_when_step(**_):
     not_built()
 
 
-@then("an account is created")
-@then(parsers.parse('the message "{message}" is shown'))
-@then("no account is created")
-@then("the guest stays on the login page")
-@then("the guest is sent to the login page")
-@then("no question field is shown")
 @then("the question is sent")
 @then("an answer starts to appear")
 @then("no question is sent")
