@@ -34,7 +34,7 @@ data/index_candidates.csv):
     (e.g. short, tvMovie, tvSeries, tvEpisode, tvSpecial).
   - Excluded if the runtime is known and below 40 minutes (Wikidata runtime, else IMDb runtime).
     40 minutes is the usual feature-film length limit (e.g. the Academy's and BFI's definitions).
-  Films with no known runtime or no publication date are kept (and counted in the coverage report).
+  Films with no known runtime are kept (and counted in the coverage report).
 
 Field sources in danish_movies.csv (same columns as the app's original file):
   title     Wikidata Danish label (fallback: original title P1476, then 'mul', then English label)
@@ -704,7 +704,7 @@ def main():
     }
     years = [r["year"] for r in rows_full if r["year"] != ""]
     report = {
-        "retrieval_date": args.date, "candidates": len(candidates), "films": n,
+        "candidates": len(candidates), "films": n,
         "year_range": [min(years), max(years)] if years else None,
         "excluded_by_reason": excl, "missing_per_field": missing, "other_counts": extra,
         "imdb_file_dates": {f: time.strftime("%Y-%m-%d", time.localtime((raw / "imdb" / f).stat().st_mtime))
@@ -712,7 +712,7 @@ def main():
         "run_seconds": round(time.time() - t0),
     }
     (out / "coverage_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    lines = [f"# Coverage report ({args.date})", "",
+    lines = ["# Coverage report", "",
              f"Candidates from the Wikidata index query: {len(candidates)}  ",
              f"Films kept by the index rule: {n} (years {report['year_range'][0]}–{report['year_range'][1]})", "",
              "## Excluded candidates", "", "| Reason | Count |", "|---|---|"]
