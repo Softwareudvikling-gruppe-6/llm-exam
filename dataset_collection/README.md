@@ -10,15 +10,11 @@ by hand: if no source has a value, the field stays empty.
 ```bash
 pip install -r requirements.txt
 export COLLECT_CONTACT="your e-mail"   # goes into the User-Agent, as Wikimedia asks
-python collect.py                      # today's date: downloads into raw/<today>/, reuses what is there
-python collect.py --date 2026-12-04    # rebuild exactly from the files saved on that date (no new downloads)
-python collect.py --refresh            # delete raw/<today>/ and download everything again
+python collect.py
 ```
 
-Every download is saved under `raw/<retrieval date>/` and reused on the next run, so a run that
-stops halfway can simply be started again, and a given date folder always rebuilds the same CSV.
 A first run takes roughly half an hour to an hour, mostly because Wikidata throttles the entity
-downloads (the script waits as long as the server asks). A rerun from cache takes a few minutes.
+downloads (the script waits as long as the server asks).
 
 ## Stages
 
@@ -56,8 +52,7 @@ downloads (the script waits as long as the server asks). A rerun from cache take
    20 articles per request, at least 1.2 seconds between requests, honouring `Retry-After` on
    HTTP 429. The plot is the article's introduction. (The API only returns several extracts in
    one response when `exintro` is set; fetching whole articles one by one was rate-limited.)
-   If a cached full-article extract is present and has a *Handling* section, that section is
-   used instead. Remaining markup is stripped. In `danish_movies.csv` the plot is cut at the end
+   Remaining markup is stripped. In `danish_movies.csv` the plot is cut at the end
    of a sentence to at most 600 characters; the uncut text is in `danish_movies_full.csv`.
 4. **IMDb (official dataset files).** `title.ratings`, `title.basics`, `title.principals` and
    `name.basics` from https://datasets.imdbws.com/, joined on the IMDb ID stored in Wikidata
@@ -90,8 +85,6 @@ character roles (about 4% of cast statements on Danish films have one).
 - `data/danish_movies_full.csv`: the same rows plus IDs, sources and the uncut plot
 - `data/index.csv`, `data/index_candidates.csv`: the film index and every excluded candidate
 - `data/coverage_report.md` / `.json`: film count, exclusions per reason, missing values per field
-- `raw/<date>/`: the downloads (Wikidata query result and entities, Wikipedia extracts, IMDb files),
-  gzip-compressed
 
 ## Licences
 
