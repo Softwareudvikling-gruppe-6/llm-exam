@@ -3,3 +3,7 @@ chunks.sqlite
 store/
 __pycache__/
 dataset_collection/raw/
+.env
+.venv/
+perf/results/
+*_ttft.csv

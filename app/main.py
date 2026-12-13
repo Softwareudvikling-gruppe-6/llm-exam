@@ -20,12 +20,26 @@ ROOT = Path(__file__).resolve().parents[1]
 films_csv = Path(environ.get("FILMS_CSV", ROOT / "data" / "danish_movies.csv"))
 app = FastAPI()
 _llm_seed = int(environ["LLM_SEED"]) if environ.get("LLM_SEED") else None
+
+
+def optional_number(name, kind):
+    """Read a number from an environment variable, or None if it is not set."""
+    value = environ.get(name, "").strip()
+    return kind(value) if value else None
+
+
+# Local llama.cpp by default. docker-compose.openrouter.yml sets LLM_MODEL and LLM_API_KEY to use OpenRouter instead.
+llm_model = environ.get("LLM_MODEL") or "local"
+llm_temperature = optional_number("LLM_TEMPERATURE", float)
 llm = ChatOpenAI(
-    model="local",
-    api_key="local",
+    model=llm_model,
+    api_key=environ.get("LLM_API_KEY") or "local",
     base_url=environ["LLAMA_BASE_URL"],
-    temperature=0.7,
+    temperature=0.7 if llm_temperature is None else llm_temperature,
     seed=_llm_seed,
+    max_tokens=optional_number("LLM_MAX_TOKENS", int),
+    # Turn off thinking on OpenRouter. The local server already has it off.
+    extra_body=None if llm_model == "local" else {"reasoning": {"effort": "none"}},
 )
 embeddings = OpenAIEmbeddings(
     model="local",
