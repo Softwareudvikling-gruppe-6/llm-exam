@@ -591,10 +591,9 @@ def write_dataset(rows, path):
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", default=str(ROOT / "data"))
-    args = ap.parse_args()
+    ap.parse_args()
     t0 = time.time()
-    out = Path(args.out)
+    out = ROOT / "data"
     out.mkdir(parents=True, exist_ok=True)
 
     # 1. index, then the same download path for every indexed film
