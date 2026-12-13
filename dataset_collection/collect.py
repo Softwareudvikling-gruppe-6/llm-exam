@@ -635,15 +635,12 @@ def collect_films(qids, raw, retrieval_date):
     return candidates, rows
 
 
-def write_dataset(rows, directory):
-    """Write danish_movies.csv inside directory. The file name is fixed."""
-    root = Path(directory).resolve()
-    path = (root / "danish_movies.csv").resolve()
-    if not path.is_relative_to(root):
-        raise ValueError("dataset path escapes the output directory")
-    root.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, APP_COLUMNS, extrasaction="ignore")
+def write_dataset(rows, path):
+    """Write the app dataset (danish_movies.csv columns) at path."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, APP_COLUMNS, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -684,7 +681,7 @@ def main():
         w.writerows(kept)
     log(f"  index: {len(kept)} films kept of {len(candidates)} candidates")
     log("Assembling danish_movies.csv")
-    write_dataset(rows_full, out)
+    write_dataset(rows_full, out / "danish_movies.csv")
     with open(out / "danish_movies_full.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, list(rows_full[0].keys()))
         w.writeheader()
