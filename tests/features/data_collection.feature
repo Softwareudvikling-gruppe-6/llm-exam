@@ -1,7 +1,7 @@
 Feature: Collecting and preparing film data
 
   Scenario Outline: Collecting a film stores its facts
-    Given the dataset does not contain "<film>"
+    Given an empty dataset
     When the film "<film>" is collected
     Then the dataset contains "<film>" from <year>, directed by "<director>"
     And its runtime is <runtime> minutes
@@ -15,7 +15,7 @@ Feature: Collecting and preparing film data
 
   @todo
   Scenario Outline: A collected film has a usable plot
-    Given the dataset does not contain "<film>"
+    Given an empty dataset
     When the film "<film>" is collected
     Then its plot is not empty
     And its plot mentions "<keyword>"

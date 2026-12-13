@@ -5,14 +5,13 @@ import pytest
 from pytest_bdd import given, parsers, then, when
 
 from app.main import film_chunks
-from dataset_collection.collect import APP_COLUMNS
+from dataset_collection.collect import APP_COLUMNS, write_dataset
 from tests.bdd.fixture_collect import KNOWN_FILMS, collect_film, film_row
 from tests.bdd.helpers import (
     answer_contains,
     answer_names,
     csv_row,
     read_ask_response,
-    read_csv,
 )
 
 
@@ -61,6 +60,15 @@ def guest_with_account(username, bdd_context):
 @given("a logged-in user")
 def logged_in_user(bdd_context):
     bdd_context["role"] = "user"
+
+
+@given("an empty dataset")
+def empty_dataset(api_client, bdd_context):
+    _, main, films_path = api_client
+    films_path.write_text("", encoding="utf-8")
+    main.films_csv = films_path
+    main.index = None
+    bdd_context["csv_loaded"] = True
 
 
 @given(parsers.parse('the dataset does not contain "{title}"'))
@@ -118,11 +126,10 @@ def many_accounts(**_):
 
 @when(parsers.parse('the film "{film}" is collected'))
 def collect_film_step(film, api_client, bdd_context):
-    _, _, films_path = api_client
-    rows = read_csv(films_path)
-    rows.append(collect_film(film))
+    _, main, films_path = api_client
+    write_dataset([collect_film(film)], films_path)
+    main.index = None
     bdd_context["last_collected_title"] = film
-    set_dataset_rows(api_client, rows)
 
 
 @when("the app builds chunks")
