@@ -29,8 +29,13 @@
       <h2>{{ "Sign up" if mode == "signup" else "Login" }}</h2>
       <label for="username">Username</label>
       <input id="username" name="username" autocomplete="username" required {% if mode == "signup" %}minlength="3" maxlength="32" pattern="[A-Za-z0-9_]{3,32}"{% endif %}>
+      {% if mode == "signup" %}
+      <label for="signup-password">Password</label>
+      <input id="signup-password" name="password" type="password" autocomplete="new-password" required minlength="15">
+      {% else %}
       <label for="password">Password</label>
-      <input id="password" name="password" type="password" autocomplete="{{ 'new-password' if mode == 'signup' else 'current-password' }}" required {% if mode == "signup" %}minlength="15"{% endif %}>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      {% endif %}
       {% if mode == "signup" %}
       <p class="hint">Use 3-32 letters, digits or underscores for your username and 15-128 characters for your password.</p>
       {% endif %}

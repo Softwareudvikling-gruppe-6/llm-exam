@@ -137,8 +137,10 @@ def login_page(request: Request):
 @router.post("/signup", status_code=201, dependencies=[Depends(require_same_origin)])
 def signup(body: Credentials, request: Request):
     password = body.password.get_secret_value()
+    if not 3 <= len(body.username) <= 32:
+        raise HTTPException(status_code=400, detail="Username must contain 3-32 characters.")
     if not valid_username(body.username):
-        raise HTTPException(status_code=400, detail="Username must contain 3-32 letters, digits or underscores.")
+        raise HTTPException(status_code=400, detail="Username may only contain letters, digits and _.")
     if not valid_password(password):
         raise HTTPException(status_code=400, detail="Password must contain 15-128 characters.")
     if not get_auth_store(request).create_user(body.username, password):
