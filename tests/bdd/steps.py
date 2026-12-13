@@ -127,7 +127,7 @@ def many_accounts(**_):
 @when(parsers.parse('the film "{film}" is collected'))
 def collect_film_step(film, api_client, bdd_context):
     _, main, films_path = api_client
-    write_dataset([collect_film(film)], films_path)
+    write_dataset([collect_film(film)], films_path.parent)
     main.index = None
     bdd_context["last_collected_title"] = film
 

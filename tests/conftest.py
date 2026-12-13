@@ -7,8 +7,6 @@ import httpx2
 import pytest
 from starlette.testclient import TestClient
 
-pytest_plugins = ["tests.bdd.steps"]
-
 
 @pytest.fixture()
 def bdd_context(tmp_path):
@@ -26,7 +24,7 @@ def bdd_context(tmp_path):
 @pytest.fixture()
 def api_client(tmp_path, monkeypatch, bdd_context):
     monkeypatch.setenv("CHUNKS_DB", str(tmp_path / "chunks.sqlite"))
-    films = tmp_path / "films.csv"
+    films = tmp_path / "danish_movies.csv"
     monkeypatch.setenv("FILMS_CSV", str(films))
     from app import main
 
