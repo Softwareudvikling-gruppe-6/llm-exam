@@ -1,6 +1,3 @@
-import csv
-from pathlib import Path
-
 import pytest
 from pytest_bdd import given, parsers, then, when
 
@@ -15,17 +12,9 @@ from tests.bdd.helpers import (
 )
 
 
-def write_csv(path: Path, rows: list[dict]):
-    with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=APP_COLUMNS)
-        writer.writeheader()
-        for row in rows:
-            writer.writerow({column: row.get(column, "") for column in APP_COLUMNS})
-
-
 def set_dataset_rows(api_client, rows):
     _, main, films_path = api_client
-    write_csv(films_path, rows)
+    write_dataset(rows, films_path)
     main.index = None
 
 
