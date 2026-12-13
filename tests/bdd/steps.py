@@ -87,17 +87,6 @@ def many_facts_about(title, api_client):
     assert len(film_chunks(row)) > 10, title
 
 
-@given(parsers.parse('the facts about "{film}" contain "{text}"'))
-def facts_about_contain(film, text, api_client, bdd_context):
-    rows = []
-    for name in KNOWN_FILMS:
-        row = film_row(name)
-        if name == film:
-            row = {**row, "plot": text}
-        rows.append(row)
-    set_dataset_rows(api_client, rows)
-
-
 @given(parsers.parse('a film row for "{title}" from {year:d} with all fields filled in'))
 def film_row_filled(title, year, bdd_context):
     row = film_row(title)
