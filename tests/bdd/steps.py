@@ -103,9 +103,13 @@ def film_row_filled(title, year, bdd_context):
     bdd_context["film_row"] = row
 
 
-@given("500 guest users with accounts")
-def many_accounts(**_):
-    not_built()
+def run_with_locust(**_):
+    pytest.skip("The steps skip because the test takes ~12 min. The requirement is verified by our separate Locust load test (perf/shapes/load.py, LOAD_LEVEL=high)")
+
+
+@given(parsers.parse("{users:d} users using the app"))
+def load_users(**_):
+    run_with_locust()
 
 
 @when(parsers.parse('the film "{film}" is collected'))
@@ -187,17 +191,22 @@ def no_question_field_shown(bdd_context):
     assert 'id="question"' not in bdd_context["auth_response"].text
 
 
-@when("all 500 guests log in at the same time")
-def auth_or_perf_when_step(**_):
-    not_built()
+@when(parsers.parse("all {users:d} users ask questions at the same time for {minutes:d} minutes"))
+def load_when_step(**_):
+    run_with_locust()
+
+
+@then("fewer than 1% of the requests fail")
+@then(parsers.parse("at least 95% of the answers start to appear within {seconds:d} seconds"))
+@then(parsers.parse("at least 95% of the answers are complete within {seconds:d} seconds"))
+def load_then_step(**_):
+    run_with_locust()
 
 
 @then("the question is sent")
 @then("an answer starts to appear")
 @then("no question is sent")
-@then("every guest is logged in")
-@then("at least 95% of the logins complete within 1 second")
-def auth_or_perf_then_step(**_):
+def auth_then_step(**_):
     not_built()
 
 

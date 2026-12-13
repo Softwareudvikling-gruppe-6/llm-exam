@@ -1,9 +1,11 @@
 Feature: Security and performance
 
-  @todo
+  # NFR-02 Performance
+  # Business rule: 150 users can ask questions at the same time, and answers stay fast.
   @performance
-  Scenario: 500 users can log in at the same time
-    Given 500 guest users with accounts
-    When all 500 guests log in at the same time
-    Then every guest is logged in
-    And at least 95% of the logins complete within 1 second
+  Scenario: 150 users ask questions at the same time
+    Given 150 users using the app
+    When all 150 users ask questions at the same time for 10 minutes
+    Then fewer than 1% of the requests fail
+    And at least 95% of the answers start to appear within 5 seconds
+    And at least 95% of the answers are complete within 30 seconds
