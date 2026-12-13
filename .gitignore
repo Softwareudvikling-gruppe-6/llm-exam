@@ -1,3 +1,7 @@
 models/
 chunks.sqlite
 store/
+.idea/
+__pycache__/
+.venv/
+*.iml
