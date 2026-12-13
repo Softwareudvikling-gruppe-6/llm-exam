@@ -635,6 +635,16 @@ def collect_films(qids, raw, retrieval_date):
     return candidates, rows
 
 
+def write_dataset(rows, path):
+    """Write the app dataset (danish_movies.csv columns) at path."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, APP_COLUMNS, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -671,11 +681,7 @@ def main():
         w.writerows(kept)
     log(f"  index: {len(kept)} films kept of {len(candidates)} candidates")
     log("Assembling danish_movies.csv")
-
-    with open(out / "danish_movies.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, APP_COLUMNS, extrasaction="ignore")
-        w.writeheader()
-        w.writerows(rows_full)
+    write_dataset(rows_full, out / "danish_movies.csv")
     with open(out / "danish_movies_full.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, list(rows_full[0].keys()))
         w.writeheader()
