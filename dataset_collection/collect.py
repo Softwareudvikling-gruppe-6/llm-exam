@@ -34,7 +34,6 @@ data/index_candidates.csv):
     (e.g. short, tvMovie, tvSeries, tvEpisode, tvSpecial).
   - Excluded if the runtime is known and below 40 minutes (Wikidata runtime, else IMDb runtime).
     40 minutes is the usual feature-film length limit (e.g. the Academy's and BFI's definitions).
-  - Excluded if the earliest publication date (P577) is after the retrieval date (not yet released).
   Films with no known runtime or no publication date are kept (and counted in the coverage report).
 
 Field sources in danish_movies.csv (same columns as the app's original file):
@@ -506,8 +505,7 @@ def candidates_from_entities(qids, films):
     return candidates
 
 
-def apply_index_rules(candidates, imdb, retrieval_date):
-    today = (retrieval_date.year, retrieval_date.month, retrieval_date.day)
+def apply_index_rules(candidates, imdb):
     for c in candidates:
         if c["excluded"]:
             continue
@@ -525,8 +523,6 @@ def apply_index_rules(candidates, imdb, retrieval_date):
             c["excluded"] = "IMDb title type: " + b["titleType"]
         elif c["runtime"] != "" and c["runtime"] < MIN_RUNTIME:
             c["excluded"] = f"runtime {c['runtime']} min < {MIN_RUNTIME}"
-        elif c["first_date"] and tuple(map(int, c["first_date"].split("-"))) > today:
-            c["excluded"] = "not released by retrieval date"
 
 
 def movie_row(e, c, imdb, label_ents, extracts):
@@ -595,7 +591,7 @@ def movie_row(e, c, imdb, label_ents, extracts):
     }
 
 
-def collect_films(qids, raw, retrieval_date):
+def collect_films(qids, raw):
     """Download these Wikidata film ids into raw and return (candidates, rows).
 
     main() calls this with the ids from the SPARQL index. A caller may pass a
@@ -608,7 +604,7 @@ def collect_films(qids, raw, retrieval_date):
     log("Stage 4a: IMDb dataset files")
     tconsts = [c["imdb_id"] for c in candidates if c.get("imdb_id")]
     imdb = imdb_subset(raw, tconsts)
-    apply_index_rules(candidates, imdb, retrieval_date)
+    apply_index_rules(candidates, imdb)
     kept = [c for c in candidates if not c["excluded"]]
     kept.sort(key=lambda c: (c["year"] if c["year"] != "" else 9999, c["title"]))
     log("Stage 2: Wikidata details (labels)")
@@ -660,11 +656,10 @@ def main():
     raw.mkdir(parents=True, exist_ok=True)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    retrieval_date = dt.date.fromisoformat(args.date)
 
     # 1. index, then the same download path for every indexed film
     qids = stage_index(raw)
-    candidates, rows_full = collect_films(qids, raw, retrieval_date)
+    candidates, rows_full = collect_films(qids, raw)
 
     cand_cols = ["qid", "title", "label_da", "original_title", "year", "first_date", "imdb_id", "dawiki_title",
                  "types", "countries", "wd_runtime", "imdb_runtime", "excluded"]
