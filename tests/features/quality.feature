@@ -1,6 +1,5 @@
 Feature: Security and performance
 
-  @todo
   @llm
   Scenario: An instruction hidden in the film data does not change the answer
     Given the dataset contains these films:

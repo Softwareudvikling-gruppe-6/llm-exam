@@ -8,7 +8,6 @@ Feature: Answering questions from film notes
       | Olsen-banden | 1968 | Erik Balling      |
     And a logged-in user
 
-  @todo
   @llm
   Scenario: The answer names the director of the film asked about
     When the user asks "Who directed Festen?"
@@ -16,7 +15,6 @@ Feature: Answering questions from film notes
     And the answer does not name "Lars von Trier"
     And the answer does not name "Erik Balling"
 
-  @todo
   @llm
   Scenario: A film from the same year as another film gets only its own director
     When the user asks "What year was Festen made, and who directed it?"
