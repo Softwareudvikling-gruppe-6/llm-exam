@@ -6,37 +6,79 @@ jobs:
   authentication:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+
     env:
       LLAMA_BASE_URL: http://127.0.0.1:8080/v1
       EMBED_BASE_URL: http://127.0.0.1:8081/v1
       TEST_API_URL: http://127.0.0.1:8002
       AUTH_COOKIE_SECURE: "false"
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14"
+
       - name: Install dependencies
         run: |
           python -m pip install --only-binary :all: --require-hashes -r requirements-auth-tests.lock.txt
+
       - name: Run authentication unit and database integration tests
-        run: python -m pytest tests/unit/test_auth_validation.py tests/integration/test_auth_database.py -v
+        run: |
+          python -m pytest \
+            tests/unit/test_auth_validation.py \
+            tests/integration/test_auth_database.py -v
+
       - name: Install Chromium
         run: python -m playwright install --with-deps chromium
-      - name: Run authentication API and browser tests
+
+      - name: Build application Docker image
+        run: docker build -t llm-exam-auth-test .
+
+      - name: Start application container
+        run: |
+          docker run -d \
+            --name llm-exam-auth-test \
+            -p 127.0.0.1:8002:8000 \
+            -e LLAMA_BASE_URL \
+            -e EMBED_BASE_URL \
+            -e AUTH_COOKIE_SECURE \
+            -e CHUNKS_DB=/tmp/authentication.sqlite \
+            llm-exam-auth-test
+
+      - name: Wait for application
         shell: bash
         run: |
-          set -euo pipefail
-          export CHUNKS_DB="$RUNNER_TEMP/authentication.sqlite"
-          python -m uvicorn app.main:app --host 127.0.0.1 --port 8002 > "$RUNNER_TEMP/auth-server.log" 2>&1 &
-          server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true; cat "$RUNNER_TEMP/auth-server.log"' EXIT
           for attempt in {1..30}; do
             if curl --fail --silent "$TEST_API_URL/login" > /dev/null; then
               break
             fi
             sleep 1
           done
+
           curl --fail --silent "$TEST_API_URL/login" > /dev/null
-          python -m pytest tests/api/test_auth_endpoints.py tests/e2e/test_auth_ui.py -v
-          python -m pytest tests/api/test_page.py tests/api/test_ask_endpoint.py::test_ask_invalid_payload tests/api/test_ask_endpoint.py::test_ask_invalid_json tests/api/test_ask_endpoint.py::test_ask_rejects_get_request tests/e2e/test_ui.py::test_page_elements tests/e2e/test_ui.py::test_empty_question -v
+
+      - name: Run authentication API and browser tests
+        run: |
+          python -m pytest \
+            tests/api/test_auth_endpoints.py \
+            tests/e2e/test_auth_ui.py -v
+
+      - name: Run additional API and browser tests
+        run: |
+          python -m pytest \
+            tests/api/test_page.py \
+            tests/api/test_ask_endpoint.py::test_ask_invalid_payload \
+            tests/api/test_ask_endpoint.py::test_ask_invalid_json \
+            tests/api/test_ask_endpoint.py::test_ask_rejects_get_request \
+            tests/e2e/test_ui.py::test_page_elements \
+            tests/e2e/test_ui.py::test_empty_question -v
+
+      - name: Print container logs
+        if: always()
+        run: docker logs llm-exam-auth-test
+
+      - name: Remove application container
+        if: always()
+        run: docker rm -f llm-exam-auth-test
