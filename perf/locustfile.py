@@ -13,10 +13,15 @@ import random
 import time
 from pathlib import Path
 
+import requests
 from locust import HttpUser, between, events, task
 
 TIMEOUT_SECONDS = 60  # an answer still running after 60 s counts as failed
 NOT_COVERED = "The notes do not cover it."
+
+# One test user for the whole run. /ask and the Q&A page need a login (app/auth.py).
+TEST_USER = {"username": "locust_perf", "password": "locust-perf-password"}  # password: 15-128 characters
+session_cookie = {}
 
 with open(Path(__file__).with_name("questions.csv"), encoding="utf-8") as file:
     rows = list(csv.DictReader(file))
@@ -51,12 +56,32 @@ def check_uc03(sources, deltas, answers):  # uncovered question: fixed answer, n
         return "UC03: expected no delta"
 
 
+@events.test_start.add_listener
+def log_in(environment, **kwargs):
+    """Create the test user and log in once, before the users start.
+
+    Plain requests, not self.client, so signup and login are not in Locust's statistics or in phases.py.
+    Signup answers 409 if the user already exists; that is fine, we just log in.
+    """
+    requests.post(f"{environment.host}/signup", json=TEST_USER, timeout=TIMEOUT_SECONDS)
+    response = requests.post(f"{environment.host}/login", json=TEST_USER, timeout=TIMEOUT_SECONDS)
+    response.raise_for_status()
+    session_cookie["session"] = response.cookies["session"]
+
+
 class FilmUser(HttpUser):
     wait_time = between(5, 15)  # think time: the user reads the answer
 
+    def on_start(self):
+        self.client.cookies.update(session_cookie)  # every user shares the one login
+
     @task(1)  # P4
     def open_page(self):
-        self.client.get("/", name="P4 GET /", timeout=TIMEOUT_SECONDS)
+        # No redirect: without a login, / sends the user to /login, and that must count as a failure.
+        with self.client.get("/", name="P4 GET /", timeout=TIMEOUT_SECONDS, allow_redirects=False,
+                             catch_response=True) as response:
+            if response.status_code != 200:
+                response.failure(f"P4: expected 200, got {response.status_code}")
 
     @task(6)  # P1
     def ask_with_rag(self):

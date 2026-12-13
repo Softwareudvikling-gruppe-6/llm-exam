@@ -34,10 +34,17 @@ Udfyld `.env`. Filen kommer aldrig med i git.
 
 ```bash
 LLM_TEMP=0 docker compose -f docker-compose.openrouter.yml up --build -d
-curl -N localhost:8000/ask -H 'Content-Type: application/json' -d '{"question":"Who directed Gæsten (2026)?","notes":true}'
 ```
 
-Første start henter embedding-modellen. Første RAG-kald bygger indekset, så vent, til curl-svaret er færdigt. Send curl-kaldet igen før hver test.
+Testene bruger testbrugeren fra `perf/locustfile.py`. Opret den og send warm-up-spørgsmålet:
+
+```bash
+curl -s localhost:8000/signup -H 'Content-Type: application/json' -d '{"username":"locust_perf","password":"locust-perf-password"}'
+curl -s -c /tmp/perf-cookie.txt localhost:8000/login -H 'Content-Type: application/json' -d '{"username":"locust_perf","password":"locust-perf-password"}'
+curl -N -b /tmp/perf-cookie.txt localhost:8000/ask -H 'Content-Type: application/json' -d '{"question":"Who directed Gæsten (2026)?","notes":true}'
+```
+
+Første start henter embedding-modellen. Første RAG-kald bygger indekset, så vent, til curl-svaret er færdigt. Send `/ask`-kaldet igen før hver test. Signup giver en fejl, hvis brugeren allerede findes. Det er fint.
 
 ## 4. Hurtig prøve (1 minut, 2 brugere)
 
