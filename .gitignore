@@ -3,3 +3,6 @@ chunks.sqlite
 store/
 __pycache__/
 dataset_collection/raw/
+.idea/
+.venv/
+*.iml

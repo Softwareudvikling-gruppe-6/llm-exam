@@ -1,77 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ask</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ask</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-900">
-  <main class="mx-auto max-w-xl p-6">
+<main class="mx-auto max-w-xl p-6">
+    <header class="mb-4 flex items-center justify-between gap-3">
+        <p class="text-sm">Logged in as <strong>{{ username }}</strong></p>
+        <button id="logout" type="button" class="rounded bg-slate-900 px-3 py-2 text-white">Logout</button>
+    </header>
     <form class="flex flex-col gap-3 rounded-lg bg-white p-4 shadow">
-      <label class="text-sm font-medium" for="question">Question</label>
-      <input id="question" name="question" required class="rounded border border-slate-300 px-3 py-2">
-      <label class="flex items-center gap-2 text-sm" for="notes">
-        <input id="notes" name="notes" type="checkbox" checked class="rounded border-slate-300">
-        Use RAG
-      </label>
-      <button class="rounded bg-slate-900 px-3 py-2 text-white">Ask</button>
+        <label class="text-sm font-medium" for="question">Question</label>
+        <input id="question" name="question" required class="rounded border border-slate-300 px-3 py-2">
+        <label class="flex items-center gap-2 text-sm" for="notes">
+            <input id="notes" name="notes" type="checkbox" checked class="rounded border-slate-300">
+            Use RAG
+        </label>
+        <button class="rounded bg-slate-900 px-3 py-2 text-white">Ask</button>
     </form>
     <p id="status" class="mt-4 min-h-6 text-sm font-medium text-slate-600" aria-live="polite"></p>
     <p id="answer" class="mt-4 min-h-12 whitespace-pre-wrap rounded-lg bg-white p-4 shadow"></p>
     <ul id="sources" class="mt-4 list-disc space-y-2 rounded-lg bg-white p-4 pl-8 shadow"></ul>
-  </main>
-  <script>
+</main>
+<script>
     let pending = 0
-    document.forms[0].onsubmit = async (event) => {
-      event.preventDefault()
-      const ticket = ++pending
-      const status = document.getElementById("status")
-      status.textContent = "Asking."
-      const question = new FormData(event.target).get("question")
-      const response = await fetch("/ask", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({question, notes: event.target.notes.checked})
-      })
-      if (!response.ok) {
-        if (ticket !== pending) return
-        status.textContent = ""
-        document.getElementById("answer").textContent = await response.text()
-        return
-      }
-      const answer = document.getElementById("answer")
-      const sources = document.getElementById("sources")
-      const reader = response.body.getReader()
-      const decoder = new TextDecoder()
-      let buffer = ""
-      while (true) {
-        const {done, value} = await reader.read()
-        if (ticket !== pending) return
-        if (done) {
-          status.textContent = ""
-          return
+    window.addEventListener("pageshow", (event) => {
+        if (event.persisted) {
+            window.location.reload()
         }
-        buffer += decoder.decode(value, {stream: true})
-        let split
-        while ((split = buffer.indexOf("\n")) >= 0) {
-          const line = buffer.slice(0, split)
-          buffer = buffer.slice(split + 1)
-          const body = JSON.parse(line)
-          if (body.status) status.textContent = body.status
-          if (body.sources) {
-            answer.textContent = body.answer || ""
-            sources.replaceChildren()
-            for (const source of body.sources) {
-              const item = document.createElement("li")
-              item.textContent = source.score.toFixed(3) + " " + source.text
-              sources.append(item)
+    })
+    document.getElementById("logout").onclick = async () => {
+        const button = document.getElementById("logout")
+        button.disabled = true
+        try {
+            const response = await fetch("/logout", {method: "POST"})
+            if (!response.ok) {
+                document.getElementById("status").textContent = "Logout failed. Please try again."
+                return
             }
-          }
-          if (body.delta) answer.textContent += body.delta
+            ++pending
+            window.location.replace("/login")
+        } catch (error) {
+            document.getElementById("status").textContent = "Could not reach the server. Please try again."
+        } finally {
+            button.disabled = false
         }
-      }
     }
-  </script>
+    document.forms[0].onsubmit = async (event) => {
+        event.preventDefault()
+        const ticket = ++pending
+        const status = document.getElementById("status")
+        status.textContent = "Asking."
+        const question = new FormData(event.target).get("question")
+        const response = await fetch("/ask", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({question, notes: event.target.notes.checked})
+        })
+        if (!response.ok) {
+            if (ticket !== pending) return
+            if (response.status === 401) {
+                window.location.replace("/login")
+                return
+            }
+            status.textContent = ""
+            document.getElementById("answer").textContent = await response.text()
+            return
+        }
+        const answer = document.getElementById("answer")
+        const sources = document.getElementById("sources")
+        const reader = response.body.getReader()
+        const decoder = new TextDecoder()
+        let buffer = ""
+        while (true) {
+            const {done, value} = await reader.read()
+            if (ticket !== pending) return
+            if (done) {
+                status.textContent = ""
+                return
+            }
+            buffer += decoder.decode(value, {stream: true})
+            let split
+            while ((split = buffer.indexOf("\n")) >= 0) {
+                const line = buffer.slice(0, split)
+                buffer = buffer.slice(split + 1)
+                const body = JSON.parse(line)
+                if (body.status) status.textContent = body.status
+                if (body.sources) {
+                    answer.textContent = body.answer || ""
+                    sources.replaceChildren()
+                    for (const source of body.sources) {
+                        const item = document.createElement("li")
+                        item.textContent = source.score.toFixed(3) + " " + source.text
+                        sources.append(item)
+                    }
+                }
+                if (body.delta) answer.textContent += body.delta
+            }
+        }
+    }
+</script>
 </body>
 </html>
