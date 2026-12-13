@@ -28,7 +28,7 @@ def collect_film(title: str) -> dict:
     day = date.today()
     raw = ROOT / "raw" / day.isoformat()
     qid = FILM_IDS[title]
-    candidates, rows = collect_films(list(FILM_IDS.values()), raw, day)
+    candidates, rows = collect_films(list(FILM_IDS.values()), raw)
     row = next((item for item in rows if item["qid"] == qid), None)
     if row is None:
         reason = next((item["excluded"] for item in candidates if item["qid"] == qid), "")

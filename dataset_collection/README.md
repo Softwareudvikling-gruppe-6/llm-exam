@@ -43,7 +43,6 @@ downloads (the script waits as long as the server asks). A rerun from cache take
      `video` (so `short`, `tvMovie`, `tvSeries`, `tvEpisode` and the like are dropped).
    - **Length:** excluded if the runtime is known and under 40 minutes (the usual feature-film
      limit). Films with unknown runtime are kept.
-   - **Released:** excluded if the earliest publication date is after the retrieval date.
 
    `data/index_candidates.csv` lists every candidate with the reason it was excluded (blank =
    kept). `data/index.csv` is the kept index: QID, Danish title, original title, year, IMDb ID and
