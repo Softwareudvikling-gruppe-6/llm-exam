@@ -1,28 +1,42 @@
 import csv
 import json
+import re
 import threading
 from os import environ
 from pathlib import Path
 
-from fastapi import FastAPI, Request
-from fastapi.responses import StreamingResponse
+from fastapi import Depends, FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.responses import JSONResponse, RedirectResponse, StreamingResponse
 from fastapi.templating import Jinja2Templates
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from pydantic import BaseModel
 
+from app.auth import AuthStore, current_user, require_same_origin, require_user, router as auth_router
 from app.store import Index, open_db, replace_all_raw
 
 ROOT = Path(__file__).resolve().parents[1]
 films_csv = Path(environ.get("FILMS_CSV", ROOT / "data" / "danish_movies.csv"))
 app = FastAPI()
-llm = ChatOpenAI(model="local", api_key="local", base_url=environ["LLAMA_BASE_URL"])
+_llm_seed = int(environ["LLM_SEED"]) if environ.get("LLM_SEED") else None
+llm = ChatOpenAI(
+    model="local",
+    api_key="local",
+    base_url=environ["LLAMA_BASE_URL"],
+    temperature=0.7,
+    seed=_llm_seed,
+)
 embeddings = OpenAIEmbeddings(
     model="local",
     api_key="local",
     base_url=environ["EMBED_BASE_URL"],
     check_embedding_ctx_length=False,
 )
-db = open_db(environ.get("CHUNKS_DB", ROOT / "chunks.sqlite"))
+database_path = environ.get("CHUNKS_DB", ROOT / "chunks.sqlite")
+db = open_db(database_path)
+app.state.auth_store = AuthStore(database_path)
+app.include_router(auth_router)
 templates = Jinja2Templates(directory="templates")
 index = None
 loading = threading.Lock()
@@ -33,9 +47,19 @@ class Question(BaseModel):
     notes: bool = True
 
 
+@app.exception_handler(RequestValidationError)
+async def validation_error(request: Request, exception: RequestValidationError):
+    if request.url.path in ("/signup", "/login"):
+        return JSONResponse(status_code=422, content={"detail": "Invalid credentials request."})
+    return await request_validation_exception_handler(request, exception)
+
+
 @app.get("/")
 def page(request: Request):
-    return templates.TemplateResponse(request, "index.html")
+    username = current_user(request)
+    if username is None:
+        return RedirectResponse("/login", status_code=303, headers={"Cache-Control": "no-store"})
+    return templates.TemplateResponse(request, "index.html", {"username": username}, headers={"Cache-Control": "no-store"})
 
 
 def film_chunks(row):
@@ -75,11 +99,27 @@ def load_chunks(database, path):
     )
 
 
+def film_title(text):
+    head = text.split(".", 1)[0]
+    title, sep, _year = head.rpartition(" (")
+    return title if sep else ""
+
+
+def notes_for(question, hits):
+    """Notes whose own film is named in the question. A shorter title does not match inside a longer one."""
+    kept = []
+    for hit in hits:
+        title = film_title(hit["text"])
+        if title and re.search(rf"(?<!\w){re.escape(title)}(?!\w)", question, re.IGNORECASE):
+            kept.append(hit)
+    return kept
+
+
 def search(question, database):
     return index.nearest(embeddings.embed_query("search_query: " + question), min_score=0.63)
 
 
-@app.post("/ask")
+@app.post("/ask", dependencies=[Depends(require_same_origin), Depends(require_user)])
 def ask(body: Question):
     def events():
         global index
@@ -98,7 +138,7 @@ def ask(body: Question):
                     load_chunks(db, films_csv)
                     index = Index(db)
         yield json.dumps({"status": "Searching the notes."}) + "\n"
-        found = search(body.question, db)
+        found = notes_for(body.question, search(body.question, db))
         if not found:
             yield json.dumps({"answer": "The notes do not cover it.", "sources": found}) + "\n"
             return

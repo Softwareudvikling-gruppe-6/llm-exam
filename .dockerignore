@@ -1,4 +1,5 @@
 models/
 store/
+dataset_collection/raw/
 experiments_gemma/
 experiments_qwen3/
