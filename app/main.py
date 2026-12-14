@@ -130,7 +130,9 @@ def notes_for(question, hits):
 
 
 def states(question, text):
-    """Whether the note says the question word for word."""
+    """Whether the note says the question word for word. A year is the film's own year, not a year in its plot."""
+    if re.fullmatch(r"\d{4}", question):
+        return text.split(".", 1)[0].endswith(f"({question})")
     return re.search(rf"(?<!\w){re.escape(question)}(?!\w)", text, re.IGNORECASE) is not None
 
 
