@@ -200,8 +200,9 @@ def no_question_field_shown(bdd_context):
 @when(parsers.parse("all {users:d} users ask questions at the same time for {minutes:d} minutes"))
 def run_load_test(users, minutes, bdd_context, tmp_path):
     assert users == bdd_context["users"]
-    subprocess.run(["locust", "-f", "perf/locustfile.py", "--headless", "--host", app_url(),
-                    "-u", str(users), "-r", str(users), "-t", f"{minutes}m", "--csv", str(tmp_path / "load")])
+    # Failed requests are judged by the Then steps, so only a broken Locust run exits non-zero.
+    subprocess.run(["locust", "-f", "perf/locustfile.py", "--headless", "--host", app_url(), "--exit-code-on-error", "0",
+                    "-u", str(users), "-r", str(users), "-t", f"{minutes}m", "--csv", str(tmp_path / "load")], check=True)
     bdd_context["stats"] = {row["Name"]: row for row in read_csv(tmp_path / "load_stats.csv")}
     bdd_context["ttft_ms"] = [float(row["ttft_ms"]) for row in read_csv(tmp_path / "load_ttft.csv")]
 
