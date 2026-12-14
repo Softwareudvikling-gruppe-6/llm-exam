@@ -3,6 +3,8 @@ on:
   pull_request:
   push:
     branches: [master]
+  workflow_dispatch:
+
 jobs:
   ci:
     runs-on: ubuntu-latest
@@ -40,3 +42,215 @@ jobs:
       - uses: SonarSource/sonarqube-scan-action@fd88b7d7ccbaefd23d8f36f73b59db7a3d246602 # v6
         env:
           SONAR_HOST_URL: https://sonarcloud.io
+
+  unit-tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LLAMA_BASE_URL: http://127.0.0.1:8080/v1
+      EMBED_BASE_URL: http://127.0.0.1:8081/v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt hypothesis==6.173.3
+      - name: Run unit tests
+        run: python -m pytest tests/unit -v
+
+  database-integration-tests:
+    name: Database integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run database integration tests
+        run: python -m pytest tests/integration/test_database.py tests/test_store.py -v
+
+  http-tests:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: API tests
+            suite: api
+          - name: E2E tests
+            suite: e2e
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build application Docker image
+        run: docker build -t llm-exam-test .
+      - name: Build test Docker image
+        run: docker build -f Dockerfile.test -t llm-exam-test-runner .
+      - name: Create test network
+        run: docker network create test-network
+      - name: Start application container
+        run: |
+          docker run -d \
+            --name llm-exam-test \
+            --network test-network \
+            -p 127.0.0.1:8002:8000 \
+            -e LLAMA_BASE_URL=http://127.0.0.1:8080/v1 \
+            -e EMBED_BASE_URL=http://127.0.0.1:8081/v1 \
+            -e AUTH_COOKIE_SECURE=false \
+            -e CHUNKS_DB=/tmp/test_chunks.sqlite \
+            -e FILMS_CSV=/app/test-data/ten_films.csv \
+            -v "$PWD/tests/fixtures/ten_films.csv:/app/test-data/ten_films.csv:ro" \
+            llm-exam-test
+      - name: Wait for application
+        shell: bash
+        run: |
+          for attempt in {1..60}; do
+            if curl --fail --silent --max-time 5 \
+              http://127.0.0.1:8002/login > /dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Application did not become ready."
+          docker logs llm-exam-test
+          exit 1
+      - name: Run API tests
+        if: matrix.suite == 'api'
+        run: |
+          docker run --rm \
+            --network test-network \
+            -e TEST_API_URL=http://llm-exam-test:8000 \
+            llm-exam-test-runner \
+            tests/api/test_page.py \
+            tests/api/test_ask_endpoint.py::test_ask_invalid_payload \
+            tests/api/test_ask_endpoint.py::test_ask_invalid_json \
+            tests/api/test_ask_endpoint.py::test_ask_rejects_get_request \
+            --confcutdir=tests/api \
+            -v
+      - name: Run E2E tests
+        if: matrix.suite == 'e2e'
+        run: |
+          docker run --rm \
+            --ipc=host \
+            --network test-network \
+            -e TEST_API_URL=http://llm-exam-test:8000 \
+            llm-exam-test-runner \
+            tests/e2e/test_ui.py::test_page_elements \
+            tests/e2e/test_ui.py::test_empty_question \
+            --confcutdir=tests/e2e \
+            -v
+      - name: Print application logs
+        if: always()
+        run: |
+          if docker container inspect llm-exam-test > /dev/null 2>&1; then
+            docker logs llm-exam-test
+          fi
+      - name: Remove test environment
+        if: always()
+        run: |
+          docker rm -f llm-exam-test || true
+          docker network rm test-network || true
+
+  model-tests:
+    name: LLM, embedding and RAG tests
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: [self-hosted, linux, x64, gpu]
+    timeout-minutes: 60
+    env:
+      LLAMA_BASE_URL: http://127.0.0.1:8080/v1
+      EMBED_BASE_URL: http://127.0.0.1:8081/v1
+      TEST_API_URL: http://127.0.0.1:8000
+      AUTH_COOKIE_SECURE: "false"
+      MODEL_DIR: ${{ vars.CI_MODEL_DIR }}
+      COMPOSE_PROJECT_NAME: llm-exam-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements.txt hypothesis==6.173.3 pytest-playwright==0.10.0 playwright==1.66.0
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Prepare model directory
+        shell: bash
+        run: |
+          test -n "$MODEL_DIR"
+          test -f "$MODEL_DIR/qwen3.5/Qwen3.5-4B-Q8_0.gguf"
+          ln -s "$MODEL_DIR" models
+      - name: Start model servers
+        run: |
+          docker compose \
+            -f docker-compose.yml \
+            -f docker-compose.test.yml \
+            up -d llama embed
+      - name: Wait for model servers
+        shell: bash
+        run: |
+          for attempt in {1..180}; do
+            if curl --fail --silent --max-time 5 http://127.0.0.1:8080/health > /dev/null \
+              && curl --fail --silent --max-time 5 http://127.0.0.1:8081/health > /dev/null; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Model servers did not become ready."
+          exit 1
+      - name: Build and start application
+        run: |
+          docker compose \
+            -f docker-compose.yml \
+            -f docker-compose.test.yml \
+            run -d --build --no-deps --service-ports \
+            --name llm-exam-model-api \
+            -e AUTH_COOKIE_SECURE=false \
+            api
+      - name: Wait for application
+        shell: bash
+        run: |
+          for attempt in {1..60}; do
+            if curl --fail --silent --max-time 5 "$TEST_API_URL/login" > /dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Application did not become ready."
+          exit 1
+      - name: Run model integration tests
+        run: |
+          export CHUNKS_DB="$RUNNER_TEMP/model-tests.sqlite"
+          python -m pytest \
+            tests/integration/test_embeddings.py \
+            tests/integration/test_llm.py \
+            tests/test_film_queries.py -v
+      - name: Run model-dependent API tests
+        run: |
+          python -m pytest \
+            tests/api/test_ask_endpoint.py::test_ask \
+            tests/api/test_ask_endpoint.py::test_rag_enabled_by_default -v
+      - name: Run model-dependent E2E tests
+        run: python -m pytest tests/e2e/test_ui.py::test_ask -v
+      - name: Print container logs
+        if: always()
+        run: |
+          docker compose \
+            -f docker-compose.yml \
+            -f docker-compose.test.yml \
+            logs
+      - name: Remove test environment
+        if: always()
+        run: |
+          if docker container inspect llm-exam-model-api > /dev/null 2>&1; then
+            docker rm -f llm-exam-model-api
+          fi
+          docker compose \
+            -f docker-compose.yml \
+            -f docker-compose.test.yml \
+            down -v --remove-orphans

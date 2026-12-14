@@ -1,0 +1,23 @@
+FROM python:3.14-slim
+
+WORKDIR /app
+
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+
+COPY requirements.txt .
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libatomic1 \
+    && pip install --no-cache-dir -r requirements.txt \
+        pytest-playwright==0.10.0 playwright==1.66.0 \
+    && python -m playwright install --with-deps chromium \
+    && groupadd --system testuser \
+    && useradd --system --create-home --gid testuser testuser \
+    && chown -R testuser:testuser /app /ms-playwright \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --chown=testuser:testuser tests ./tests
+
+USER testuser
+
+ENTRYPOINT ["python", "-m", "pytest"]
