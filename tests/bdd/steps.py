@@ -6,7 +6,6 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import httpx
-import pytest
 from pytest_bdd import given, parsers, then, when
 
 from app.main import film_chunks
