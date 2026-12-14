@@ -28,3 +28,9 @@ def test_kept_imdb_data_is_not_downloaded_again(tmp_path, monkeypatch):
     first = collect.kept_imdb_subset(["tt1"], tmp_path)
     assert collect.kept_imdb_subset(["tt1"], tmp_path) == first
     assert downloads == [["tt1"]]
+
+
+def test_collecting_films_keeps_the_imdb_data_in_the_given_folder(tmp_path, monkeypatch):
+    monkeypatch.setattr(collect, "imdb_subset", lambda tconsts: {"ratings": {}, "basics": {}, "principals": {}, "names": {}})
+    assert collect.collect_films([], imdb_keep=tmp_path) == ([], [])
+    assert len(list(tmp_path.glob("imdb-*.json"))) == 1

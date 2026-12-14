@@ -555,18 +555,18 @@ def movie_row(e, c, imdb, label_ents, extracts):
     }
 
 
-def collect_films(qids):
+def collect_films(qids, imdb_keep=None):
     """Download these Wikidata film ids and return (candidates, rows).
 
     main() calls this with the ids from the SPARQL index. A caller may pass a
-    shorter id list.
+    shorter id list, and a folder imdb_keep where the IMDb data of these films is kept for the day.
     """
     log("  downloading candidate entities")
     films = fetch_entities(qids, "film_entities", "labels|claims|sitelinks", LABEL_LANGS)
     candidates = candidates_from_entities(qids, films)
     log("Stage 4a: IMDb dataset files")
     tconsts = [c["imdb_id"] for c in candidates if c.get("imdb_id")]
-    imdb = imdb_subset(tconsts)
+    imdb = kept_imdb_subset(tconsts, imdb_keep) if imdb_keep else imdb_subset(tconsts)
     apply_index_rules(candidates, imdb)
     kept = [c for c in candidates if not c["excluded"]]
     kept.sort(key=lambda c: (c["year"] if c["year"] != "" else 9999, c["title"]))
