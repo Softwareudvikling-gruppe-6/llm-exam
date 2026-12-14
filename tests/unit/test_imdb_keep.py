@@ -20,3 +20,11 @@ def test_kept_imdb_data_is_stored_in_the_folder(tmp_path, monkeypatch):
     subset = collect.kept_imdb_subset(["tt1"], tmp_path)
     assert subset["ratings"] == {"tt1": {"rating": "7.9", "votes": "100"}}
     assert len(list(tmp_path.glob("imdb-*.json"))) == 1
+
+
+def test_kept_imdb_data_is_not_downloaded_again(tmp_path, monkeypatch):
+    downloads = []
+    monkeypatch.setattr(collect, "imdb_subset", lambda tconsts: downloads.append(tconsts) or {"titles": tconsts})
+    first = collect.kept_imdb_subset(["tt1"], tmp_path)
+    assert collect.kept_imdb_subset(["tt1"], tmp_path) == first
+    assert downloads == [["tt1"]]
