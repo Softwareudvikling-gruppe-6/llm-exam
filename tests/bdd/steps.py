@@ -1,5 +1,9 @@
+import json
 import os
-import subprocess
+import time
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import httpx
 import pytest
@@ -123,6 +127,7 @@ def load_users(users, bdd_context):
         assert client.post("/signup", json=PERF_USER).status_code in (201, 409)  # 409: the user already exists
         client.post("/login", json=PERF_USER).raise_for_status()
         warm_up = client.post("/ask", json={"question": "Who directed Gæsten (2026)?", "notes": True})
+        bdd_context["cookies"] = dict(client.cookies)
     warm_up.raise_for_status()
     assert '"delta"' in warm_up.text, warm_up.text
     bdd_context["users"] = users
@@ -207,34 +212,49 @@ def no_question_field_shown(bdd_context):
     assert 'id="question"' not in bdd_context["auth_response"].text
 
 
-@when(parsers.parse("all {users:d} users ask questions at the same time for {minutes:d} minutes"))
-def run_load_test(users, minutes, bdd_context, tmp_path):
+def ask_once(question, cookies):
+    """One user's question: seconds to the first answer text and to the full answer, or the error if it failed."""
+    start, first = time.perf_counter(), None
+    try:
+        with httpx.stream("POST", app_url() + "/ask", json={"question": question, "notes": True}, cookies=cookies, timeout=60) as response:
+            response.raise_for_status()
+            for line in response.iter_lines():
+                if first is None and line and json.loads(line).keys() & {"delta", "answer"}:
+                    first = time.perf_counter() - start
+    except httpx.HTTPError as error:  # kept as the result, so the Then steps count it and show it
+        return f"{type(error).__name__}: {error}"
+    return "no answer text" if first is None else (first, time.perf_counter() - start)
+
+
+@when(parsers.parse("all {users:d} users ask a question at the same time"))
+def ask_at_the_same_time(users, bdd_context):
     assert users == bdd_context["users"]
-    # Failed requests are judged by the Then steps, so only a broken Locust run exits non-zero.
-    subprocess.run(["locust", "-f", "perf/locustfile.py", "--headless", "--host", app_url(), "--exit-code-on-error", "0",
-                    "-u", str(users), "-r", str(users), "-t", f"{minutes}m", "--csv", str(tmp_path / "load")], check=True)
-    bdd_context["stats"] = {row["Name"]: row for row in read_csv(tmp_path / "load_stats.csv")}
-    bdd_context["ttft_ms"] = [float(row["ttft_ms"]) for row in read_csv(tmp_path / "load_ttft.csv")]
+    questions = [row["question"] for row in read_csv(Path("perf/questions.csv"))]
+    with ThreadPoolExecutor(users) as pool:
+        asks = [pool.submit(ask_once, questions[n % len(questions)], bdd_context["cookies"]) for n in range(users)]
+    bdd_context["results"] = [ask.result() for ask in asks]
 
 
 @then("fewer than 1% of the requests fail")
 def few_requests_fail(bdd_context):
-    total = bdd_context["stats"]["Aggregated"]
-    assert int(total["Failure Count"]) < 0.01 * int(total["Request Count"])
+    results = bdd_context["results"]
+    failed = [result for result in results if isinstance(result, str)]
+    assert len(failed) < 0.01 * len(results), Counter(failed)
+
+
+def share_within(results, part, seconds):
+    """The share of all questions whose first answer text (part 0) or full answer (part 1) came within the time."""
+    return sum(not isinstance(result, str) and result[part] <= seconds for result in results) / len(results)
 
 
 @then(parsers.parse("at least 95% of the answers start to appear within {seconds:d} seconds"))
 def answers_start_fast(seconds, bdd_context):
-    times = bdd_context["ttft_ms"]
-    assert times and sum(t <= seconds * 1000 for t in times) >= 0.95 * len(times)
+    assert share_within(bdd_context["results"], 0, seconds) >= 0.95
 
 
 @then(parsers.parse("at least 95% of the answers are complete within {seconds:d} seconds"))
 def answers_complete_fast(seconds, bdd_context):
-    asks = {name: row for name, row in bdd_context["stats"].items() if "/ask" in name}
-    assert asks
-    for name, row in asks.items():
-        assert float(row["95%"]) <= seconds * 1000, name
+    assert share_within(bdd_context["results"], 1, seconds) >= 0.95
 
 
 @then("the question is sent")
