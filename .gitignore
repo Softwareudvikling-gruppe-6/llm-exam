@@ -5,5 +5,7 @@ __pycache__/
 dataset_collection/raw/
 .env
 .venv/
+.coverage
+coverage.xml
 perf/results/
 *_ttft.csv
