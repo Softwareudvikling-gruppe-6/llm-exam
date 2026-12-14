@@ -1,6 +1,7 @@
 import os
 import subprocess
 
+import httpx
 from pytest_bdd import given, parsers, then, when
 
 from app.main import film_chunks
@@ -106,8 +107,13 @@ def film_row_filled(title, year, bdd_context):
     bdd_context["film_row"] = row
 
 
+def app_url():
+    return os.environ.get("TEST_API_URL", "http://localhost:8000")
+
+
 @given(parsers.parse("{users:d} users using the app"))
 def load_users(users, bdd_context):
+    httpx.get(app_url() + "/login").raise_for_status()
     bdd_context["users"] = users
 
 
@@ -193,8 +199,8 @@ def no_question_field_shown(bdd_context):
 
 @when(parsers.parse("all {users:d} users ask questions at the same time for {minutes:d} minutes"))
 def run_load_test(users, minutes, bdd_context, tmp_path):
-    host = os.environ.get("TEST_API_URL", "http://localhost:8000")
-    subprocess.run(["locust", "-f", "perf/locustfile.py", "--headless", "--host", host,
+    assert users == bdd_context["users"]
+    subprocess.run(["locust", "-f", "perf/locustfile.py", "--headless", "--host", app_url(),
                     "-u", str(users), "-r", str(users), "-t", f"{minutes}m", "--csv", str(tmp_path / "load")])
     bdd_context["stats"] = {row["Name"]: row for row in read_csv(tmp_path / "load_stats.csv")}
     bdd_context["ttft_ms"] = [float(row["ttft_ms"]) for row in read_csv(tmp_path / "load_ttft.csv")]
