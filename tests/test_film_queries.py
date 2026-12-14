@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 from app import main
-from app.store import open_db
+from app.store import Index, open_db
 
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "ten_films.csv"
 
@@ -25,6 +25,7 @@ class FilmQueryTest(unittest.TestCase):
             cls.rows = list(csv.DictReader(handle))
         cls.db = open_db(":memory:")
         main.load_chunks(cls.db, FIXTURE)
+        main.index = Index(cls.db)
 
     def test_jagten_comes_back_first(self):
         found = main.search("Jagten", self.db)
