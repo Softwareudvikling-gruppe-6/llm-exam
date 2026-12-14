@@ -126,6 +126,11 @@ jobs:
       - name: Run model-dependent API tests
         if: ${{ !cancelled() }}
         run: $COMPOSE run --rm tests pytest tests/api/test_ask_endpoint.py::test_ask tests/api/test_ask_endpoint.py::test_rag_enabled_by_default --confcutdir=tests/api -v
+      - name: Run model-dependent E2E tests
+        if: ${{ !cancelled() }}
+        run: |
+          docker build -q -f Dockerfile.test -t llm-exam-test-runner .
+          docker run --rm --ipc=host --network llm-exam_default -e TEST_API_URL=http://api:8000 llm-exam-test-runner tests/e2e/test_ui.py::test_ask --confcutdir=tests/e2e -v
 
   http-tests:
     name: ${{ matrix.name }}
