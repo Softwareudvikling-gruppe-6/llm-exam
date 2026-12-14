@@ -1,3 +1,11 @@
+import json
+import os
+import time
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import httpx
 import pytest
 from pytest_bdd import given, parsers, then, when
 
@@ -9,6 +17,7 @@ from tests.bdd.helpers import (
     answer_names,
     csv_row,
     read_ask_response,
+    read_csv,
 )
 
 
@@ -103,9 +112,25 @@ def film_row_filled(title, year, bdd_context):
     bdd_context["film_row"] = row
 
 
-@given("500 guest users with accounts")
-def many_accounts(**_):
-    not_built()
+def app_url():
+    return os.environ.get("TEST_API_URL", "http://localhost:8000")
+
+
+# The same test user as perf/locustfile.py.
+PERF_USER = {"username": "locust_perf", "password": "locust-perf-password"}
+
+
+@given(parsers.parse("{users:d} users using the app"))
+def load_users(users, bdd_context):
+    # The first question with notes builds the index, so it is asked here and the load starts on a warm app.
+    with httpx.Client(base_url=app_url(), timeout=None) as client:
+        assert client.post("/signup", json=PERF_USER).status_code in (201, 409)  # 409: the user already exists
+        client.post("/login", json=PERF_USER).raise_for_status()
+        warm_up = client.post("/ask", json={"question": "Who directed Gæsten (2026)?", "notes": True})
+        bdd_context["cookies"] = dict(client.cookies)
+    warm_up.raise_for_status()
+    assert '"delta"' in warm_up.text, warm_up.text
+    bdd_context["users"] = users
 
 
 @when(parsers.parse('the film "{film}" is collected'))
@@ -187,16 +212,54 @@ def no_question_field_shown(bdd_context):
     assert 'id="question"' not in bdd_context["auth_response"].text
 
 
-@when("all 500 guests log in at the same time")
-def auth_or_perf_when_step(**_):
-    not_built()
+def ask_once(question, cookies):
+    """One user's question: seconds to the first answer text and to the full answer, or the error if it failed."""
+    start, first = time.perf_counter(), None
+    try:
+        with httpx.stream("POST", app_url() + "/ask", json={"question": question, "notes": True}, cookies=cookies, timeout=None) as response:
+            response.raise_for_status()
+            for line in response.iter_lines():
+                if first is None and line and json.loads(line).keys() & {"delta", "answer"}:
+                    first = time.perf_counter() - start
+    except httpx.HTTPError as error:  # kept as the result, so the Then steps count it and show it
+        return f"{type(error).__name__}: {error}"
+    return "no answer text" if first is None else (first, time.perf_counter() - start)
+
+
+@when(parsers.parse("all {users:d} users ask a question at the same time"))
+def ask_at_the_same_time(users, bdd_context):
+    assert users == bdd_context["users"]
+    questions = [row["question"] for row in read_csv(Path("perf/questions.csv"))]
+    with ThreadPoolExecutor(users) as pool:
+        asks = [pool.submit(ask_once, questions[n % len(questions)], bdd_context["cookies"]) for n in range(users)]
+    bdd_context["results"] = [ask.result() for ask in asks]
+
+
+@then("fewer than 1% of the requests fail")
+def few_requests_fail(bdd_context):
+    results = bdd_context["results"]
+    failed = [result for result in results if isinstance(result, str)]
+    assert len(failed) < 0.01 * len(results), Counter(failed)
+
+
+def share_within(results, part, seconds):
+    """The share of all questions whose first answer text (part 0) or full answer (part 1) came within the time."""
+    return sum(not isinstance(result, str) and result[part] <= seconds for result in results) / len(results)
+
+
+@then(parsers.parse("at least 95% of the answers start to appear within {seconds:d} seconds"))
+def answers_start_fast(seconds, bdd_context):
+    assert share_within(bdd_context["results"], 0, seconds) >= 0.95
+
+
+@then(parsers.parse("at least 95% of the answers are complete within {seconds:d} seconds"))
+def answers_complete_fast(seconds, bdd_context):
+    assert share_within(bdd_context["results"], 1, seconds) >= 0.95
 
 
 @then("the question is sent")
 @then("an answer starts to appear")
 @then("no question is sent")
-@then("every guest is logged in")
-@then("at least 95% of the logins complete within 1 second")
 def auth_or_perf_then_step(**_):
     not_built()
 
@@ -266,6 +329,12 @@ def top_source(text, bdd_context):
 def no_other_source(other, bdd_context):
     prefix = f"{other} ("
     assert all(not source["text"].startswith(prefix) for source in bdd_context["last_sources"])
+
+
+@then(parsers.parse('every source belongs to "{film}"'))
+def every_source(film, bdd_context):
+    assert bdd_context["last_sources"]
+    assert all(source["text"].startswith(f"{film} (") for source in bdd_context["last_sources"])
 
 
 @then(parsers.re(r"^(?:at most 10|(?P<count>0)) sources are listed$"))

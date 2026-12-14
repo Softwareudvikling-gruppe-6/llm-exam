@@ -1,0 +1,32 @@
+name: Performance
+on:
+  workflow_dispatch:
+  # Starts when someone adds the label "performance" to a pull request, not on pushes.
+  pull_request:
+    types: [labeled]
+jobs:
+  performance:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'performance'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: llm-models-v1
+      # The search database is made once a day and reused by every later run that day.
+      - id: day
+        run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - id: store
+        uses: actions/cache/restore@v4
+        with:
+          path: store
+          key: search-database-${{ steps.day.outputs.date }}
+      - run: docker compose -f docker-compose.ci.yml run --rm tests pytest tests/test_bdd.py -m performance
+      # Saved even when the scenario fails, so the next run does not make the database again.
+      - if: ${{ !cancelled() && steps.store.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: store
+          key: search-database-${{ steps.day.outputs.date }}

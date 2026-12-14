@@ -19,6 +19,15 @@ Feature: Find the right film facts and handle missing coverage
       | Idioterne    | 1998 | Lars von Trier    | Festen       |
       | Olsen-banden | 1968 | Erik Balling      | Idioterne    |
 
+  Scenario Outline: A question that is only a name or a year returns the notes that say it
+    When the user asks "<question>"
+    Then every source belongs to "<film>"
+
+    Examples:
+      | question       | film         |
+      | Lars von Trier | Idioterne    |
+      | 1968           | Olsen-banden |
+
   Scenario: No more than ten sources are listed, most relevant first
     Given the dataset has more than ten facts about "Festen"
     When the user asks "Who directed Festen?"

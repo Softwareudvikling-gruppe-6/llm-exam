@@ -129,8 +129,19 @@ def notes_for(question, hits):
     return kept
 
 
+def states(question, text):
+    """Whether the note says the question word for word. A year is the film's own year, not a year in its plot."""
+    if re.fullmatch(r"\d{4}", question):
+        return text.split(".", 1)[0].endswith(f"({question})")
+    return re.search(rf"(?<!\w){re.escape(question)}(?!\w)", text, re.IGNORECASE) is not None
+
+
 def search(question, database):
-    return index.nearest(embeddings.embed_query("search_query: " + question), min_score=0.63)
+    query = embeddings.embed_query("search_query: " + question)
+    stated = [i for i, text in enumerate(index.texts) if states(question, text)]
+    if stated:
+        return index.nearest(query, min_score=-1.0, among=stated)
+    return notes_for(question, index.nearest(query, min_score=0.63))
 
 
 @app.post("/ask", dependencies=[Depends(require_same_origin), Depends(require_user)])
@@ -152,7 +163,7 @@ def ask(body: Question):
                     load_chunks(db, films_csv)
                     index = Index(db)
         yield json.dumps({"status": "Searching the notes."}) + "\n"
-        found = notes_for(body.question, search(body.question, db))
+        found = search(body.question, db)
         if not found:
             yield json.dumps({"answer": "The notes do not cover it.", "sources": found}) + "\n"
             return

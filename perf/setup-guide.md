@@ -127,3 +127,29 @@ Hver test skriver Locusts CSV-filer (`_stats.csv`, `_stats_history.csv`, `_failu
 - **Stress:** `stress_steps.csv`, én række pr. trin (se ovenfor).
 - **Load:** `<test>_phases.csv` med `ramp-up`, `stable` og `ramp-down`. Testen vurderes på `stable`.
 - **Spike:** `spike_phases.csv` med `before`, `spike` og `recovery`.
+
+## 7. BDD-scenariet for NFR-02
+
+`tests/features/quality.feature` har ét scenarie med tagget `@performance`: 10 brugere stiller hver ét spørgsmål samtidig. CI springer det over, så det køres kun, når du selv starter det.
+
+Start appen (kommandoen i trin 3). Kør derefter:
+
+```bash
+pip install -r requirements.txt
+pytest tests/test_bdd.py -m performance
+```
+
+Scenariet laver selv warm-up: det opretter testbrugeren og stiller ét spørgsmål med noter, så indekset er bygget, før de 10 brugere starter. Derefter stiller de 10 brugere hver ét spørgsmål fra `perf/questions.csv` mod `TEST_API_URL` (standard `http://localhost:8000`).
+
+### I GitHub Actions
+
+Jobbet kører aldrig af sig selv. Der er to måder at starte det på:
+
+- **Fra en pull request:** sæt labelen `performance` på pull requesten (**Labels** i højre side). Jobbet dukker op under checks som **Performance**. Kør det igen ved at fjerne labelen og sætte den på igen.
+- **Uden pull request:** åbn **Actions**, vælg **Performance**, og tryk **Run workflow**.
+
+Jobbet kører én kommando: `docker compose -f docker-compose.ci.yml run --rm tests pytest tests/test_bdd.py -m performance`. Den starter CPU-modellen fra CI og appen og kører scenariet. Samme kommando virker lokalt.
+
+Søgedatabasen gemmes i mappen `store/`. Dagens første kørsel laver den, og det tager ca. 16 minutter. Senere kørsler samme dag genbruger den og starter med det samme. Næste dag laves den igen. Lokalt: slet `store/` for at lave den igen.
+
+CPU-modellen svarer på ét spørgsmål ad gangen, så de 10 svar kommer efter hinanden. Derfor fejler scenariet i dette job på tidskravene.

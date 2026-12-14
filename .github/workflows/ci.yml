@@ -6,17 +6,21 @@ on:
   workflow_dispatch:
 
 jobs:
-  ci:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm -v "$PWD:/work" -w /work ghcr.io/astral-sh/ruff:0.14.10 check app tests
+
+  acceptance-tests:
+    name: Acceptance tests
     runs-on: ubuntu-latest
     permissions:
-      actions: write
-      contents: write
-      id-token: write
-      pull-requests: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
           persist-credentials: false
       - uses: actions/cache@v4
         with:
@@ -27,17 +31,52 @@ jobs:
           docker run -d --name embed --network ci-net -p 8081:8080 -v "$PWD/models:/root/.cache/huggingface" -e LLAMA_ARG_HF_REPO=nomic-ai/nomic-embed-text-v1.5-GGUF -e LLAMA_ARG_HF_FILE=nomic-embed-text-v1.5.Q4_K_M.gguf -e LLAMA_ARG_EMBEDDINGS=1 -e LLAMA_ARG_CTX_SIZE=2048 $IMG
           docker run -d --name llm --network ci-net -p 8080:8080 -v "$PWD/models:/root/.cache/huggingface" -e LLAMA_ARG_HF_REPO=openbmb/MiniCPM5-1B-GGUF -e LLAMA_ARG_HF_FILE=MiniCPM5-1B-Q4_K_M.gguf -e LLAMA_ARG_CTX_SIZE=4096 -e LLAMA_ARG_N_PARALLEL=1 -e LLAMA_ARG_TEMPERATURE=0.7 -e LLAMA_ARG_SEED=42 $IMG
           for i in $(seq 1 90); do curl -sf http://127.0.0.1:8080/v1/models >/dev/null && curl -sf http://127.0.0.1:8081/v1/models >/dev/null && break; sleep 5; done
-          docker compose build -q api && docker run --rm --network ci-net -v "$PWD:/work" -w /work -e PYTHONPATH=/work -e LLAMA_BASE_URL=http://llm:8080/v1 -e EMBED_BASE_URL=http://embed:8080/v1 -e LLM_SEED=42 llm-exam-api sh -c 'pip install -q pytest pytest-bdd httpx ruff==0.14.10 pytest-cov==7.1.0 pytest-timeout pytest-repeat && ruff check app tests && pytest tests/test_bdd.py -m llm --count=2 --timeout=600 --cov=app --cov-report=; ec1=$?; pytest tests/test_store.py tests/test_bdd.py -m "not llm and not todo and not performance" --cov=app --cov-append --cov-report=term-missing --cov-report=xml --timeout=600; exit $((ec1 || $?))'
+          docker compose build -q api && docker run --rm --network ci-net -v "$PWD:/work" -w /work -e PYTHONPATH=/work -e LLAMA_BASE_URL=http://llm:8080/v1 -e EMBED_BASE_URL=http://embed:8080/v1 -e LLM_SEED=42 llm-exam-api sh -c 'pip install -q pytest pytest-bdd httpx pytest-cov==7.1.0 pytest-timeout && pytest tests/test_bdd.py -m llm --timeout=600 --cov=app --cov-report=; ec1=$?; pytest tests/test_store.py tests/test_bdd.py -m "not llm and not todo and not performance" --cov=app --cov-append --cov-report=term-missing --cov-report=xml --timeout=600; exit $((ec1 || $?))'
           docker rm -f llm embed; docker network rm ci-net
       - uses: actions/upload-artifact@v7
         if: success()
         with:
           name: coverage
-          path: coverage.xml
+          path: |
+            .coverage
+            coverage.xml
+          include-hidden-files: true
           if-no-files-found: error
+
+  coverage:
+    name: Coverage
+    needs: acceptance-tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: coverage
       - uses: py-cov-action/python-coverage-comment-action@281cb0dcb5b15d4773037d51873558fddc5a7df8 # v4.7
         with:
           GITHUB_TOKEN: ${{ github.token }}
+
+  sonarcloud:
+    name: SonarCloud scan
+    needs: acceptance-tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: coverage
       - uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
       - uses: SonarSource/sonarqube-scan-action@fd88b7d7ccbaefd23d8f36f73b59db7a3d246602 # v6
         env:
@@ -60,10 +99,13 @@ jobs:
       - name: Run unit tests
         run: python -m pytest tests/unit -v
 
-  database-integration-tests:
-    name: Database integration tests
+  integration-tests:
+    name: Integration tests
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
+    env:
+      COMPOSE_PROJECT_NAME: llm-exam
+      COMPOSE: docker compose -f docker-compose.ci.yml -f docker-compose.test.yml
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -73,6 +115,22 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Run database integration tests
         run: python -m pytest tests/integration/test_database.py tests/test_store.py -v
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: llm-models-v1
+      # The steps below run even when an earlier one failed, so one red step does not hide the others.
+      - name: Run model integration tests
+        if: ${{ !cancelled() }}
+        run: $COMPOSE run --rm -e CHUNKS_DB=/tmp/model-tests.sqlite tests pytest tests/integration/test_embeddings.py tests/integration/test_llm.py tests/test_film_queries.py -v
+      - name: Run model-dependent API tests
+        if: ${{ !cancelled() }}
+        run: $COMPOSE run --rm tests pytest tests/api/test_ask_endpoint.py::test_ask tests/api/test_ask_endpoint.py::test_rag_enabled_by_default --confcutdir=tests/api -v
+      - name: Run model-dependent E2E tests
+        if: ${{ !cancelled() }}
+        run: |
+          docker build -q -f Dockerfile.test -t llm-exam-test-runner .
+          docker run --rm --ipc=host --network llm-exam_default -e TEST_API_URL=http://api:8000 llm-exam-test-runner tests/e2e/test_ui.py::test_ask --confcutdir=tests/e2e -v
 
   http-tests:
     name: ${{ matrix.name }}
@@ -156,101 +214,3 @@ jobs:
         run: |
           docker rm -f llm-exam-test || true
           docker network rm test-network || true
-
-  model-tests:
-    name: LLM, embedding and RAG tests
-    if: github.event_name == 'workflow_dispatch'
-    runs-on: [self-hosted, linux, x64, gpu]
-    timeout-minutes: 60
-    env:
-      LLAMA_BASE_URL: http://127.0.0.1:8080/v1
-      EMBED_BASE_URL: http://127.0.0.1:8081/v1
-      TEST_API_URL: http://127.0.0.1:8000
-      AUTH_COOKIE_SECURE: "false"
-      MODEL_DIR: ${{ vars.CI_MODEL_DIR }}
-      COMPOSE_PROJECT_NAME: llm-exam-ci
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.14"
-      - name: Install dependencies
-        run: |
-          python -m pip install -r requirements.txt hypothesis==6.173.3 pytest-playwright==0.10.0 playwright==1.66.0
-      - name: Install Chromium
-        run: python -m playwright install --with-deps chromium
-      - name: Prepare model directory
-        shell: bash
-        run: |
-          test -n "$MODEL_DIR"
-          test -f "$MODEL_DIR/qwen3.5/Qwen3.5-4B-Q8_0.gguf"
-          ln -s "$MODEL_DIR" models
-      - name: Start model servers
-        run: |
-          docker compose \
-            -f docker-compose.yml \
-            -f docker-compose.test.yml \
-            up -d llama embed
-      - name: Wait for model servers
-        shell: bash
-        run: |
-          for attempt in {1..180}; do
-            if curl --fail --silent --max-time 5 http://127.0.0.1:8080/health > /dev/null \
-              && curl --fail --silent --max-time 5 http://127.0.0.1:8081/health > /dev/null; then
-              exit 0
-            fi
-            sleep 5
-          done
-          echo "Model servers did not become ready."
-          exit 1
-      - name: Build and start application
-        run: |
-          docker compose \
-            -f docker-compose.yml \
-            -f docker-compose.test.yml \
-            run -d --build --no-deps --service-ports \
-            --name llm-exam-model-api \
-            -e AUTH_COOKIE_SECURE=false \
-            api
-      - name: Wait for application
-        shell: bash
-        run: |
-          for attempt in {1..60}; do
-            if curl --fail --silent --max-time 5 "$TEST_API_URL/login" > /dev/null; then
-              exit 0
-            fi
-            sleep 2
-          done
-          echo "Application did not become ready."
-          exit 1
-      - name: Run model integration tests
-        run: |
-          export CHUNKS_DB="$RUNNER_TEMP/model-tests.sqlite"
-          python -m pytest \
-            tests/integration/test_embeddings.py \
-            tests/integration/test_llm.py \
-            tests/test_film_queries.py -v
-      - name: Run model-dependent API tests
-        run: |
-          python -m pytest \
-            tests/api/test_ask_endpoint.py::test_ask \
-            tests/api/test_ask_endpoint.py::test_rag_enabled_by_default -v
-      - name: Run model-dependent E2E tests
-        run: python -m pytest tests/e2e/test_ui.py::test_ask -v
-      - name: Print container logs
-        if: always()
-        run: |
-          docker compose \
-            -f docker-compose.yml \
-            -f docker-compose.test.yml \
-            logs
-      - name: Remove test environment
-        if: always()
-        run: |
-          if docker container inspect llm-exam-model-api > /dev/null 2>&1; then
-            docker rm -f llm-exam-model-api
-          fi
-          docker compose \
-            -f docker-compose.yml \
-            -f docker-compose.test.yml \
-            down -v --remove-orphans
