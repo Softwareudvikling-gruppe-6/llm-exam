@@ -129,8 +129,17 @@ def notes_for(question, hits):
     return kept
 
 
+def states(question, text):
+    """Whether the note says the question word for word."""
+    return re.search(rf"(?<!\w){re.escape(question)}(?!\w)", text, re.IGNORECASE) is not None
+
+
 def search(question, database):
-    return index.nearest(embeddings.embed_query("search_query: " + question), min_score=0.63)
+    query = embeddings.embed_query("search_query: " + question)
+    stated = [i for i, text in enumerate(index.texts) if states(question, text)]
+    if stated:
+        return index.nearest(query, min_score=-1.0, among=stated)
+    return index.nearest(query, min_score=0.63)
 
 
 @app.post("/ask", dependencies=[Depends(require_same_origin), Depends(require_user)])
