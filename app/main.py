@@ -163,7 +163,7 @@ def ask(body: Question):
                     load_chunks(db, films_csv)
                     index = Index(db)
         yield json.dumps({"status": "Searching the notes."}) + "\n"
-        found = notes_for(body.question, search(body.question, db))
+        found = search(body.question, db)
         if not found:
             yield json.dumps({"answer": "The notes do not cover it.", "sources": found}) + "\n"
             return
