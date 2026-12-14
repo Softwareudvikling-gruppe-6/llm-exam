@@ -127,3 +127,16 @@ Hver test skriver Locusts CSV-filer (`_stats.csv`, `_stats_history.csv`, `_failu
 - **Stress:** `stress_steps.csv`, én række pr. trin (se ovenfor).
 - **Load:** `<test>_phases.csv` med `ramp-up`, `stable` og `ramp-down`. Testen vurderes på `stable`.
 - **Spike:** `spike_phases.csv` med `before`, `spike` og `recovery`.
+
+## 7. BDD-scenariet for NFR-02
+
+`tests/features/quality.feature` har ét scenarie med tagget `@performance`: 150 brugere stiller spørgsmål samtidig i 10 minutter. CI springer det over, så det køres kun, når du selv starter det.
+
+Start appen og lav warm-up (trin 2 og 3). Kør derefter:
+
+```bash
+pip install -r requirements.txt
+pytest tests/test_bdd.py -m performance
+```
+
+Scenariet kører Locust mod `TEST_API_URL` (standard `http://localhost:8000`) og tager 10 minutter.
