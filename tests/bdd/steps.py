@@ -1,3 +1,6 @@
+import os
+import subprocess
+
 import pytest
 from pytest_bdd import given, parsers, then, when
 
@@ -9,6 +12,7 @@ from tests.bdd.helpers import (
     answer_names,
     csv_row,
     read_ask_response,
+    read_csv,
 )
 
 
@@ -103,13 +107,9 @@ def film_row_filled(title, year, bdd_context):
     bdd_context["film_row"] = row
 
 
-def run_with_locust(**_):
-    pytest.skip("The steps skip because the test takes ~12 min. The requirement is verified by our separate Locust load test (perf/shapes/load.py, LOAD_LEVEL=high)")
-
-
 @given(parsers.parse("{users:d} users using the app"))
-def load_users(**_):
-    run_with_locust()
+def load_users(users, bdd_context):
+    bdd_context["users"] = users
 
 
 @when(parsers.parse('the film "{film}" is collected'))
@@ -192,15 +192,31 @@ def no_question_field_shown(bdd_context):
 
 
 @when(parsers.parse("all {users:d} users ask questions at the same time for {minutes:d} minutes"))
-def load_when_step(**_):
-    run_with_locust()
+def run_load_test(users, minutes, bdd_context, tmp_path):
+    host = os.environ.get("TEST_API_URL", "http://localhost:8000")
+    subprocess.run(["locust", "-f", "perf/locustfile.py", "--headless", "--host", host,
+                    "-u", str(users), "-r", str(users), "-t", f"{minutes}m", "--csv", str(tmp_path / "load")])
+    bdd_context["stats"] = {row["Name"]: row for row in read_csv(tmp_path / "load_stats.csv")}
+    bdd_context["ttft_ms"] = [float(row["ttft_ms"]) for row in read_csv(tmp_path / "load_ttft.csv")]
 
 
 @then("fewer than 1% of the requests fail")
+def few_requests_fail(bdd_context):
+    total = bdd_context["stats"]["Aggregated"]
+    assert int(total["Failure Count"]) < 0.01 * int(total["Request Count"])
+
+
 @then(parsers.parse("at least 95% of the answers start to appear within {seconds:d} seconds"))
+def answers_start_fast(seconds, bdd_context):
+    times = bdd_context["ttft_ms"]
+    assert times and sum(t <= seconds * 1000 for t in times) >= 0.95 * len(times)
+
+
 @then(parsers.parse("at least 95% of the answers are complete within {seconds:d} seconds"))
-def load_then_step(**_):
-    run_with_locust()
+def answers_complete_fast(seconds, bdd_context):
+    for name, row in bdd_context["stats"].items():
+        if "/ask" in name:
+            assert float(row["95%"]) <= seconds * 1000, name
 
 
 @then("the question is sent")
