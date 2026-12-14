@@ -116,7 +116,7 @@ def app_url():
     return os.environ.get("TEST_API_URL", "http://localhost:8000")
 
 
-# The same user as perf/locustfile.py, which cannot be imported here: importing Locust patches the standard library.
+# The same test user as perf/locustfile.py.
 PERF_USER = {"username": "locust_perf", "password": "locust-perf-password"}
 
 
