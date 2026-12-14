@@ -67,9 +67,7 @@
                 return
             }
             status.textContent = ""
-            const text = await response.text()
-            const detail = text.startsWith("{") ? JSON.parse(text).detail : null
-            document.getElementById("answer").textContent = typeof detail === "string" ? detail : text
+            document.getElementById("answer").textContent = await response.text()
             return
         }
         const answer = document.getElementById("answer")
