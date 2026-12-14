@@ -1,5 +1,6 @@
 import csv
 import json
+import re
 import threading
 from os import environ
 from pathlib import Path
@@ -18,7 +19,28 @@ from app.store import Index, open_db, replace_all_raw
 ROOT = Path(__file__).resolve().parents[1]
 films_csv = Path(environ.get("FILMS_CSV", ROOT / "data" / "danish_movies.csv"))
 app = FastAPI()
-llm = ChatOpenAI(model="local", api_key="local", base_url=environ["LLAMA_BASE_URL"])
+_llm_seed = int(environ["LLM_SEED"]) if environ.get("LLM_SEED") else None
+
+
+def optional_number(name, kind):
+    """Read a number from an environment variable, or None if it is not set."""
+    value = environ.get(name, "").strip()
+    return kind(value) if value else None
+
+
+# Local llama.cpp by default. docker-compose.openrouter.yml sets LLM_MODEL and LLM_API_KEY to use OpenRouter instead.
+llm_model = environ.get("LLM_MODEL") or "local"
+llm_temperature = optional_number("LLM_TEMPERATURE", float)
+llm = ChatOpenAI(
+    model=llm_model,
+    api_key=environ.get("LLM_API_KEY") or "local",
+    base_url=environ["LLAMA_BASE_URL"],
+    temperature=0.7 if llm_temperature is None else llm_temperature,
+    seed=_llm_seed,
+    max_tokens=optional_number("LLM_MAX_TOKENS", int),
+    # Turn off thinking on OpenRouter. The local server already has it off.
+    extra_body=None if llm_model == "local" else {"reasoning": {"effort": "none"}},
+)
 embeddings = OpenAIEmbeddings(
     model="local",
     api_key="local",
@@ -91,6 +113,22 @@ def load_chunks(database, path):
     )
 
 
+def film_title(text):
+    head = text.split(".", 1)[0]
+    title, sep, _year = head.rpartition(" (")
+    return title if sep else ""
+
+
+def notes_for(question, hits):
+    """Notes whose own film is named in the question. A shorter title does not match inside a longer one."""
+    kept = []
+    for hit in hits:
+        title = film_title(hit["text"])
+        if title and re.search(rf"(?<!\w){re.escape(title)}(?!\w)", question, re.IGNORECASE):
+            kept.append(hit)
+    return kept
+
+
 def search(question, database):
     return index.nearest(embeddings.embed_query("search_query: " + question), min_score=0.63)
 
@@ -114,7 +152,7 @@ def ask(body: Question):
                     load_chunks(db, films_csv)
                     index = Index(db)
         yield json.dumps({"status": "Searching the notes."}) + "\n"
-        found = search(body.question, db)
+        found = notes_for(body.question, search(body.question, db))
         if not found:
             yield json.dumps({"answer": "The notes do not cover it.", "sources": found}) + "\n"
             return

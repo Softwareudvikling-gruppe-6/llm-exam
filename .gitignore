@@ -1,7 +1,11 @@
 models/
 chunks.sqlite
 store/
-.idea/
 __pycache__/
+dataset_collection/raw/
+.env
 .venv/
-*.iml
+.coverage
+coverage.xml
+perf/results/
+*_ttft.csv
