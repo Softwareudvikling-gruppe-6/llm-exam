@@ -143,9 +143,10 @@ Scenariet laver selv warm-up: det opretter testbrugeren og stiller ét spørgsm�
 
 ### I GitHub Actions
 
-Åbn **Actions**, vælg **Performance**, og tryk **Run workflow**. Jobbet venter derefter på godkendelse: tryk **Review deployments**, vælg `performance`, og tryk **Approve and deploy**.
+Jobbet kører aldrig af sig selv. Der er to måder at starte det på:
 
-Jobbet venter kun, fordi environmentet `performance` har **Required reviewers** (Settings → Environments). Uden den regel kører jobbet af sig selv ved hvert push.
+- **Fra en pull request:** sæt labelen `performance` på pull requesten (**Labels** i højre side). Jobbet dukker op under checks som **Performance**. Kør det igen ved at fjerne labelen og sætte den på igen.
+- **Uden pull request:** åbn **Actions**, vælg **Performance**, og tryk **Run workflow**.
 
 Jobbet kører én kommando: `docker compose -f docker-compose.ci.yml run --rm tests pytest tests/test_bdd.py -m performance`. Den starter CPU-modellen fra CI og appen og kører scenariet. Samme kommando virker lokalt.
 
