@@ -123,6 +123,9 @@ jobs:
       - name: Run model integration tests
         if: ${{ !cancelled() }}
         run: $COMPOSE run --rm -e CHUNKS_DB=/tmp/model-tests.sqlite tests pytest tests/integration/test_embeddings.py tests/integration/test_llm.py tests/test_film_queries.py -v
+      - name: Run model-dependent API tests
+        if: ${{ !cancelled() }}
+        run: $COMPOSE run --rm tests pytest tests/api/test_ask_endpoint.py::test_ask tests/api/test_ask_endpoint.py::test_rag_enabled_by_default --confcutdir=tests/api -v
 
   http-tests:
     name: ${{ matrix.name }}
