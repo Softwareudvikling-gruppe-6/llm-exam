@@ -5,7 +5,7 @@ import threading
 from os import environ
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.responses import JSONResponse, RedirectResponse, StreamingResponse
@@ -146,6 +146,11 @@ def search(question, database):
 
 @app.post("/ask", dependencies=[Depends(require_same_origin), Depends(require_user)])
 def ask(body: Question):
+    if not body.question:
+        raise HTTPException(status_code=400, detail="Please enter a question.")
+    if len(body.question) > 500:
+        raise HTTPException(status_code=400, detail="Question must contain 1-500 characters.")
+
     def events():
         global index
         if not body.notes:
