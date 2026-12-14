@@ -132,26 +132,21 @@ Hver test skriver Locusts CSV-filer (`_stats.csv`, `_stats_history.csv`, `_failu
 
 `tests/features/quality.feature` har ét scenarie med tagget `@performance`: 150 brugere stiller spørgsmål samtidig i 10 minutter. CI springer det over, så det køres kun, når du selv starter det.
 
-Start appen og lav warm-up (trin 2 og 3). Kør derefter:
+Start appen (kommandoen i trin 3). Kør derefter:
 
 ```bash
 pip install -r requirements.txt
 pytest tests/test_bdd.py -m performance
 ```
 
-Scenariet kører Locust mod `TEST_API_URL` (standard `http://localhost:8000`) og tager 10 minutter.
+Scenariet laver selv warm-up: det opretter testbrugeren og stiller ét spørgsmål med noter, så indekset er bygget, før de 150 brugere starter. Derefter kører det Locust mod `TEST_API_URL` (standard `http://localhost:8000`) i 10 minutter.
 
 ### I GitHub Actions
 
-Hver pull request får et **Performance**-job, som venter på godkendelse. Det kører først, når du godkender det:
-
-1. Åbn pull requesten, find **Performance** under checks, og tryk **Details**.
-2. Tryk **Review deployments**, vælg `performance`, og tryk **Approve and deploy**.
-
-Uden pull request: åbn **Actions**, vælg **Performance**, tryk **Run workflow**, og godkend på samme måde.
+Åbn **Actions**, vælg **Performance**, og tryk **Run workflow**. Jobbet venter derefter på godkendelse: tryk **Review deployments**, vælg `performance`, og tryk **Approve and deploy**.
 
 Jobbet venter kun, fordi environmentet `performance` har **Required reviewers** (Settings → Environments). Uden den regel kører jobbet af sig selv ved hvert push.
 
-Jobbet starter appen med CPU-modellen fra CI, bygger indekset og kører scenariet. Det tager ca. en halv time.
+Jobbet kører én kommando: `docker compose -f docker-compose.ci.yml run --rm tests pytest tests/test_bdd.py -m performance`. Den starter CPU-modellen fra CI og appen og kører scenariet. Det tager ca. en halv time. Samme kommando virker lokalt.
 
 CPU-modellen svarer på ét spørgsmål ad gangen og kan ikke betjene 150 brugere. Derfor fejler scenariet i dette job på kravene.
