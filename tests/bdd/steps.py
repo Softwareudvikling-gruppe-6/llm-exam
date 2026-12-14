@@ -221,9 +221,10 @@ def answers_start_fast(seconds, bdd_context):
 
 @then(parsers.parse("at least 95% of the answers are complete within {seconds:d} seconds"))
 def answers_complete_fast(seconds, bdd_context):
-    for name, row in bdd_context["stats"].items():
-        if "/ask" in name:
-            assert float(row["95%"]) <= seconds * 1000, name
+    asks = {name: row for name, row in bdd_context["stats"].items() if "/ask" in name}
+    assert asks
+    for name, row in asks.items():
+        assert float(row["95%"]) <= seconds * 1000, name
 
 
 @then("the question is sent")
