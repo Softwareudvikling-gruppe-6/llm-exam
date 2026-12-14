@@ -140,3 +140,11 @@ pytest tests/test_bdd.py -m performance
 ```
 
 Scenariet kører Locust mod `TEST_API_URL` (standard `http://localhost:8000`) og tager 10 minutter.
+
+### I GitHub Actions
+
+Scenariet kan også startes i GitHub: åbn **Actions**, vælg **Performance**, og tryk **Run workflow**. Jobbet kører aldrig af sig selv.
+
+Jobbet starter appen med CPU-modellen fra CI, bygger indekset og kører scenariet. Det tager ca. en halv time.
+
+CPU-modellen svarer på ét spørgsmål ad gangen og kan ikke betjene 150 brugere. Derfor fejler scenariet i dette job på kravene.
