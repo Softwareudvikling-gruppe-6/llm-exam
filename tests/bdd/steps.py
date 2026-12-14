@@ -112,9 +112,19 @@ def app_url():
     return os.environ.get("TEST_API_URL", "http://localhost:8000")
 
 
+# The same user as perf/locustfile.py, which cannot be imported here: importing Locust patches the standard library.
+PERF_USER = {"username": "locust_perf", "password": "locust-perf-password"}
+
+
 @given(parsers.parse("{users:d} users using the app"))
 def load_users(users, bdd_context):
-    httpx.get(app_url() + "/login").raise_for_status()
+    # The first question with notes builds the index, so it is asked here and the load starts on a warm app.
+    with httpx.Client(base_url=app_url(), timeout=None) as client:
+        assert client.post("/signup", json=PERF_USER).status_code in (201, 409)  # 409: the user already exists
+        client.post("/login", json=PERF_USER).raise_for_status()
+        warm_up = client.post("/ask", json={"question": "Who directed Gæsten (2026)?", "notes": True})
+    warm_up.raise_for_status()
+    assert '"delta"' in warm_up.text, warm_up.text
     bdd_context["users"] = users
 
 
