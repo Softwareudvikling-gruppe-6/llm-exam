@@ -331,6 +331,12 @@ def no_other_source(other, bdd_context):
     assert all(not source["text"].startswith(prefix) for source in bdd_context["last_sources"])
 
 
+@then(parsers.parse('every source belongs to "{film}"'))
+def every_source(film, bdd_context):
+    assert bdd_context["last_sources"]
+    assert all(source["text"].startswith(f"{film} (") for source in bdd_context["last_sources"])
+
+
 @then(parsers.re(r"^(?:at most 10|(?P<count>0)) sources are listed$"))
 def sources_listed(bdd_context, count=None):
     listed = len(bdd_context["last_sources"])
