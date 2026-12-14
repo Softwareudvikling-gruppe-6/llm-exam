@@ -6,10 +6,15 @@ on:
 jobs:
   ci:
     runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/cache@v4
         with:
           path: models
@@ -27,6 +32,9 @@ jobs:
           name: coverage
           path: coverage.xml
           if-no-files-found: error
+      - uses: py-cov-action/python-coverage-comment-action@281cb0dcb5b15d4773037d51873558fddc5a7df8 # v4.7
+        with:
+          GITHUB_TOKEN: ${{ github.token }}
       - id: sonar
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
