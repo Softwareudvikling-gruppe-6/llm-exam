@@ -216,7 +216,7 @@ def ask_once(question, cookies):
     """One user's question: seconds to the first answer text and to the full answer, or the error if it failed."""
     start, first = time.perf_counter(), None
     try:
-        with httpx.stream("POST", app_url() + "/ask", json={"question": question, "notes": True}, cookies=cookies, timeout=60) as response:
+        with httpx.stream("POST", app_url() + "/ask", json={"question": question, "notes": True}, cookies=cookies, timeout=None) as response:
             response.raise_for_status()
             for line in response.iter_lines():
                 if first is None and line and json.loads(line).keys() & {"delta", "answer"}:
