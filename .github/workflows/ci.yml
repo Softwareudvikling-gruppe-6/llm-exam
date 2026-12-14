@@ -115,6 +115,14 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Run database integration tests
         run: python -m pytest tests/integration/test_database.py tests/test_store.py -v
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: llm-models-v1
+      # The steps below run even when an earlier one failed, so one red step does not hide the others.
+      - name: Run model integration tests
+        if: ${{ !cancelled() }}
+        run: $COMPOSE run --rm -e CHUNKS_DB=/tmp/model-tests.sqlite tests pytest tests/integration/test_embeddings.py tests/integration/test_llm.py tests/test_film_queries.py -v
 
   http-tests:
     name: ${{ matrix.name }}
