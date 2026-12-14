@@ -143,7 +143,14 @@ Scenariet kører Locust mod `TEST_API_URL` (standard `http://localhost:8000`) og
 
 ### I GitHub Actions
 
-Scenariet kan også startes i GitHub: åbn **Actions**, vælg **Performance**, og tryk **Run workflow**. Jobbet kører aldrig af sig selv.
+Hver pull request får et **Performance**-job, som venter på godkendelse. Det kører først, når du godkender det:
+
+1. Åbn pull requesten, find **Performance** under checks, og tryk **Details**.
+2. Tryk **Review deployments**, vælg `performance`, og tryk **Approve and deploy**.
+
+Uden pull request: åbn **Actions**, vælg **Performance**, tryk **Run workflow**, og godkend på samme måde.
+
+Jobbet venter kun, fordi environmentet `performance` har **Required reviewers** (Settings → Environments). Uden den regel kører jobbet af sig selv ved hvert push.
 
 Jobbet starter appen med CPU-modellen fra CI, bygger indekset og kører scenariet. Det tager ca. en halv time.
 
