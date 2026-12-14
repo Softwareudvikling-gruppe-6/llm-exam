@@ -147,6 +147,8 @@ Scenariet laver selv warm-up: det opretter testbrugeren og stiller ét spørgsm�
 
 Jobbet venter kun, fordi environmentet `performance` har **Required reviewers** (Settings → Environments). Uden den regel kører jobbet af sig selv ved hvert push.
 
-Jobbet kører én kommando: `docker compose -f docker-compose.ci.yml run --rm tests pytest tests/test_bdd.py -m performance`. Den starter CPU-modellen fra CI og appen og kører scenariet. Det tager ca. en halv time. Samme kommando virker lokalt.
+Jobbet kører én kommando: `docker compose -f docker-compose.ci.yml run --rm tests pytest tests/test_bdd.py -m performance`. Den starter CPU-modellen fra CI og appen og kører scenariet. Samme kommando virker lokalt.
+
+Søgedatabasen gemmes i mappen `store/`. Dagens første kørsel laver den, og det tager ca. 16 minutter. Senere kørsler samme dag genbruger den og starter med det samme. Næste dag laves den igen. Lokalt: slet `store/` for at lave den igen.
 
 CPU-modellen svarer på ét spørgsmål ad gangen og kan ikke betjene 150 brugere. Derfor fejler scenariet i dette job på kravene.
