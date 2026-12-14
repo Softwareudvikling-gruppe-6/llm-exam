@@ -41,7 +41,10 @@ jobs:
         if: success()
         with:
           name: coverage
-          path: coverage.xml
+          path: |
+            .coverage
+            coverage.xml
+          include-hidden-files: true
           if-no-files-found: error
       - uses: py-cov-action/python-coverage-comment-action@281cb0dcb5b15d4773037d51873558fddc5a7df8 # v4.7
         with:
