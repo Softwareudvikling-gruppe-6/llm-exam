@@ -131,6 +131,7 @@ jobs:
             tests/api/test_ask_endpoint.py::test_ask_invalid_payload \
             tests/api/test_ask_endpoint.py::test_ask_invalid_json \
             tests/api/test_ask_endpoint.py::test_ask_rejects_get_request \
+            --confcutdir=tests/api \
             -v
       - name: Run E2E tests
         if: matrix.suite == 'e2e'
@@ -142,6 +143,7 @@ jobs:
             llm-exam-test-runner \
             tests/e2e/test_ui.py::test_page_elements \
             tests/e2e/test_ui.py::test_empty_question \
+            --confcutdir=tests/e2e \
             -v
       - name: Print application logs
         if: always()
