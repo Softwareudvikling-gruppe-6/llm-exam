@@ -139,7 +139,7 @@ def search(question, database):
     stated = [i for i, text in enumerate(index.texts) if states(question, text)]
     if stated:
         return index.nearest(query, min_score=-1.0, among=stated)
-    return index.nearest(query, min_score=0.63)
+    return notes_for(question, index.nearest(query, min_score=0.63))
 
 
 @app.post("/ask", dependencies=[Depends(require_same_origin), Depends(require_user)])
