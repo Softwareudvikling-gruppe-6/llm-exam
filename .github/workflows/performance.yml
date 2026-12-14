@@ -1,9 +1,6 @@
 name: Performance
 on:
   workflow_dispatch:
-  # Temporary: "Run workflow" only exists once this file is on master, so pushes to this branch start the job too.
-  push:
-    branches: [bdd-nfr-performance]
 jobs:
   performance:
     # Waits until a required reviewer of the "performance" environment approves the run.
