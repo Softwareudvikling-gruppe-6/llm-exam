@@ -53,6 +53,7 @@ import argparse
 import csv
 import datetime as dt
 import gzip
+import hashlib
 import json
 import os
 import re
@@ -314,6 +315,15 @@ def imdb_subset(tconsts):
             if row["nconst"] in nconsts:
                 names[row["nconst"]] = row["primaryName"]
     return {"ratings": ratings, "basics": basics, "principals": principals, "names": names}
+
+
+def kept_imdb_subset(tconsts, keep):
+    """Today's IMDb data for these titles, stored as a file in the folder keep."""
+    titles = hashlib.sha256(" ".join(sorted(set(tconsts))).encode()).hexdigest()[:12]
+    saved = Path(keep) / f"imdb-{dt.datetime.now(dt.timezone.utc):%Y-%m-%d}-{titles}.json"
+    saved.parent.mkdir(parents=True, exist_ok=True)
+    saved.write_text(json.dumps(imdb_subset(tconsts)), encoding="utf-8")
+    return json.loads(saved.read_text(encoding="utf-8"))
 
 
 # ---------------------------------------------------------------- stage 3: Danish Wikipedia

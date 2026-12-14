@@ -1,0 +1,22 @@
+import gzip
+
+from dataset_collection import collect
+
+FILES = {
+    "title.ratings": "tconst\taverageRating\tnumVotes\ntt1\t7.9\t100\n",
+    "title.basics": "tconst\n",
+    "title.principals": "tconst\n",
+    "name.basics": "nconst\n",
+}
+
+
+def test_kept_imdb_data_is_stored_in_the_folder(tmp_path, monkeypatch):
+    def download(directory):
+        for name, text in FILES.items():
+            gzip.open(directory / f"{name}.tsv.gz", "wt", encoding="utf-8").write(text)
+        return directory
+
+    monkeypatch.setattr(collect, "download_imdb", download)
+    subset = collect.kept_imdb_subset(["tt1"], tmp_path)
+    assert subset["ratings"] == {"tt1": {"rating": "7.9", "votes": "100"}}
+    assert len(list(tmp_path.glob("imdb-*.json"))) == 1
