@@ -31,6 +31,10 @@ services:
     environment:
       LLAMA_BASE_URL: http://llama:8080/v1
       EMBED_BASE_URL: http://embed:8080/v1
+      CHUNKS_DB: /app/store/chunks.sqlite
+    # The search database is kept on disk, so the films are only embedded when it is missing.
+    volumes:
+      - ./store:/app/store
     # Healthy once the login page answers. The image has no curl, so Python makes the request.
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/login')"]
