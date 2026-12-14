@@ -130,7 +130,7 @@ Hver test skriver Locusts CSV-filer (`_stats.csv`, `_stats_history.csv`, `_failu
 
 ## 7. BDD-scenariet for NFR-02
 
-`tests/features/quality.feature` har ét scenarie med tagget `@performance`: 150 brugere stiller spørgsmål samtidig i 10 minutter. CI springer det over, så det køres kun, når du selv starter det.
+`tests/features/quality.feature` har ét scenarie med tagget `@performance`: 150 brugere stiller hver ét spørgsmål samtidig. CI springer det over, så det køres kun, når du selv starter det.
 
 Start appen (kommandoen i trin 3). Kør derefter:
 
@@ -139,7 +139,7 @@ pip install -r requirements.txt
 pytest tests/test_bdd.py -m performance
 ```
 
-Scenariet laver selv warm-up: det opretter testbrugeren og stiller ét spørgsmål med noter, så indekset er bygget, før de 150 brugere starter. Derefter kører det Locust mod `TEST_API_URL` (standard `http://localhost:8000`) i 10 minutter.
+Scenariet laver selv warm-up: det opretter testbrugeren og stiller ét spørgsmål med noter, så indekset er bygget, før de 150 brugere starter. Derefter stiller de 150 brugere hver ét spørgsmål fra `perf/questions.csv` mod `TEST_API_URL` (standard `http://localhost:8000`). Det tager højst et par minutter.
 
 ### I GitHub Actions
 
