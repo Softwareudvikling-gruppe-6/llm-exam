@@ -53,6 +53,7 @@ import argparse
 import csv
 import datetime as dt
 import gzip
+import hashlib
 import json
 import os
 import re
@@ -316,6 +317,21 @@ def imdb_subset(tconsts):
     return {"ratings": ratings, "basics": basics, "principals": principals, "names": names}
 
 
+def kept_imdb_subset(tconsts, keep):
+    """Today's IMDb data for these titles, stored as a file in the folder keep.
+
+    IMDb's files are only downloaded when today's file for these titles is not there yet.
+    """
+    titles = hashlib.sha256(" ".join(sorted(set(tconsts))).encode()).hexdigest()[:12]
+    saved = Path(keep) / f"imdb-{dt.datetime.now(dt.timezone.utc):%Y-%m-%d}-{titles}.json"
+    if not saved.exists():
+        saved.parent.mkdir(parents=True, exist_ok=True)
+        part = saved.with_suffix(".part")
+        part.write_text(json.dumps(imdb_subset(tconsts)), encoding="utf-8")
+        part.replace(saved)
+    return json.loads(saved.read_text(encoding="utf-8"))
+
+
 # ---------------------------------------------------------------- stage 3: Danish Wikipedia
 # Minimum pause between live Danish-Wikipedia requests. Raised after a 429.
 _wiki_gap = 1.2
@@ -539,18 +555,18 @@ def movie_row(e, c, imdb, label_ents, extracts):
     }
 
 
-def collect_films(qids):
+def collect_films(qids, imdb_keep=None):
     """Download these Wikidata film ids and return (candidates, rows).
 
     main() calls this with the ids from the SPARQL index. A caller may pass a
-    shorter id list.
+    shorter id list, and a folder imdb_keep where the IMDb data of these films is kept for the day.
     """
     log("  downloading candidate entities")
     films = fetch_entities(qids, "film_entities", "labels|claims|sitelinks", LABEL_LANGS)
     candidates = candidates_from_entities(qids, films)
     log("Stage 4a: IMDb dataset files")
     tconsts = [c["imdb_id"] for c in candidates if c.get("imdb_id")]
-    imdb = imdb_subset(tconsts)
+    imdb = kept_imdb_subset(tconsts, imdb_keep) if imdb_keep else imdb_subset(tconsts)
     apply_index_rules(candidates, imdb)
     kept = [c for c in candidates if not c["excluded"]]
     kept.sort(key=lambda c: (c["year"] if c["year"] != "" else 9999, c["title"]))

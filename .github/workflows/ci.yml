@@ -26,10 +26,24 @@ jobs:
         with:
           path: models
           key: llm-models-v1
+      # The IMDb data of the collected films is fetched once a day and reused by every later run that day.
+      - id: day
+        run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - id: imdb
+        uses: actions/cache/restore@v4
+        with:
+          path: dataset_collection/raw
+          key: imdb-data-${{ steps.day.outputs.date }}
       - run: docker compose -f docker-compose.ci.yml run --rm tests pytest tests/test_bdd.py -m llm --timeout=600 --cov=app --cov-report=
       # Runs even when the step above failed, so one red step does not hide the result of the other.
       - if: ${{ !cancelled() }}
         run: docker compose -f docker-compose.ci.yml run --rm tests pytest tests/test_store.py tests/test_bdd.py -m "not llm and not todo and not performance" --cov=app --cov-append --cov-report=term-missing --cov-report=xml --timeout=600
+      # Saved even when a scenario fails, so the next run does not fetch the data again.
+      - if: ${{ !cancelled() && steps.imdb.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: dataset_collection/raw
+          key: imdb-data-${{ steps.day.outputs.date }}
       - uses: actions/upload-artifact@v7
         if: success()
         with:
